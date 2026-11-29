@@ -154,7 +154,7 @@ describe('recordatorios', () => {
     expect(A.next).toBe('2026-11-24');
     const first = list.find(r => r.id === 1000)!;
     expect(first.date).toBe('2026-11-22');
-    expect(first.title).toBe('Tu período podría llegar en 2 días');
+    expect(first.title).toBe('Tu fecha llega en 2 días');
     expect(list.find(r => r.id === 3000)!.date).toBe('2026-11-05'); // ovulación 10/11, ventana desde el 5
     expect(list.find(r => r.id === 5002)!.date).toBe('2026-11-29'); // 2 días después del último posible día (27/11)
     expect(list.some(r => r.id >= 4000 && r.id < 5000)).toBe(false); // ovulación apagada por defecto

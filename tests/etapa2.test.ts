@@ -20,7 +20,7 @@ describe('predicciones a medida', () => {
     expect(A.avgCycle).toBe(31);
     expect(A.margin).toBe(5);
     const r = upcomingReminders(A, DEFAULT_REMINDERS, new Date(2026, 4, 10, 8));
-    expect(r.find(x => x.id === 1000)).toMatchObject({ date: A.rangeStart, title: 'Empiezan tus posibles días' });
+    expect(r.find(x => x.id === 1000)).toMatchObject({ date: A.rangeStart, title: 'Se acercan tus fechas' });
   });
   it('el margen se puede ajustar a mano entre 2 y 7', () => {
     const ps = ['2026-01-01', '2026-01-27', '2026-03-01', '2026-03-30', '2026-05-04'].map(d => P(d));

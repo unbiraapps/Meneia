@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto';
 import { describe, it, expect } from 'vitest';
 import { analyze, addDays, symptomGrid, symptomDetail, daysList, type Period, type SymptomLog, type Registro } from '../src/calc';
 import { pregnancyInfo, sizeFor, fmtSize, fruitFor, weekText, repeatedSymptom, afterStage, fumOf, FRUITS } from '../src/embarazo';
@@ -85,5 +86,35 @@ describe('período anotado dos veces', () => {
     const B = analyze([ps[0], ps[1], m], [], '2026-11-25');
     expect(closePairs(B.rows)).toEqual([]);
     expect(B.last!.start).toBe('2026-11-21');
+  });
+});
+
+describe('revisión de Codex (2026-11-29)', () => {
+  it('los avisos nunca nombran nada íntimo, aun sin el modo discreto', async () => {
+    const { analyze, upcomingReminders, finalizeReminders, pillReminders, DEFAULT_REMINDERS, DEFAULT_PRIVACY, addDays } = await import('../src/calc');
+    const ps = ['2026-08-03', '2026-08-31', '2026-09-28', '2026-10-26'].map(s => ({ start: s, end: addDays(s, 4), flow: 'Normal' as const, note: '' }));
+    for (const irregular of [false, true]) {
+      const A = analyze(ps, [], '2026-11-10', irregular ? { margin: 6 } : {});
+      const all = finalizeReminders([
+        ...upcomingReminders(A, { ...DEFAULT_REMINDERS, periodOn: true, fertileOn: true, ovuOn: true, lateOn: true }, new Date(2026, 10, 10, 7)),
+        ...pillReminders({ packStart: '2026-11-01', active: 21, rest: 7, hour: 21, remind: true, stock: 0, stockDate: '2026-11-01', taken: [] }, new Date(2026, 10, 10, 7)),
+      ], { ...DEFAULT_PRIVACY, discreet: false });
+      expect(all.length).toBeGreaterThan(3);
+      for (const r of all) expect(r.title + ' ' + r.body).not.toMatch(/per[ií]odo|embaraz|ovul|f[eé]rtil|pastill|anticoncep|ginec|menstru|beb[eé]/i);
+    }
+  });
+  it('restaurar una copia vieja deja en cero lo que la copia no trae', async () => {
+    const { db, ensureSelf, saveProfile, setSetting, getSetting, restoreBackup, parseBackup } = await import('../src/db');
+    await db.delete(); await db.open(); await ensureSelf();
+    await saveProfile({ name: 'Sofi', kind: 'child', color: '#9FD8C8', birthDate: '2012-01-01', trying: false, notYet: false, alertDays: 0 });
+    await setSetting('health', { lastConsult: '2026-01-01' });
+    await setSetting('shopping', { items: ['x'] });
+    const r = parseBackup(JSON.stringify({ app: 'mi-ciclo-lila', version: 1, periods: [{ start: '2026-10-26', end: '', flow: 'Normal', note: '' }], events: [] }));
+    expect(r.ok).toBe(true);
+    if (r.ok) await restoreBackup(r.data);
+    expect((await db.profiles.toArray()).map(p => p.kind)).toEqual(['self']);
+    expect(await getSetting('health', null)).toBeNull();
+    expect(await getSetting('shopping', null)).toBeNull();
+    expect(await db.periods.count()).toBe(1);
   });
 });

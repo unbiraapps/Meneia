@@ -335,16 +335,16 @@ export function upcomingReminders(A: Analysis, s: ReminderSettings, now: Date, h
     if (s.periodOn) {
       if (A.irregular || A.margin >= 4) {
         const from = addDays(n, -A.margin);
-        push(ID_BASE.period + c, from, 'Empiezan tus posibles días', `Tu período podría llegar entre el ${fmtShort(from)} y el ${fmtShort(addDays(n, A.margin))}.`);
+        push(ID_BASE.period + c, from, 'Se acercan tus fechas', `Pueden llegar entre el ${fmtShort(from)} y el ${fmtShort(addDays(n, A.margin))}.`);
       } else {
         const before = addDays(n, -s.periodDaysBefore);
-        push(ID_BASE.period + c, before, `Tu período podría llegar en ${daysTxt(s.periodDaysBefore)}`, `Fecha probable: ${fmtLong(n)}.`);
+        push(ID_BASE.period + c, before, `Tu fecha llega en ${daysTxt(s.periodDaysBefore)}`, `Fecha probable: ${fmtLong(n)}.`);
       }
     }
     if (!A.onPill) {
       const o = addDays(n, -LUTEAL);
-      if (s.fertileOn) push(ID_BASE.fertile + c, addDays(o, -5), 'Empieza tu ventana fértil', `Días fértiles estimados: ${fmtShort(addDays(o, -5))} a ${fmtShort(addDays(o, 1))}.`);
-      if (s.ovuOn) push(ID_BASE.ovu + c, o, 'Hoy es tu ovulación estimada', 'Es una estimación según tus ciclos anteriores.');
+      if (s.fertileOn) push(ID_BASE.fertile + c, addDays(o, -5), 'Empiezan tus días marcados', `Del ${fmtShort(addDays(o, -5))} al ${fmtShort(addDays(o, 1))}, según tus ciclos.`);
+      if (s.ovuOn) push(ID_BASE.ovu + c, o, 'Hoy es tu día estimado', 'Es una estimación según tus ciclos anteriores.');
     }
   }
   if (s.lateOn) {
@@ -472,12 +472,12 @@ export function pillReminders(ps: PillSettings, now: Date): Reminder[] {
       const day = ((daysBetween(ps.packStart, date) % pd.length) + pd.length) % pd.length + 1;
       if (day > ps.active) continue;
       if (i === 0 && (ps.taken.includes(today) || now.getHours() >= ps.hour)) continue;
-      out.push({ id: 8000 + i, date, hour: ps.hour, title: 'Pastilla de hoy', body: 'Si ya la tomaste, marcala en la app.' });
+      out.push({ id: 8000 + i, date, hour: ps.hour, title: 'Recordatorio de hoy', body: 'Si ya lo hiciste, marcalo en la app.' });
     }
   }
   if (pd.buyBy) {
     const date = addDays(pd.buyBy, -5);
-    if (date >= today) out.push({ id: 8100, date: date, hour: 10, title: 'Comprá el próximo blíster', body: `El que estás usando termina el ${fmtShort(pd.packEnd)}.` });
+    if (date >= today) out.push({ id: 8100, date: date, hour: 10, title: 'Hora de reponer', body: `Lo que estás usando termina el ${fmtShort(pd.packEnd)}.` });
   }
   return out;
 }

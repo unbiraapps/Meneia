@@ -29,13 +29,13 @@ export function Avisos({ onBack }: { onBack: () => void }) {
         <span className="eyebrow">Así se ve un aviso</span>
         <div className="row" style={{ background: '#2A2436', borderRadius: 18, padding: '12px 14px' }}>
           <span style={{ width: 30, height: 30, borderRadius: '50%', background: pr.dotColor, flex: 'none' }} />
-          <div className="stack grow"><b style={{ fontSize: 14 }}>{pr.discreet ? 'Meneia' : 'Tu período podría llegar en 2 días'}</b><span className="muted" style={{ fontSize: 13 }}>{pr.discreet ? 'Tenés un recordatorio' : 'Fecha probable: el sábado'}</span></div>
+          <div className="stack grow"><b style={{ fontSize: 14 }}>{pr.discreet ? 'Meneia' : 'Tu fecha llega en 2 días'}</b><span className="muted" style={{ fontSize: 13 }}>{pr.discreet ? 'Tenés un recordatorio' : 'Fecha probable: el sábado'}</span></div>
           <span className="muted" style={{ fontSize: 11.5 }}>{hh(r.hour)}</span>
         </div>
       </div>
 
       <div className="list">
-        <div className="setting"><div className="stack grow"><b>Avisos discretos</b><small>Sin contenido: "Tenés un recordatorio"</small></div><Switch on={pr.discreet} label="Avisos discretos" onChange={v => saveP({ ...pr, discreet: v })} /></div>
+        <div className="setting"><div className="stack grow"><b>Avisos discretos</b><small>{pr.discreet ? 'Sin contenido: "Tenés un recordatorio"' : 'Con fechas, pero sin nombrar nada íntimo'}</small></div><Switch on={pr.discreet} label="Avisos discretos" onChange={v => saveP({ ...pr, discreet: v })} /></div>
         <div className="setting"><div className="stack grow"><b>Ocultos en la pantalla de bloqueo</b><small>No se ven sin desbloquear el celular</small></div><Switch on={pr.hideOnLock} label="Ocultos en la pantalla de bloqueo" onChange={v => saveP({ ...pr, hideOnLock: v })} /></div>
         <div className="setting"><div className="stack grow"><b>Color del punto</b><small>Solo vos sabés qué significa</small></div>
           <div className="row" style={{ gap: 8 }}>{DOTS.map(([c, n]) => <button key={c} type="button" aria-label={n} aria-pressed={pr.dotColor === c} onClick={() => saveP({ ...pr, dotColor: c })} style={{ width: 30, height: 30, borderRadius: '50%', background: c, border: pr.dotColor === c ? '3px solid var(--fg)' : '3px solid transparent', padding: 0, cursor: 'pointer' }} />)}</div></div>

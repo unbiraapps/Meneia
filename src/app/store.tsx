@@ -70,7 +70,7 @@ export function buildReminders(data: Map<number, ProfileData>, r: ReminderSettin
     list.push({ id: 7100 + i, date: c.fecha!, hour: r.hour, title: 'Tenés un control hoy', body: 'Lo anotaste en Meneia.' }));
   if (health.controlOn && health.lastConsult) {
     const due = addDays(health.lastConsult, Math.round(health.controlMonths * 30.4));
-    if (due >= localToday(now)) list.push({ id: 7000, date: due, hour: r.hour, title: 'Control con la ginecóloga', body: 'Ya pasó el tiempo que elegiste desde la última consulta.' });
+    if (due >= localToday(now)) list.push({ id: 7000, date: due, hour: r.hour, title: 'Tenés un control pendiente', body: 'Ya pasó el tiempo que elegiste desde la última consulta.' });
   }
   return finalizeReminders(list, pr).sort((a, b) => (a.date < b.date ? -1 : 1));
 }
@@ -86,9 +86,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const migrated = await migrateFromPrototype().catch(() => false);
     const today = localToday();
     const registros = await db.registros.toArray();
-    const [profiles, periods, events, symptoms, reminders, privacy, shopping, pills, health, onboarded, activeId] = await Promise.all([
+    const [profiles, periods, events, symptoms, reminders, privacy, shopping, pills, health, onboarded] = await Promise.all([
       db.profiles.toArray(), db.periods.toArray(), db.events.toArray(), db.symptoms.toArray(), getReminders(), getPrivacy(), getShopping(), getPills(),
-      getSetting<Health>('health', DEFAULT_HEALTH), getSetting('onboarded', false), Promise.resolve(SELF_ID),
+      getSetting<Health>('health', DEFAULT_HEALTH), getSetting('onboarded', false),
     ]);
     let ads = { ...DEFAULT_ADS, ...(await getSetting<Partial<AdState>>('ads', {})) };
     if (!ads.installDate) { ads = { ...ads, installDate: today }; await setSetting('ads', ads); }
@@ -106,7 +106,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setState(s => ({
       ...s, ready: true, today, profiles, data, reminders, privacy, shopping, pills, health: h, ads,
       onboarded, migrated: s.migrated || migrated,
-      activeId: data.has(activeId) ? activeId : SELF_ID,
+      // Se mantiene el perfil que estaba abierto (p. ej. el de una hija después de anotar); al abrir la app es el propio
+      activeId: data.has(s.activeId) ? s.activeId : SELF_ID,
     }));
     syncReminders(buildReminders(data, reminders, privacy, h, new Date(), pills), privacy).catch(() => {});
   }, []);

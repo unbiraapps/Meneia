@@ -261,11 +261,15 @@ export async function restoreBackup(b: Backup): Promise<void> {
     await db.events.clear();
     await db.symptoms.clear();
     for (const l of b.symptoms ?? []) await db.symptoms.add({ ...l, profileId: l.profileId ?? SELF_ID });
-    if (b.pills) await db.settings.put({ key: 'pills', value: { ...DEFAULT_PILLS, ...b.pills } });
-    if (b.health) await db.settings.put({ key: 'health', value: b.health });
+    // Lo que la copia no trae (copias viejas) vuelve a cero: no se mezcla con lo que había en este celular
+    if (b.pills) await db.settings.put({ key: 'pills', value: { ...DEFAULT_PILLS, ...b.pills } }); else await db.settings.delete('pills');
+    if (b.health) await db.settings.put({ key: 'health', value: b.health }); else await db.settings.delete('health');
     if (b.profiles?.length) {
       await db.profiles.clear();
       for (const p of b.profiles) await db.profiles.put(p);
+    } else {
+      // Copia sin perfiles: se conserva solo el perfil propio (fecha de nacimiento y modos); los de hijas se van con sus datos
+      await db.profiles.where('id').notEqual(SELF_ID).delete();
     }
     if (!(await db.profiles.get(SELF_ID))) await db.profiles.put(selfProfile());
     const seen = new Set<string>();
@@ -275,8 +279,8 @@ export async function restoreBackup(b: Backup): Promise<void> {
     }
     const seenE = new Set<string>();
     for (const e of b.events) if (!seenE.has(e.date)) { seenE.add(e.date); await db.events.add({ ...e, profileId: SELF_ID }); }
-    if (b.reminders) await db.settings.put({ key: 'reminders', value: b.reminders });
-    if (b.shopping) await db.settings.put({ key: 'shopping', value: b.shopping });
+    if (b.reminders) await db.settings.put({ key: 'reminders', value: b.reminders }); else await db.settings.delete('reminders');
+    if (b.shopping) await db.settings.put({ key: 'shopping', value: b.shopping }); else await db.settings.delete('shopping');
   });
 }
 

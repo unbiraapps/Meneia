@@ -459,3 +459,14 @@ La compilación **1.0 (29)** del commit `8219136` se subió a TestFlight ("UPLOA
 - [ ] **4. Link público.** Cuando Apple la apruebe: activar el link público del grupo con un **límite de 1 verificador** y pasárselo a la dueña. La amiga instala TestFlight desde el App Store y abre el link.
 - [ ] **5.** Anotar el resultado (o el error textual) al final de este archivo.
 
+## Revisión de errores de Codex: arreglos (Claude, 2026-11-29)
+
+Los cuatro errores que informó Codex quedaron arreglados, con pruebas nuevas (96 en total):
+
+- **Alta, mezcla de perfiles:** después de guardar algo en el perfil de una hija, la app volvía al perfil propio. Ahora se mantiene el perfil abierto. Comprobado: el historial de la hija solo muestra sus períodos.
+- **Alta, avisos con información privada:** con "Avisos discretos" apagado, los textos decían "período", "ventana fértil", "ovulación", "pastilla" y "ginecóloga". Ahora siempre son neutros, por ejemplo "Tu fecha llega en 2 días", "Empiezan tus días marcados", "Recordatorio de hoy" o "Tenés un control pendiente". Una prueba revisa que ningún aviso tenga palabras íntimas.
+- **Media, restauración incompleta:** al restaurar una copia vieja, lo que la copia no trae vuelve a cero (pastillas, salud, avisos y lista de compras). Si la copia no tiene perfiles, se borran los de hijas y queda solo el propio.
+- **Media, pastillas apagadas:** con el interruptor apagado, el historial ya no muestra "Tomás pastillas desde…" ni los cambios de pastillas. Los datos se conservan.
+
+- [ ] **Codex:** la revisión quedó interrumpida. Seguí con el resto de la lista y anotá lo que encuentres en `docs/PARA-CLAUDE.md`.
+

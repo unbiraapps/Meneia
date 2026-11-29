@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { canTry, cycleSymptoms, daysBetween, fmtLong, fmtShort, patterns, plural, type Period, type PillEvent, type Registro, type Row } from '../calc';
+import { canTry, usesPills, cycleSymptoms, daysBetween, fmtLong, fmtShort, patterns, plural, type Period, type PillEvent, type Registro, type Row } from '../calc';
 import { RESULT_LABEL, TestSheet } from './Embarazo';
 import { SymptomsEntry, SymptomsScreen } from './Sintomas';
 import { db } from '../db';
@@ -17,7 +17,10 @@ export function Historial() {
   const [sint, setSint] = useState(false);
   if (!active) return null;
   if (sint) return <SymptomsScreen d={active} onBack={() => setSint(false)} />;
-  const { profile, A, events } = active;
+  const { profile, A } = active;
+  // Con el interruptor de pastillas apagado, el historial no las muestra (los datos se conservan)
+  const pillsOn = usesPills(profile, A);
+  const events = pillsOn ? active.events : [];
 
   type Item = { d: string; r?: Row; e?: PillEvent; g?: Registro };
   // Tests y embarazo: solo en el perfil propio con 18 años o más
@@ -34,7 +37,7 @@ export function Historial() {
     await refresh(); toast('Registro borrado');
   }
 
-  const ev = A.lastPill;
+  const ev = pillsOn ? A.lastPill : null;
   const reps = patterns(active.symptoms, A.rows);
   const nextStart = (r: Row) => { const i = A.rows.findIndex(x => x.start === r.start); return A.rows[i + 1]?.start ?? null; };
   let seguidos = 0, meses = 0;
