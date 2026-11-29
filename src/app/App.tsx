@@ -18,6 +18,7 @@ import { Bienvenida } from './Bienvenida';
 import { Copia } from './Copia';
 import { Lock } from './Lock';
 import { Familia } from './Familia';
+import { SimBanner } from './Prueba';
 
 type Tab = 'hoy' | 'calendario' | 'historial' | 'salud' | 'perfil';
 const TABS: [Tab, string, () => React.JSX.Element][] = [
@@ -90,6 +91,7 @@ function Shell() {
 
   return (
     <div className={'app' + (banner ? ' with-ad' : '')}>
+      <SimBanner />
       {tab === 'hoy' && <Hoy onCover={() => setCovered(true)} goTo={t => setTab(t)} />}
       {tab === 'calendario' && <Calendario />}
       {tab === 'historial' && <Historial />}

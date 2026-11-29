@@ -12,9 +12,8 @@ const NAMES: Record<DayKind, string> = { period: 'período', pred: 'período pro
 export function Calendario() {
   const { active, today, refresh } = useStore();
   const toast = useToast();
-  const now = new Date();
-  const [y, setY] = useState(now.getFullYear());
-  const [m, setM] = useState(now.getMonth());
+  const [y, setY] = useState(+today.slice(0, 4));
+  const [m, setM] = useState(+today.slice(5, 7) - 1);
   const [sel, setSel] = useState(today);
   const [sheet, setSheet] = useState<false | 'edit' | 'sym' | 'test'>(false);
   const notYet = useNotYet(active);

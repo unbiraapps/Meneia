@@ -1,5 +1,6 @@
 // Estado de la app: lee todo de la base local y vuelve a programar los avisos después de cada cambio.
 import { afterStage } from '../embarazo';
+import { appToday, simDate } from '../simdate';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   analyze, usesPills, upcomingReminders, childReminders, finalizeReminders, localToday, addDays, showsFertility, optsFor, pillReminders, activePregnancy, lastCheck,
@@ -77,14 +78,14 @@ export function buildReminders(data: Map<number, ProfileData>, r: ReminderSettin
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<Base>({
-    ready: false, today: localToday(), profiles: [], data: new Map(), activeId: SELF_ID,
+    ready: false, today: appToday(), profiles: [], data: new Map(), activeId: SELF_ID,
     reminders: {} as ReminderSettings, privacy: {} as PrivacySettings, shopping: [], pills: {} as PillSettings, health: DEFAULT_HEALTH, onboarded: true, migrated: false, ads: DEFAULT_ADS,
   });
 
   const refresh = useCallback(async () => {
     await ensureSelf();
     const migrated = await migrateFromPrototype().catch(() => false);
-    const today = localToday();
+    const today = appToday();
     const registros = await db.registros.toArray();
     const [profiles, periods, events, symptoms, reminders, privacy, shopping, pills, health, onboarded] = await Promise.all([
       db.profiles.toArray(), db.periods.toArray(), db.events.toArray(), db.symptoms.toArray(), getReminders(), getPrivacy(), getShopping(), getPills(),
@@ -109,7 +110,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       // Se mantiene el perfil que estaba abierto (p. ej. el de una hija después de anotar); al abrir la app es el propio
       activeId: data.has(s.activeId) ? s.activeId : SELF_ID,
     }));
-    syncReminders(buildReminders(data, reminders, privacy, h, new Date(), pills), privacy).catch(() => {});
+    // Con una fecha simulada (modo prueba) no se tocan los avisos reales
+    if (!simDate()) syncReminders(buildReminders(data, reminders, privacy, h, new Date(), pills), privacy).catch(() => {});
   }, []);
 
   useEffect(() => { refresh(); }, [refresh]);
@@ -158,7 +160,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const afterNav = useCallback(() => { navs.current += 1; if (navs.current >= NAV_EVERY) maybeInterstitial(300); }, [maybeInterstitial]);
   useEffect(() => { if (state.ready && state.ads.plan !== 'premium') preloadInterstitial(); }, [state.ready, state.ads.plan]);
   useEffect(() => {
-    const onVis = () => { if (document.visibilityState === 'visible' && localToday() !== state.today) refresh(); };
+    const onVis = () => { if (document.visibilityState === 'visible' && appToday() !== state.today) refresh(); };
     document.addEventListener('visibilitychange', onVis);
     return () => document.removeEventListener('visibilitychange', onVis);
   }, [refresh, state.today]);

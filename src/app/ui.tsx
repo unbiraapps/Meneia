@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { localToday } from '../calc';
 
 // ---------- Íconos (trazo, heredan el color) ----------
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
@@ -76,8 +77,10 @@ const longDate = (s: string) => { const [y, m, d] = s.split('-').map(Number); co
 /** Calendario de un mes para tocar un día. Los días después de `max` no se pueden elegir. */
 /** Calendario de un mes. Sin `min`, elige días pasados (hasta `max`, hoy). Con `min` (hoy), elige días futuros hasta `max`. */
 export function MonthPicker({ value, max, min, onPick, fam }: { value: string; max: string; min?: string; onPick: (d: string) => void; fam?: boolean }) {
-  const base = value || min || max;
-  const todayIso = min ?? max;
+  // Abre en el mes elegido o, si no hay, en el de hoy (dentro del rango permitido)
+  const now = localToday();
+  const base = value || (min && now < min ? min : now > max ? max : now);
+  const todayIso = now;
   const [ym, setYm] = useState<[number, number]>([+base.slice(0, 4), +base.slice(5, 7) - 1]);
   const [y, m] = ym;
   const first = new Date(Date.UTC(y, m, 1)).getUTCDay(); // 0 = domingo
