@@ -12,26 +12,28 @@ Para que Codex los cargue en App Store Connect y en Google Play Console. Españo
 
 ## Descripción larga (App Store, máx. 4.000; Google Play, máx. 4.000)
 
-Meneia te ayuda a seguir tu ciclo sin ruido y sin que tus datos salgan de tu celular.
+Meneia te acompaña a seguir tu ciclo, cómo te sentís y tus recordatorios, con calma y sin ruido.
 
-Anotá cuándo te vino y Meneia calcula cuándo te toca de nuevo, con un rango de días posibles que se ajusta a cómo son tus ciclos. Si tus ciclos son irregulares, te lo dice claro y podés ajustar el margen vos.
+Anotá cuándo te vino y Meneia calcula cuándo te toca de nuevo, con un rango de días posibles que se ajusta a tus ciclos. Si son irregulares, te lo dice claro y podés ajustar el margen.
 
 LO QUE PODÉS HACER
-• Ver de un vistazo cuántos días faltan y en qué día del ciclo estás.
+• Ver de un vistazo en qué día del ciclo estás y cuándo te viene.
 • Calendario con tus días, los más probables y los posibles.
-• Historial con la duración de cada ciclo y cómo te sentiste.
-• Anotar dolor, cuerpo y ánimo, y ver si se repiten en los mismos momentos del ciclo.
-• Pastillas anticonceptivas: aviso diario para tomarla y aviso para comprar la caja siguiente.
-• Salud: tus consultas con la ginecóloga, un aviso para el próximo control y una lista de preguntas para llevar.
-• Buscar embarazo (solo mayores de 18): días fértiles estimados.
-• Familia: anotá los días de tus hijas desde tu celular y recibí un aviso antes de su próximo período con la lista de compras. Ellas no necesitan la app.
+• "Todavía no me vino": si pasan los días estimados, lo ves como período pendiente.
+• Anotar dolor, cuerpo y ánimo, y ver qué síntomas se repiten ciclo a ciclo.
+• Historial con la duración de cada ciclo, editable cuando quieras.
+• Pastillas anticonceptivas (opcional): aviso diario y aviso para reponer.
+• Salud: tus consultas, un aviso para el próximo control y preguntas para llevar.
+• Buscar embarazo (solo mayores de 18): días fértiles estimados y registro de tests.
+• Embarazo: semana a semana, fecha probable de parto, la fecha que te dé tu médico y tus controles. Después, el posparto, hasta que vuelva tu ciclo.
+• Familia: anotá los días de tus hijas desde tu celular y recibí un aviso antes de su próximo período. Ellas no necesitan la app.
 
 PRIVACIDAD
-• Tus registros se guardan en tu dispositivo. Sin cuenta obligatoria.
+• Tus registros se guardan en este dispositivo. Sin cuenta obligatoria.
 • Bloqueo con PIN, huella o Face ID.
-• Avisos discretos: el texto es neutro y nunca dice "período" ni nombres.
+• Avisos con texto neutro: nunca nombran el período, el embarazo ni a nadie.
 • La app se tapa en la lista de apps abiertas.
-• Copia de seguridad en un archivo, o en la nube cifrada con una contraseña que solo sabés vos.
+• Copia de seguridad opcional: en un archivo, o en la nube cifrada con una contraseña que solo sabés vos.
 
 GRATIS CON ANUNCIOS
 Se puede usar sin pagar. Los anuncios no son personalizados y nunca reciben tus datos de salud. Si preferís no verlos, está la suscripción mensual "Sin anuncios".
@@ -119,8 +121,46 @@ Rastreo: **No** (sin ATT, sin IDFA).
 | Campo | Texto | Límite |
 | --- | --- | --- |
 | Nombre | Meneia: ciclo menstrual | 30 |
-| Descripción breve | Tu ciclo a tu ritmo: avisos discretos y los días de tus hijas. | 80 |
+| Descripción breve | Tu ciclo a tu ritmo: síntomas, embarazo y avisos discretos. | 80 |
 | Descripción completa | La descripción larga de arriba, igual | 4.000 |
 | Categoría | Salud y bienestar | |
+| Sitio web | https://meneia.unbiraapps.com/soporte/ | |
+| Ícono | `store-assets/android/icono-play-512.png` (512×512) | |
 | Gráfico destacado | `store-assets/android/grafico-destacado.png` (1024×500) | |
-| Capturas de teléfono | `store-assets/android/1-hoy.png` … `6-perfil.png` | |
+| Capturas de teléfono | `store-assets/android/`: 1-hoy, 2-calendario, 3-sintomas, 4-embarazo, 5-familia, 6-perfil (1080×1920) | mín. 2 |
+
+### Notas de la versión para la prueba cerrada (máx. 500)
+
+```
+<es-419>
+Primera versión de prueba de Meneia. Probá anotar tu período, cómo te sentís y tus recordatorios. Si algo no funciona o no se entiende, escribinos a contacto@unbiraapps.com con una captura. ¡Gracias por ayudarnos!
+</es-419>
+```
+
+### Contenido de la app (Política › Contenido de la app)
+
+| Declaración | Respuesta |
+| --- | --- |
+| Política de privacidad | https://meneia.unbiraapps.com/privacidad/ |
+| Acceso a la app | Toda la app funciona sin cuenta ni credenciales. La cuenta es opcional, solo para la copia en la nube. |
+| Anuncios | Sí, contiene anuncios (AdMob, no personalizados). |
+| Clasificación del contenido (IARC) | Categoría: referencia, noticias o educación / salud. Sin violencia, sexo, lenguaje, drogas ni apuestas. Sin interacción entre usuarias ni contenido generado. Comparte ubicación: no. Compras digitales: sí (suscripción). |
+| Público objetivo | **18 años o más.** No está diseñada para niñas ni niños. Los perfiles de hijas los maneja la madre o el padre desde su celular. |
+| Apps de salud (Health apps) | **Salud y fitness › Seguimiento del período** (ciclo, ovulación y fertilidad). Si el formulario lo separa, marcar también **Salud sexual y reproductiva**, por el registro de embarazo y posparto. No es un dispositivo médico. No usa Health Connect. |
+| Seguridad de los datos | Ver la tabla siguiente. |
+| Funciones financieras, app del gobierno, noticias, COVID-19 | No. |
+| ID de publicidad | Sí, lo usa el SDK de AdMob (publicidad y análisis del anuncio). |
+
+### Seguridad de los datos
+
+Todo lo que se registra se guarda en el celular. Solo sale si la usuaria activa la copia en la nube, cifrada en el celular con su propia contraseña.
+
+| Dato | ¿Se recopila? | Para qué | Opcional | Comentario |
+| --- | --- | --- | --- | --- |
+| Dirección de email | Sí | Administrar la cuenta | Sí | Solo si crea una cuenta para la copia en la nube |
+| Información de salud (ciclo, síntomas, tests, embarazo) | Sí | Funcionalidad de la app (copia de seguridad) | Sí | Solo si activa la copia en la nube. Va cifrada en el celular; nadie más puede leerla |
+| ID del dispositivo o de publicidad | Sí | Publicidad | No | AdMob |
+| Interacciones con la app, diagnósticos | Sí | Publicidad y análisis | No | AdMob |
+| Datos compartidos con terceros | Solo los de AdMob | | | Los datos de salud nunca se comparten |
+| Cifrado en tránsito | Sí | | | |
+| La usuaria puede pedir que se borren | Sí | | | Desde la app (Perfil › Mi cuenta › "Borrar mi copia y mi cuenta") o en https://meneia.unbiraapps.com/borrar-cuenta/ |

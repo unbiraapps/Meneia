@@ -470,3 +470,41 @@ Los cuatro errores que informó Codex quedaron arreglados, con pruebas nuevas (9
 
 - [ ] **Codex:** la revisión quedó interrumpida. Seguí con el resto de la lista y anotá lo que encuentres en `docs/PARA-CLAUDE.md`.
 
+## Prueba cerrada en Google Play: lista completa (Claude, 2026-11-30)
+
+**Reemplaza las listas sueltas anteriores sobre Play.** Los materiales están en el repo. Lo que falta son paneles. **Sin el OK de la dueña no se envía nada a revisión ni a producción.**
+
+### A. Antes de invitar a testers: que todo funcione para gente de afuera
+
+- [ ] **A1. Google OAuth en producción.** Google Cloud › proyecto Meneia (`disco-catcher-513914-n8`) › Pantalla de consentimiento › **Publicar app**. Mientras esté en "Prueba", solo los usuarios de prueba pueden entrar con Google. Los permisos son `openid`, `email` y `profile` (no sensibles), así que no hace falta verificación de Google.
+- [ ] **A2. SMTP propio en Supabase.** El correo de Supabase de fábrica solo manda mails a los miembros del equipo, así que las testers no reciben la confirmación de cuenta ni el "Me olvidé la contraseña". Configurar SMTP (Resend o Zoho de `contacto@unbiraapps.com`), con remitente "Meneia". Probar con una cuenta nueva.
+- [ ] **A3. Supabase › Authentication › URL Configuration.** Site URL `https://meneia.unbiraapps.com`. En Redirect URLs agregar `https://meneia.unbiraapps.com/cuenta-confirmada/` y `https://meneia.unbiraapps.com/nueva-clave/`.
+- [ ] **A4. Web publicada.** Comprobar que `https://meneia.unbiraapps.com/privacidad/` ya muestra los tests de embarazo, la fecha del médico y los controles. Si no, volver a desplegar Cloudflare Pages desde `main`.
+- [ ] **A5. app-ads.txt de AdMob.** La cuenta de AdMob de Meneia tiene que figurar en `https://unbiraapps.com/app-ads.txt` (el sitio de la ficha es un subdominio de `unbiraapps.com`). Agregar la línea que da AdMob (Apps › Meneia › app-ads.txt) **sin borrar la de Código de Estilo**.
+
+### B. Play Console › Política › Contenido de la app
+
+- [ ] Completar **todas** las declaraciones con la sección «Contenido de la app» de `docs/tienda/textos.md`: política de privacidad, acceso a la app, anuncios, clasificación del contenido, público objetivo (**18+**), **Apps de salud** (Seguimiento del período y, si aparece, Salud sexual y reproductiva), Seguridad de los datos (tabla «Seguridad de los datos») e ID de publicidad.
+- [ ] Anotar acá si Play pide algo que no esté en `textos.md`, con el texto exacto de la pregunta.
+
+### C. Ficha principal de Play Store (guardar como borrador)
+
+- [ ] Textos de la sección «Google Play» de `docs/tienda/textos.md`. La descripción completa es la «Descripción larga», que ahora incluye embarazo, síntomas por ciclo y pastillas opcionales, sin la frase «tus datos no salen de tu celular».
+- [ ] **Ícono:** `store-assets/android/icono-play-512.png`. **Gráfico destacado:** `store-assets/android/grafico-destacado.png` (nuevo, con la M lunar).
+- [ ] **Capturas de teléfono, en este orden:** `1-hoy`, `2-calendario`, `3-sintomas`, `4-embarazo`, `5-familia`, `6-perfil` (1080×1920, nuevas). Borrar las capturas viejas de la ficha.
+
+### D. Prueba cerrada
+
+- [ ] **D1. Testers.** Crear la lista de correos "Testers Meneia" con los Gmail que pase la dueña (12 o más; mejor 14 o 15 por si alguien se da de baja), o un Grupo de Google. **No guardar los correos en el repo.**
+- [ ] **D2. Canal.** Pruebas › Prueba cerrada (Alpha): países, todos **menos la Unión Europea** (igual que la decisión para iPhone; confirmar con la dueña); verificadores, la lista del paso D1; comentarios, `contacto@unbiraapps.com`.
+- [ ] **D3. Versión.** Promover a la prueba cerrada la última compilación que ya está en la prueba interna (la que sigue a la 68, con este commit). Notas de la versión: «Notas de la versión para la prueba cerrada» de `textos.md`.
+- [ ] **D4. Revisión.** Con el **OK explícito de la dueña**, «Enviar cambios a revisión» (la prueba cerrada pasa por revisión de Google; suele tardar de 1 a 7 días). No tocar producción.
+- [ ] **D5. Link.** Cuando Google la apruebe, copiar el link para unirse a la prueba y pasárselo a la dueña. Ella manda a las testers el mensaje de `docs/tienda/testers.md`.
+- [ ] **D6. Seguimiento.** Los 14 días se cuentan desde que hay 12 testers anotadas **a la vez**. Anotar acá la fecha de inicio y cuántas hay. Si alguna se da de baja, avisar a la dueña.
+
+### E. Después de los 14 días (la dueña)
+
+- [ ] Play Console › Panel › «Solicitar acceso a producción». Responder el cuestionario con lo que hayan contado las testers. Claude puede ayudar a redactar las respuestas.
+
+- [ ] **Anotar en `docs/PARA-CLAUDE.md`** cualquier error que informen las testers, con captura si hay.
+

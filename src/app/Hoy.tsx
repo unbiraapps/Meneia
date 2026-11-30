@@ -63,7 +63,8 @@ export function Hoy({ onCover, goTo }: { onCover: () => void; goTo: (t: 'salud' 
   // Alertas del perfil
   const alerts: { kind: string; text: string }[] = [];
   if (migrated) alerts.push({ kind: 'ok', text: 'Pasamos tus registros de la versión anterior.' });
-  if (last && profile.kind === 'self') {
+  // Durante un embarazo, el posparto o la pausa no se marcan cambios del ciclo
+  if (last && profile.kind === 'self' && !A.pregnantSince && !stage) {
     const prev = A.rows[A.rows.length - 2];
     // Si los dos últimos están a 10 días o menos, se pregunta si es el mismo período en lugar de marcar "fuera del rango"
     if (prev && daysBetween(prev.start, last.start) > 10) prev.flags.filter(f => !f.text.startsWith('Sangrado')).forEach(f => alerts.push({ kind: f.level === 'alert' ? 'bad' : 'warn', text: `Cambio en tu último ciclo: ${f.text} (${prev.cycle} días).` }));

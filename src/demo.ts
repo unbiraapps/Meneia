@@ -19,6 +19,10 @@ export async function seedDemo(): Promise<void> {
   await saveSymptoms({ profileId: SELF_ID, date: addDays(today, -11), pain: 2, body: ['Cólicos', 'Cansancio'], mood: ['Sensible'], note: '' });
   await saveSymptoms({ profileId: SELF_ID, date: addDays(today, -10), pain: 1, body: ['Cólicos'], mood: ['Bien'], note: '' });
   await saveSymptoms({ profileId: SELF_ID, date: addDays(today, -40), pain: 2, body: ['Cólicos', 'Dolor de cabeza'], mood: ['Irritable'], note: '' });
+  // Síntomas en varios ciclos, para "Tus síntomas": cólicos los primeros días y dolor de cabeza antes del período
+  for (const [back, body, mood] of [[68, ['Cólicos'], []], [67, ['Cólicos', 'Cansancio'], []], [98, ['Cólicos'], ['Sensible']], [125, ['Cólicos'], []],
+    [42, ['Dolor de cabeza'], ['Irritable']], [100, ['Dolor de cabeza'], ['Irritable']], [127, ['Dolor de cabeza'], []], [154, ['Cólicos', 'Hinchazón'], []]] as [number, string[], string[]][])
+    await saveSymptoms({ profileId: SELF_ID, date: addDays(today, -back), pain: body.includes('Cólicos') ? 2 : 1, body, mood, note: '' });
   const sofi = await saveProfile({ name: 'Sofi', kind: 'child', color: '#9FD8C8', birthDate: '2012-03-12', trying: false, notYet: false, alertDays: 2 });
   for (const back of [3, 31, 60]) await savePeriod({ profileId: sofi, start: addDays(today, -back), end: addDays(today, -back + 4), flow: 'Normal', note: '' });
   await setSetting('health', { lastConsult: '', controlMonths: 12, controlOn: true,
