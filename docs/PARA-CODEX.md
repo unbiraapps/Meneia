@@ -497,7 +497,7 @@ Los cuatro errores que informó Codex quedaron arreglados, con pruebas nuevas (9
 
 - [ ] **D1. Testers.** Crear la lista de correos "Testers Meneia" con los Gmail que pase la dueña (12 o más; mejor 14 o 15 por si alguien se da de baja), o un Grupo de Google. **No guardar los correos en el repo.**
 - [ ] **D2. Canal.** Pruebas › Prueba cerrada (Alpha): países, todos **menos la Unión Europea** (igual que la decisión para iPhone; confirmar con la dueña); verificadores, la lista del paso D1; comentarios, `contacto@unbiraapps.com`.
-- [ ] **D3. Versión.** Promover a la prueba cerrada la última compilación que ya está en la prueba interna (la que sigue a la 68, con este commit). Notas de la versión: «Notas de la versión para la prueba cerrada» de `textos.md`.
+- [ ] **D3. Versión.** Promover a la prueba cerrada la compilación **69 (1.2)**, que ya está en la prueba interna (commit `4d37d76`), o una posterior si la hay. Notas de la versión: «Notas de la versión para la prueba cerrada» de `textos.md`.
 - [ ] **D4. Revisión.** Con el **OK explícito de la dueña**, «Enviar cambios a revisión» (la prueba cerrada pasa por revisión de Google; suele tardar de 1 a 7 días). No tocar producción.
 - [ ] **D5. Link.** Cuando Google la apruebe, copiar el link para unirse a la prueba y pasárselo a la dueña. Ella manda a las testers el mensaje de `docs/tienda/testers.md`.
 - [ ] **D6. Seguimiento.** Los 14 días se cuentan desde que hay 12 testers anotadas **a la vez**. Anotar acá la fecha de inicio y cuántas hay. Si alguna se da de baja, avisar a la dueña.
