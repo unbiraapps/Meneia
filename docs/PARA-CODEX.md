@@ -508,3 +508,16 @@ Los cuatro errores que informó Codex quedaron arreglados, con pruebas nuevas (9
 
 - [ ] **Anotar en `docs/PARA-CLAUDE.md`** cualquier error que informen las testers, con captura si hay.
 
+
+## Supabase propio para Meneia, en otra cuenta (Claude, 2026-12-01)
+
+Motivo: la cuenta de Unbira ya tiene 2 proyectos gratis activos (Código de Estilo prod `cbetaggnqcvvlbyxozpr` y testers `whldhhvuanyotmniscis`, que usa la beta de iPhone de Código de Estilo). Hotmart `wsnlpvkwbzzsjeunrbnr` ya está pausado. Por eso "Resume project" de Meneia falla. La dueña quiere la copia en la nube funcionando antes de los testers.
+
+**No tocar ningún proyecto de Código de Estilo** (ni pausar, ni restaurar, ni cambiar claves).
+
+- [ ] **1. Cuenta nueva de Supabase** con un email distinto al de la cuenta actual (la dueña elige cuál; no anotarlo en el repo). Una organización nueva dentro de la misma cuenta **no sirve**: el límite de 2 cuenta todos los proyectos donde la persona es dueña o admin. No agregar la cuenta vieja como miembro de la organización nueva.
+- [ ] **2. Proyecto `meneia`** en esa cuenta, región São Paulo (`sa-east-1`), plan gratis. Repetir los pasos **1, 3, 3b y 9** de la sección "Copia cifrada en la nube con Google o email" (SQL de `copias` + `borrar_mi_cuenta`, Google, email con SMTP y plantillas, Apple). El cliente OAuth de Google Cloud es el mismo: solo se pega en el proyecto nuevo. Para el SMTP, crear una clave nueva de Resend solo para Meneia (Sending access, dominio `unbiraapps.com`); no reutilizar la de Código de Estilo.
+- [ ] **3. Si el cliente web de Google tiene cargada una URL de redirección** `https://<ref-viejo>.supabase.co/auth/v1/callback`, agregar la del proyecto nuevo.
+- [ ] **4. Reemplazar valores** (no hay cambios de código): secretos de GitHub `SUPABASE_URL` y `SUPABASE_ANON_KEY` de `unbiraapps/Meneia`, y las variables `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` de Cloudflare Pages `meneia` (redesplegar). Solo la clave `anon`, nunca la `service_role`.
+- [ ] **5. Avisar en `docs/PARA-CLAUDE.md`** cuando esté, sin pegar claves. Claude compila y prueba: crear cuenta con email, mail de confirmación, Google, guardar copia, restaurar en otro celular y borrar cuenta.
+- [ ] El proyecto viejo de Meneia (pausado en la cuenta de Unbira) no tiene datos reales: dejarlo pausado; borrarlo solo con OK de la dueña.
