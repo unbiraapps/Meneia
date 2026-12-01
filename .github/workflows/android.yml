@@ -19,7 +19,7 @@ jobs:
       HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
       HAS_DRIVE: ${{ secrets.RCLONE_CONF != '' }}
       HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
-      # Copia en la nube (opcional): sin estos secretos la función queda apagada
+      # Copia en la nube: el proyecto y la clave pública están en src/cloud.ts
       VITE_GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
     steps:
       - uses: actions/checkout@v4
