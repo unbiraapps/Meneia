@@ -78,6 +78,8 @@ jobs:
           name: meneia
           path: ${{ runner.temp }}/meneia.*
       - name: Publicar para descargar desde el celular
+        # Si GitHub no deja crear la versión, siguen igual el Drive y Google Play
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
