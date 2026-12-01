@@ -1,6 +1,6 @@
 /**
  * Copia en la nube, opcional. Solo se sube el sobre cifrado en el celular (ver crypt.ts).
- * Ingreso con Google (nativo en Android) y Supabase para guardar el sobre.
+ * Ingreso con Google (Android y iPhone) o Apple (iPhone), sin email ni contraseña de cuenta. Supabase guarda el sobre.
  * Sin las variables de entorno la función queda apagada y la app sigue funcionando igual.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -10,9 +10,12 @@ import { isNative } from './notify';
 import { isIOS } from './platform';
 
 const env = import.meta.env;
-const URL_ = env.VITE_SUPABASE_URL as string | undefined;
-const ANON = env.VITE_SUPABASE_ANON_KEY as string | undefined;
-const GOOGLE = env.VITE_GOOGLE_WEB_CLIENT_ID as string | undefined;
+/** Proyecto de Supabase de Meneia (cuenta propia, 2026-12-01). La clave "anon" es pública: va dentro de la app y solo ve lo que permiten las reglas (RLS). */
+const URL_ = (env.VITE_SUPABASE_URL as string | undefined) || 'https://fqxuanuezsqfmphtgcon.supabase.co';
+const ANON = (env.VITE_SUPABASE_ANON_KEY as string | undefined) || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxeHVhbnVlenNxZm1waHRnY29uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjc0NTIsImV4cCI6MjExMTcwMzQ1Mn0.hd0j-wfni94Yq09cJe7DeEZgFc5u_IovRePtsK1GlRI';
+const GOOGLE = (env.VITE_GOOGLE_WEB_CLIENT_ID as string | undefined) || '564661569637-3ihegfafcqspb68gvmgjjpov4mj59ocf.apps.googleusercontent.com';
+/** Cliente de Google para iPhone (bundle com.unbiraapps.meneia). Vacío hasta que exista: sin él, en iPhone solo aparece Apple. */
+const GOOGLE_IOS = env.VITE_GOOGLE_IOS_CLIENT_ID as string | undefined;
 const TABLE = 'copias';
 
 /** Estado local. La clave derivada queda solo en este celular (protegido con PIN) para subir sin pedir la contraseña cada vez. */
@@ -20,14 +23,12 @@ export interface CloudState { email: string; key: string; salt: string; iter: nu
 
 export const cloudConfigured = () => !!(URL_ && ANON);
 export const cloudAvailable = () => cloudConfigured() && isNative();
-/** Entrar con Google (solo Android): necesita además el ID de cliente web de Google. */
-export const googleAvailable = () => cloudAvailable() && !!GOOGLE && !isIOS();
+/** Entrar con Google: en Android con el cliente web; en iPhone además con su cliente propio. */
+export const googleAvailable = () => cloudAvailable() && !!GOOGLE && (!isIOS() || !!GOOGLE_IOS);
 /** Entrar con Apple (solo iPhone). */
 export const appleAvailable = () => cloudAvailable() && isIOS();
 /** Bundle ID de la app de iPhone: es el "client_id" de Apple que Supabase tiene que aceptar. */
 const APPLE_CLIENT_ID = 'com.unbiraapps.meneia';
-export const MIN_ACCOUNT_PASSWORD = 8;
-const CONFIRMED_URL = 'https://meneia.unbiraapps.com/cuenta-confirmada/';
 
 let client: SupabaseClient | null = null;
 async function sb(): Promise<SupabaseClient> {
@@ -48,9 +49,11 @@ export async function currentUser(): Promise<string | null> {
   return data.session?.user.email ?? (data.session ? '' : null);
 }
 
+const googleConfig = () => (isIOS() ? { iOSClientId: GOOGLE_IOS!, iOSServerClientId: GOOGLE! } : { webClientId: GOOGLE! });
+
 export async function signInWithGoogle(): Promise<string> {
   const { SocialLogin } = await import('@capgo/capacitor-social-login');
-  await SocialLogin.initialize({ google: { webClientId: GOOGLE! } });
+  await SocialLogin.initialize({ google: googleConfig() });
   const raw = randomNonce();
   const res = await SocialLogin.login({ provider: 'google', options: { nonce: await sha256Hex(raw) } });
   const token = (res.result as { idToken?: string | null }).idToken;
@@ -70,27 +73,6 @@ export async function signInWithApple(): Promise<string> {
   const { data, error } = await (await sb()).auth.signInWithIdToken({ provider: 'apple', token, nonce: raw });
   if (error) throw error;
   return data.user?.email ?? r.response.email ?? '';
-}
-
-/** Entrar con email y contraseña. */
-export async function signInWithEmail(email: string, password: string): Promise<string> {
-  const { data, error } = await (await sb()).auth.signInWithPassword({ email: email.trim(), password });
-  if (error) throw error;
-  return data.user?.email ?? email;
-}
-
-/** Crear cuenta con email y contraseña. Devuelve 'confirm' si hay que confirmar el email antes de entrar. */
-export async function signUpWithEmail(email: string, password: string): Promise<{ email: string; confirm: boolean }> {
-  const { data, error } = await (await sb()).auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: CONFIRMED_URL } });
-  if (error) throw error;
-  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('already registered');
-  return { email: data.user?.email ?? email, confirm: !data.session };
-}
-
-/** Mail para elegir una contraseña nueva de la cuenta (no cambia la contraseña de copia). */
-export async function resetAccountPassword(email: string): Promise<void> {
-  const { error } = await (await sb()).auth.resetPasswordForEmail(email.trim(), { redirectTo: 'https://meneia.unbiraapps.com/nueva-clave/' });
-  if (error) throw error;
 }
 
 /** Trae el sobre guardado, o null si todavía no hay copia. */
@@ -163,7 +145,7 @@ export async function syncIfChanged(): Promise<void> {
 export async function signOut(): Promise<void> {
   await setCloud(null);
   try { await (await sb()).auth.signOut(); } catch { /* nada */ }
-  if (GOOGLE) try { const { SocialLogin } = await import('@capgo/capacitor-social-login'); await SocialLogin.initialize({ google: { webClientId: GOOGLE } }); await SocialLogin.logout({ provider: 'google' }); } catch { /* entró con email o ya había salido */ }
+  if (googleAvailable()) try { const { SocialLogin } = await import('@capgo/capacitor-social-login'); await SocialLogin.initialize({ google: googleConfig() }); await SocialLogin.logout({ provider: 'google' }); } catch { /* entró con Apple o ya había salido */ }
 }
 
 /** Borra la copia y la cuenta del servidor. Los datos de este celular no se tocan. */

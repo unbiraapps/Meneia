@@ -5,6 +5,8 @@ Maqueta de pantallas: "Meneia · maqueta Android" en Claude.
 
 ## Decisiones tomadas
 
+- 2026-12-01: la copia en la nube usa un Supabase propio de Meneia, en otra cuenta (el límite gratis de la cuenta de Unbira lo ocupa Código de Estilo). Se saca el ingreso con email y contraseña: Android con Google, iPhone con Apple y Google. Así no hay mails que mandar.
+
 - 2026-11-29: herramientas de prueba ocultas (7 toques en la versión, en Acerca de) para simular otra fecha. La fecha simulada vive solo en la sesión (sessionStorage), muestra un aviso arriba con "Volver a hoy" y, mientras está activa, no se programan avisos. Lo que se anota se guarda de verdad.
 
 - 2026-11-25: embarazo y posparto, versión sencilla aprobada por la dueña (reemplaza "sin contador de semanas"). Incluye Hoy con semana, barra por trimestres, fecha probable calculada (FUM + 280) y fecha del médico (estimada o programada) que no la reemplaza, tamaño con cm y g y una fruta opcional por mes, "Esta semana", controles por trimestre (los que tienen fecha avisan), síntomas propios del embarazo con aviso suave a los 5 días seguidos y "Cuándo consultar". "Terminar el embarazo" ofrece "Nació" (posparto hasta el primer período), "El embarazo terminó" (pausa sin anuncios de pantalla completa) y "Lo registré por error". Además, "Tus síntomas" en Historial: lo que se repite en 3 de los últimos 6 ciclos, una grilla por ciclo y el detalle por día; durante el embarazo, por trimestre. Los textos de salud son borrador: ver docs/EMBARAZO-CONTENIDO.md.

@@ -522,6 +522,19 @@ Motivo: la cuenta de Unbira ya tiene 2 proyectos gratis activos (Código de Esti
 - [ ] **5. Avisar en `docs/PARA-CLAUDE.md`** cuando esté, sin pegar claves. Claude compila y prueba: crear cuenta con email, mail de confirmación, Google, guardar copia, restaurar en otro celular y borrar cuenta.
 - [ ] El proyecto viejo de Meneia (pausado en la cuenta de Unbira) no tiene datos reales: dejarlo pausado; borrarlo solo con OK de la dueña.
 
+### Hecho por Claude (2026-12-01), con la dueña en el navegador
+
+- Cuenta nueva de Supabase (email y contraseña, sin GitHub), organización **Meneia** (Free), proyecto **meneia** `fqxuanuezsqfmphtgcon`, São Paulo.
+- SQL de `copias` + `borrar_mi_cuenta` aplicado. Comprobado: con la clave anon y sin sesión, `copias` da *permission denied*.
+- **Decisión de la dueña: sin email y contraseña de cuenta.** Android entra con Google; iPhone con Apple y Google. Proveedor Email **apagado**, así que no hace falta SMTP, Resend ni plantillas (los pasos 3b y 3c de arriba ya no aplican).
+- Google activado con el cliente web `564661569637-…` en Client IDs (sin secreto: el ingreso es nativo con token). Apple activado con `com.unbiraapps.meneia`.
+- Site URL `https://meneia.unbiraapps.com` y redirects `/cuenta-confirmada/` y `/nueva-clave/` (quedan por si algún día vuelve el email).
+- La URL y la clave **anon** (pública) quedan en `src/cloud.ts`. Los workflows ya no usan los secretos `SUPABASE_URL` / `SUPABASE_ANON_KEY` (apuntan al proyecto viejo): se pueden borrar de GitHub.
+
+Pendiente para Codex:
+- [ ] **Google en iPhone.** En el proyecto de Google Cloud del cliente web `564661569637-…` (la dueña entra con la cuenta dueña de ese proyecto): crear credencial OAuth **iOS**, bundle `com.unbiraapps.meneia`. Pasar el ID (es público) en `docs/PARA-CLAUDE.md`. Claude lo agrega a la app, al Info.plist y a "Client IDs" de Google en Supabase.
+- [ ] Borrar los secretos viejos `SUPABASE_URL` y `SUPABASE_ANON_KEY` de `unbiraapps/Meneia` (opcional).
+- [ ] Play Console › Seguridad de los datos: el email ahora solo llega por Google (o Apple en iPhone); sigue siendo "Dirección de correo electrónico, opcional, gestión de la cuenta". No cambia lo declarado.
 
 ## Avance de la prueba cerrada (Codex, 2026-12-01)
 
