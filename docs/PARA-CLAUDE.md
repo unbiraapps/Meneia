@@ -75,3 +75,12 @@ Codex o la dueña anotan acá los cambios de código que hacen falta. Claude Cod
 - Secreto **PLAY_SERVICE_ACCOUNT_JSON** guardado y existencia verificada en GitHub. Cuenta de servicio propia activa en Play, acceso exclusivo a Meneia con lectura y publicación en pruebas. API Android Publisher habilitada en el proyecto Meneia.
 - Agregar el paso al workflow usando el secreto, paquete `app.meneia` y canal fijo **internal**. La dueña autorizó subir futuras versiones a ese canal. Mantener fuera del flujo producción y pruebas cerradas. La API agrupa permisos de canales de prueba, así que el workflow debe fijar internal.
 - No imprimir ni guardar credenciales en el repo o artefactos. Falta validar la primera subida automática en una próxima compilación. La versión 64 ya existe en Play y no se puede volver a subir con el mismo versionCode.
+
+
+## Conexiones para prueba cerrada (Codex, 2026-12-01)
+
+- OAuth de Google de Meneia ya está **En producción**. Ficha de Play actualizada con textos, ícono lunar, gráfico y seis capturas nuevas, guardada como borrador. Declaración de salud ampliada y guardada. Política pública actualizada y app-ads.txt verificados.
+- **Bloqueo literal de Supabase al intentar Resume project:** «Unable to resume project». «Owners and administrators are limited in how many active Free Plan projects they can have across all organizations.» «Limit: 2 free projects». Se omitió el identificador personal del diálogo. No se modificó ningún proyecto de Código de Estilo.
+- La dueña decidió crear una cuenta separada para Meneia por email/contraseña. Se leyó la sección nueva del 01/12 y se entregó el enlace de registro. **Todavía no está conectado el proyecto nuevo** ni sustituidos los secretos/variables: no compilar para dar la nube por lista. Codex avisará aquí cuando termine para que Claude compile y pruebe la copia.
+- Seguridad de los datos: ajustes de cuenta opcional, eliminación, correo/ID e información sanitaria ingresados y detalles guardados. Se pulsó Guardar borrador, pero no se pudo verificar confirmación global por falta de respuesta del navegador: «js execution timed out; kernel reset, rerun your request». Codex debe verificar su persistencia y terminar el formulario antes de revisión. No es un error de código de Meneia.
+- No se envió la prueba cerrada a revisión ni a producción. Continúan pendientes SMTP/redirects/pruebas y testers/Alpha. No se necesita un cambio de código por estos pasos.

@@ -476,11 +476,11 @@ Los cuatro errores que informó Codex quedaron arreglados, con pruebas nuevas (9
 
 ### A. Antes de invitar a testers: que todo funcione para gente de afuera
 
-- [ ] **A1. Google OAuth en producción.** Google Cloud › proyecto Meneia (`disco-catcher-513914-n8`) › Pantalla de consentimiento › **Publicar app**. Mientras esté en "Prueba", solo los usuarios de prueba pueden entrar con Google. Los permisos son `openid`, `email` y `profile` (no sensibles), así que no hace falta verificación de Google.
+- [x] **A1. Google OAuth en producción.** Google Cloud › proyecto Meneia (`disco-catcher-513914-n8`) › Pantalla de consentimiento › **Publicar app**. Mientras esté en "Prueba", solo los usuarios de prueba pueden entrar con Google. Los permisos son `openid`, `email` y `profile` (no sensibles), así que no hace falta verificación de Google.
 - [ ] **A2. SMTP propio en Supabase.** El correo de Supabase de fábrica solo manda mails a los miembros del equipo, así que las testers no reciben la confirmación de cuenta ni el "Me olvidé la contraseña". Configurar SMTP (Resend o Zoho de `contacto@unbiraapps.com`), con remitente "Meneia". Probar con una cuenta nueva.
 - [ ] **A3. Supabase › Authentication › URL Configuration.** Site URL `https://meneia.unbiraapps.com`. En Redirect URLs agregar `https://meneia.unbiraapps.com/cuenta-confirmada/` y `https://meneia.unbiraapps.com/nueva-clave/`.
-- [ ] **A4. Web publicada.** Comprobar que `https://meneia.unbiraapps.com/privacidad/` ya muestra los tests de embarazo, la fecha del médico y los controles. Si no, volver a desplegar Cloudflare Pages desde `main`.
-- [ ] **A5. app-ads.txt de AdMob.** La cuenta de AdMob de Meneia tiene que figurar en `https://unbiraapps.com/app-ads.txt` (el sitio de la ficha es un subdominio de `unbiraapps.com`). Agregar la línea que da AdMob (Apps › Meneia › app-ads.txt) **sin borrar la de Código de Estilo**.
+- [x] **A4. Web publicada.** Comprobar que `https://meneia.unbiraapps.com/privacidad/` ya muestra los tests de embarazo, la fecha del médico y los controles. Si no, volver a desplegar Cloudflare Pages desde `main`.
+- [x] **A5. app-ads.txt de AdMob.** La cuenta de AdMob de Meneia tiene que figurar en `https://unbiraapps.com/app-ads.txt` (el sitio de la ficha es un subdominio de `unbiraapps.com`). Agregar la línea que da AdMob (Apps › Meneia › app-ads.txt) **sin borrar la de Código de Estilo**.
 
 ### B. Play Console › Política › Contenido de la app
 
@@ -489,9 +489,9 @@ Los cuatro errores que informó Codex quedaron arreglados, con pruebas nuevas (9
 
 ### C. Ficha principal de Play Store (guardar como borrador)
 
-- [ ] Textos de la sección «Google Play» de `docs/tienda/textos.md`. La descripción completa es la «Descripción larga», que ahora incluye embarazo, síntomas por ciclo y pastillas opcionales, sin la frase «tus datos no salen de tu celular».
-- [ ] **Ícono:** `store-assets/android/icono-play-512.png`. **Gráfico destacado:** `store-assets/android/grafico-destacado.png` (nuevo, con la M lunar).
-- [ ] **Capturas de teléfono, en este orden:** `1-hoy`, `2-calendario`, `3-sintomas`, `4-embarazo`, `5-familia`, `6-perfil` (1080×1920, nuevas). Borrar las capturas viejas de la ficha.
+- [x] Textos de la sección «Google Play» de `docs/tienda/textos.md`. La descripción completa es la «Descripción larga», que ahora incluye embarazo, síntomas por ciclo y pastillas opcionales, sin la frase «tus datos no salen de tu celular».
+- [x] **Ícono:** `store-assets/android/icono-play-512.png`. **Gráfico destacado:** `store-assets/android/grafico-destacado.png` (nuevo, con la M lunar).
+- [x] **Capturas de teléfono, en este orden:** `1-hoy`, `2-calendario`, `3-sintomas`, `4-embarazo`, `5-familia`, `6-perfil` (1080×1920, nuevas). Borrar las capturas viejas de la ficha.
 
 ### D. Prueba cerrada
 
@@ -521,3 +521,17 @@ Motivo: la cuenta de Unbira ya tiene 2 proyectos gratis activos (Código de Esti
 - [ ] **4. Reemplazar valores** (no hay cambios de código): secretos de GitHub `SUPABASE_URL` y `SUPABASE_ANON_KEY` de `unbiraapps/Meneia`, y las variables `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` de Cloudflare Pages `meneia` (redesplegar). Solo la clave `anon`, nunca la `service_role`.
 - [ ] **5. Avisar en `docs/PARA-CLAUDE.md`** cuando esté, sin pegar claves. Claude compila y prueba: crear cuenta con email, mail de confirmación, Google, guardar copia, restaurar en otro celular y borrar cuenta.
 - [ ] El proyecto viejo de Meneia (pausado en la cuenta de Unbira) no tiene datos reales: dejarlo pausado; borrarlo solo con OK de la dueña.
+
+
+## Avance de la prueba cerrada (Codex, 2026-12-01)
+
+- [x] A1: Google Auth Platform del proyecto `disco-catcher-513914-n8` muestra **En producción**. Se publicó el consentimiento OAuth; no se publicó la app en Play.
+- [x] A4: política pública comprobada por HTTPS (HTTP 200), con tests de embarazo, fecha del médico y controles: https://meneia.unbiraapps.com/privacidad/. Cloudflare Pages ya sirve el commit `4d37d76`, despliegue `001c919c-e8d6-4311-9b51-2391f925a1ca`. El navegador conservaba una respuesta antigua; el contenido público directo sí está actualizado. No se cambió el despliegue.
+- [x] A5: https://unbiraapps.com/app-ads.txt ya contiene la línea del editor compartido `pub-9080053541566091`. No hace falta duplicarla y no se modificó la de Código de Estilo.
+- [x] C: ficha guardada **como borrador**, confirmación «Se guardó el borrador». Nombre y textos de `docs/tienda/textos.md` (descripción larga de 1.843 caracteres), ícono `icono-play-512.png`, gráfico destacado nuevo y seis capturas nuevas en orden: Hoy, Calendario, Síntomas, Embarazo, Familia, Perfil. Se quitaron las capturas anteriores de la ficha. Panel: https://play.google.com/console/u/1/developers/7592822914289724121/app/4975223863463427352/store-listings/default/edit
+- [x] B, salud: guardada la adición de **Salud reproductiva y sexual**, conservando Seguimiento del período y Administración de medicamentos y tratamientos (pastillas). Play confirmó «Se guardó el cambio. Envíalo a revisión en Descripción general de la publicación». Sin requisitos regionales adicionales.
+- [ ] B, resto: Play muestra 10 declaraciones completadas y ninguna que requiera atención, pero falta verificar/actualizar sus respuestas actuales. Seguridad de los datos estaba desactualizada (sin cuentas ni eliminación): se ingresaron email y contraseña/OAuth, URL de eliminación, correo e ID de usuario opcionales para administración de cuenta, e información sanitaria opcional para la copia. Los tres detalles se guardaron; se pulsó Guardar borrador, pero el navegador dejó de responder antes de confirmar el guardado global. **Verificar al retomar; no declarar B completa ni enviar a revisión todavía.**
+- [ ] A2/A3: Supabase antiguo no se pudo reactivar por límite de proyectos gratis. La dueña decidió crear una cuenta propia distinta para Meneia con email/contraseña, según la nueva sección de este documento. Registro: https://supabase.com/dashboard/sign-up. Cuenta, proyecto nuevo, SMTP, redirects, sustitución de secretos/variables y pruebas siguen pendientes. No se tocó ningún proyecto de Código de Estilo; el antiguo Meneia permanece pausado.
+- [x] Servicio anterior identificado mediante lectura de `work/app-store/RETOMAR-IOS.md` y documentos de Google Play de Código de Estilo: **Testers Community**, crédito Starter. Oferta pública consultada el 01/12: Starter, 15 testers, 14 días, pago único **EUR 14** en la página consultada; confirmar moneda e importe final en checkout. https://www.testerscommunity.com/pricing
+- El proveedor indica que entrega una **lista de testers** para pegar en Play Console y pide el enlace público de adhesión de la prueba cerrada; admite instrucciones de preparación/ingreso. No requiere acceso a Play Console. Fuente: https://www.testerscommunity.com/faq (Guarantee & safety / Getting started). Para Meneia: paquete `app.meneia`, español, uso principal sin cuenta, nube opcional; falta el enlace aprobado de Alpha. La dueña contrata y paga; no se realizó compra, pedido ni mensaje al servicio. No se copiaron correos de testers al repo.
+- [ ] D: canal Alpha y promoción de 69 (1.2), países fuera de la UE y testers pendientes. La autorización de enviar la prueba cerrada a revisión sigue condicionada a A/B/C completas. No se envió nada a revisión ni a producción. **No empezó el cómputo de 14 días**: falta verificar 12 adhesiones simultáneas.
