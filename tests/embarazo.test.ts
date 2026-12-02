@@ -169,3 +169,15 @@ describe('interruptor de pastillas', () => {
     expect(usesPills({ ...me, id: 2, kind: 'child', pills: true }, A)).toBe(false);
   });
 });
+
+import { setPillsFeature, usesPills as usesPills2 } from '../src/calc';
+describe('pastillas apagadas en Android', () => {
+  it('usesPills da false aunque el perfil las tenga activas', () => {
+    const p = { id: 'self', kind: 'self', name: 'Yo', pills: true } as any;
+    const A = { onPill: true, lastPill: null } as any;
+    expect(usesPills2(p, A)).toBe(true);
+    setPillsFeature(false);
+    expect(usesPills2(p, A)).toBe(false);
+    setPillsFeature(true);
+  });
+});

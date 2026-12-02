@@ -47,7 +47,7 @@ Las fechas son estimaciones según tus ciclos anteriores. Meneia no es un métod
 | Nombre | Meneia · Ciclo menstrual | 30 |
 | Subtítulo | Tu ciclo, a tu ritmo | 30 |
 | Texto promocional | Seguí tu ciclo, tus pastillas y los días de tus hijas con avisos discretos. Con PIN o Face ID y copia de seguridad cifrada opcional. | 170 |
-| Palabras clave | período,menstruación,regla,calendario,ovulación,fértil,pastillas,síntomas,hijas,ginecóloga,ciclo | 100 |
+| Palabras clave | período,menstruación,regla,calendario,ovulación,fértil,pastillas,síntomas,hijas,ginecóloga,ciclo (App Store; en iPhone las pastillas siguen) | 100 |
 | Categoría principal | Salud y forma física | |
 | Categoría secundaria | Estilo de vida | |
 | Precio de la app | Gratis | |
@@ -124,7 +124,7 @@ Rastreo: **No** (sin ATT, sin IDFA).
 | --- | --- | --- |
 | Nombre | Meneia: ciclo menstrual | 30 |
 | Descripción breve | Tu ciclo a tu ritmo: síntomas, embarazo y avisos discretos. | 80 |
-| Descripción completa | La descripción larga de arriba, igual | 4.000 |
+| Descripción completa | La descripción larga de arriba, **sin la línea «• Pastillas anticonceptivas (opcional)…»**: en Android las pastillas están apagadas (2026-12-02). | 4.000 |
 | Categoría | Salud y bienestar | |
 | Sitio web | https://meneia.unbiraapps.com/soporte/ | |
 | Ícono | `store-assets/android/icono-play-512.png` (512×512) | |

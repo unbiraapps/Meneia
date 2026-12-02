@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ageOn, canTry, fmtLong, usesPills } from '../calc';
+import { ageOn, canTry, fmtLong, pillsFeatureOn, usesPills } from '../calc';
 import { saveProfile } from '../db';
 import { useStore } from './store';
 import { Avatar, Icon, Switch, useToast } from './ui';
@@ -59,11 +59,11 @@ export function Perfil({ onLock }: { onLock: () => void }) {
               <small>{!me.birthDate ? 'Cargá tu fecha de nacimiento para activarlo' : !tryOk ? 'Disponible desde los 18 años' : me.trying ? 'Activo: ves los mejores días para buscar' : 'Apagado: no se muestra nada sobre embarazo'}</small></div>
             {tryOk && <Switch on={me.trying} label="Buscar embarazo" variant="try" onChange={setTrying} />}
           </div>
-          <div className="setting" style={pillsOn ? { background: 'var(--pill-bg)' } : undefined}>
+          {pillsFeatureOn() && <div className="setting" style={pillsOn ? { background: 'var(--pill-bg)' } : undefined}>
             <div className="stack grow"><b style={{ color: pillsOn ? 'var(--lavender)' : undefined }}>Pastillas anticonceptivas</b>
               <small>{pillsOn ? 'Activo: toma diaria y aviso para comprar' : 'Apagado: no se muestra ni avisa nada de pastillas'}</small></div>
             <Switch on={pillsOn} label="Pastillas anticonceptivas" onChange={setPills} />
-          </div>
+          </div>}
           {pillsOn && (
             <button type="button" className="list-item" onClick={() => setSub('pastillas')}><span style={{ color: 'var(--plum)' }}><Icon.pill /></span>
               <span className="grow"><b>Configurar pastillas</b><small>{ev ? (ev.type === 'stop' ? `Las dejaste el ${fmtLong(ev.date)}` : `${self.A.onPill ? 'Las estás tomando' : 'Tomás'} desde el ${fmtLong(ev.date)}`) : 'Toma diaria y aviso para comprar'}</small></span><Icon.chev /></button>

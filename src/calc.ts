@@ -553,8 +553,15 @@ export const canSayNotYet = (A: Analysis, today: string) => !!A.next && !A.pregn
 export const isPending = (A: Analysis) => !A.pregnantSince && A.late > 0;
 
 /** Tests y embarazo: solo el perfil propio, con 18 años o más y "Buscar embarazo" activo (o un embarazo ya registrado). */
+let pillsFeature = true;
+/**
+ * Pastillas como función de la app. En Android está apagada (2026-12-02): Google cuenta los recordatorios de
+ * medicación como app "médica" y eso exige cuenta de organización. Los datos guardados no se borran.
+ */
+export const setPillsFeature = (on: boolean) => { pillsFeature = on; };
+export const pillsFeatureOn = () => pillsFeature;
 /** ¿Se muestra lo de pastillas (perfil, anotar período, Hoy y avisos)? Lo decide el interruptor del perfil. */
-export const usesPills = (p: Profile, A: Analysis) => p.kind === 'self' && (p.pills ?? (A.onPill || !!A.lastPill));
+export const usesPills = (p: Profile, A: Analysis) => pillsFeature && p.kind === 'self' && (p.pills ?? (A.onPill || !!A.lastPill));
 
 export const showsPregnancy = (p: Profile, today: string, rs: Registro[]) => canTry(p, today) && (p.trying || !!activePregnancy(rs));
 

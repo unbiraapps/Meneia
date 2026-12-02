@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { addDays, daysBetween, fmtLong, fmtShort, plural } from '../calc';
+import { addDays, daysBetween, fmtLong, fmtShort, pillsFeatureOn, plural } from '../calc';
 import { setSetting } from '../db';
 import { useStore, withLast, type Consult, type Health } from './store';
 import { Sheet, Switch, useToast } from './ui';
 
-const REASONS = ['Control anual', 'Por mi ciclo', 'Por dolor', 'Por pastillas', 'Otro'];
+const REASONS = () => ['Control anual', 'Por mi ciclo', 'Por dolor', ...(pillsFeatureOn() ? ['Por pastillas'] : []), 'Otro'];
 
 export function Salud() {
   const { health, today, refresh, afterSave } = useStore();
@@ -91,7 +91,7 @@ function ConsultSheet({ consult, onClose, onSave }: { consult: Consult | null; o
     <Sheet title={consult ? 'Editar consulta' : 'Anotar una consulta'} onClose={onClose}>
       <label className="field">Fecha<input type="date" value={date} max={today} onChange={e => { setDate(e.target.value); setErr(''); }} /></label>
       <div className="stack" style={{ gap: 6 }}><span className="eyebrow">Motivo</span>
-        <div className="chips" role="radiogroup" aria-label="Motivo">{REASONS.map(r => <button key={r} type="button" role="radio" aria-checked={reason === r} className={'chip' + (reason === r ? ' on' : '')} onClick={() => setReason(r)}>{r}</button>)}</div></div>
+        <div className="chips" role="radiogroup" aria-label="Motivo">{REASONS().map(r => <button key={r} type="button" role="radio" aria-checked={reason === r} className={'chip' + (reason === r ? ' on' : '')} onClick={() => setReason(r)}>{r}</button>)}</div></div>
       <label className="field">Nota (lo que te dijeron, qué tenés que hacer)<textarea rows={3} maxLength={300} value={note} onChange={e => setNote(e.target.value)} /></label>
       {err && <p className="err" role="alert">{err}</p>}
       <button type="button" className="btn" onClick={() => { if (!date || date > today) return setErr('Elegí una fecha que no sea futura.'); onSave({ date, reason, note: note.trim().slice(0, 300) }); }}>Guardar</button>

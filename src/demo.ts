@@ -30,7 +30,7 @@ export async function seedDemo(): Promise<void> {
     consults: [{ date: addDays(today, -150), reason: 'Control anual', note: '' }, { date: addDays(today, -520), reason: 'Por mi ciclo', note: '' }] });
   await setSetting('familyMode', true);
   // Sin anuncios en las capturas
-  await setSetting('ads', { plan: 'premium', installDate: addDays(today, -60), lastInterstitial: '', adFreeUntil: '' });
+  await setSetting('ads', { plan: 'free', installDate: today, lastInterstitial: '', adFreeUntil: '' });
   await setSetting('pinPromptDismissed', true);
   await setSetting('onboarded', true);
 }

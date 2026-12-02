@@ -602,3 +602,16 @@ Google rechazó Alpha 73 por "Requisitos de Play Console": las **apps médicas**
 - [ ] **3.** Aprovechar ahora (la revisión ya terminó): IARC con «Compras digitales: no» y Seguridad de los datos sin «Historial de compras».
 - [ ] **4.** Con el **OK de la dueña**, volver a enviar a revisión la Alpha (73, o la 74 si ya está en la prueba interna). En «Notas para la revisión», si las pide: `Meneia is a period tracker (Health & Fitness > Period Tracking). Contraceptive pill reminders and pregnancy logging are part of cycle tracking; the app does not diagnose, treat or provide medical services.`
 - [ ] **5.** Si Google vuelve a rechazarla por lo mismo, **no reenviar de nuevo**: avisar a Claude y a la dueña. Las salidas serían apelar desde el aviso o pasar a una cuenta de organización (necesita una empresa registrada y número D-U-N-S), y lo decide la dueña.
+
+
+## Pastillas apagadas en Android para declarar solo «Seguimiento del período» (Claude, 2026-12-02)
+
+Decisión de la dueña: en **Android** se apagan las pastillas (aviso diario, pantalla, interruptor en Perfil, opción al anotar el período y motivo de consulta). En **iPhone siguen**. Los datos ya guardados no se borran. Sale en la compilación **75**, que se sube sola a la prueba interna. La 74 no llegó a Play: el workflow ahora sube aunque haya cambios de la consola pendientes de revisión, y esos se envían desde la consola.
+
+- [ ] **1.** Esperar que la **75** figure en la prueba interna. Probarla: Perfil no muestra «Pastillas anticonceptivas».
+- [ ] **2.** Apps de salud: dejar **solo «Seguimiento del período»**. Desmarcar «Administración de medicamentos y tratamientos» y «Salud reproductiva y sexual». El registro de embarazo pausa las fechas del ciclo y es parte del seguimiento; no da servicios médicos.
+- [ ] **3.** Ficha: descripción larga **sin** la línea de pastillas (`textos.md`, sección Google Play). Reemplazar la captura **6-perfil** por la nueva (`store-assets/android/6-perfil.png`, sin pastillas).
+- [ ] **4.** IARC: aceptar los términos de IARC (autorizado por la dueña) y completar con «Compras digitales: no».
+- [ ] **5.** Alpha: reemplazar la 73 por la **75**.
+- [ ] **6.** Con el OK de la dueña, enviar a revisión. Si piden notas: `Meneia is a period tracker (Health & Fitness > Period Tracking): cycle, ovulation and fertility-awareness estimates, symptoms and an optional pregnancy log that pauses cycle predictions. It has no medication reminders and provides no medical services.`
+- [ ] **7.** Si la rechazan otra vez: no reenviar. Enviar el ticket preparado y avisar.
