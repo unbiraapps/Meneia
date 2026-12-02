@@ -591,3 +591,14 @@ Estado: Alpha 73 enviada a revisión en Play (178 países). Starter de Testers C
 | 11 | A los 14 días: solicitar producción en Play (preguntas sobre la prueba; respuestas en `docs/tienda/testers.md` y lo que cuenten las testers). | Dueña + Codex | 5 |
 
 Anotar el avance en `docs/PARA-CLAUDE.md` y hacer push.
+
+
+## Alpha 73 rechazada: requisito de cuenta de organización (Claude, 2026-12-02)
+
+Google rechazó Alpha 73 por "Requisitos de Play Console": las **apps médicas** solo las puede publicar una cuenta de **organización**, y la de Unbira es **personal**. La causa es la declaración de Apps de salud: incluía **«Administración de medicamentos y tratamientos»** (por el aviso de pastillas), que está dentro de la sección **Médico**. «Seguimiento del período» está en **Salud y fitness** y no exige organización.
+
+- [ ] **1.** Play › Política › Contenido de la app › **Apps de salud**: dejar marcado **solo «Seguimiento del período»**. Desmarcar todo lo de «Médico». Guardar y reabrir para verificar.
+- [ ] **2.** Revisar que la categoría de la app siga en **Salud y forma física** (no «Medicina»).
+- [ ] **3.** Aprovechar ahora (la revisión ya terminó): IARC con «Compras digitales: no» y Seguridad de los datos sin «Historial de compras».
+- [ ] **4.** Con el **OK de la dueña**, volver a enviar a revisión la Alpha (73, o la 74 si ya está en la prueba interna). En «Notas para la revisión», si las pide: `Meneia is a period tracker (Health & Fitness > Period Tracking). Contraceptive pill reminders and pregnancy logging are part of cycle tracking; the app does not diagnose, treat or provide medical services.`
+- [ ] **5.** Si Google vuelve a rechazarla por lo mismo, **no reenviar de nuevo**: avisar a Claude y a la dueña. Las salidas serían apelar desde el aviso o pasar a una cuenta de organización (necesita una empresa registrada y número D-U-N-S), y lo decide la dueña.

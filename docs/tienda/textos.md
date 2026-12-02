@@ -148,7 +148,7 @@ Primera versión de prueba de Meneia. Probá anotar tu período, cómo te sentí
 | Anuncios | Sí, contiene anuncios (AdMob, no personalizados). |
 | Clasificación del contenido (IARC) | Categoría: referencia, noticias o educación / salud. Sin violencia, sexo, lenguaje, drogas ni apuestas. Sin interacción entre usuarias ni contenido generado. Comparte ubicación: no. Compras digitales: no. |
 | Público objetivo | **18 años o más.** No está diseñada para niñas ni niños. Los perfiles de hijas los maneja la madre o el padre desde su celular. |
-| Apps de salud (Health apps) | **Salud y fitness › Seguimiento del período** (ciclo, ovulación y fertilidad). Si el formulario lo separa, marcar también **Salud sexual y reproductiva**, por el registro de embarazo y posparto. No es un dispositivo médico. No usa Health Connect. |
+| Apps de salud (Health apps) | **Solo «Salud y fitness › Seguimiento del período»** (Period Tracking). **No marcar nada de la sección «Médico»** (ni «Administración de medicamentos y tratamientos» ni «Salud sexual y reproductiva»): Google exige cuenta de **organización** para las apps médicas y la cuenta de Unbira es personal. Los recordatorios de pastillas anticonceptivas y el registro de embarazo son parte del seguimiento del ciclo. |
 | Seguridad de los datos | Ver la tabla siguiente. |
 | Funciones financieras, app del gobierno, noticias, COVID-19 | No. |
 | ID de publicidad | Sí, lo usa el SDK de AdMob (publicidad y análisis del anuncio). |
