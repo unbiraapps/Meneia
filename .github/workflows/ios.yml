@@ -12,6 +12,11 @@ on:
         description: 'Firmar y subir a TestFlight (no envía a revisión)'
         type: boolean
         default: false
+      mac:
+        description: 'Mac de GitHub (si macos-26 no tiene lugar, probar macos-15)'
+        type: choice
+        options: [macos-26, macos-15, macos-15-intel]
+        default: macos-26
       anuncios_reales:
         description: 'Usar los IDs reales de AdMob (solo para la versión que va a la tienda)'
         type: boolean
@@ -23,7 +28,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   simulador:
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac || 'macos-26' }}
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +37,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Elegir Xcode 26 (en macos-15 no es el predeterminado)
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
       - run: npm test
       - name: Armar la web (anuncios de prueba, datos inventados y recorrido de pestañas para las capturas)
         run: npm run build
@@ -71,7 +81,7 @@ jobs:
   testflight:
     if: github.event_name == 'workflow_dispatch' && inputs.subir
     needs: simulador
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac || 'macos-26' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -80,6 +90,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Elegir Xcode 26 (en macos-15 no es el predeterminado)
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
       - name: Armar la web
         run: npm run build
         env:
