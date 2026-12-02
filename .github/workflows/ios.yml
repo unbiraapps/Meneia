@@ -118,6 +118,14 @@ jobs:
           N=$(( LATEST + 1 )); [ "$N" -lt "${{ github.run_number }}" ] && N=${{ github.run_number }}
           (cd ios/App && agvtool new-version -all "$N")
           echo "BUILD_NUMBER=$N" >> "$GITHUB_ENV"
+      - name: Para la tienda hacen falta los IDs reales de AdMob
+        if: inputs.anuncios_reales
+        env:
+          A: ${{ secrets.ADMOB_IOS_APP_ID }}
+          B: ${{ secrets.ADMOB_IOS_BANNER_ID }}
+        run: |
+          if [ -z "$A" ] || [ -z "$B" ]; then echo "::error::Faltan los secretos ADMOB_IOS_APP_ID / ADMOB_IOS_BANNER_ID (los carga Codex)"; exit 1; fi
+          echo "IDs reales de AdMob presentes"
       - name: Compilar IPA firmada
         env:
           GAD_ID: ${{ inputs.anuncios_reales && secrets.ADMOB_IOS_APP_ID || 'ca-app-pub-3940256099942544~1458002511' }}
