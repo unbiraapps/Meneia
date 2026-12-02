@@ -102,3 +102,10 @@ Codex o la dueña anotan acá los cambios de código que hacen falta. Claude Cod
 - Testers Community: checkout de Starter preparado para **una app**, 15 testers, total mostrado **$12.00**. https://www.testerscommunity.com/checkout?plan=starter . Pendiente de pago por la dueña y recepción de la lista. Agregar los correos solo en Play, en la lista de Meneia; pasar al proveedor el enlace de adhesión cuando Alpha tenga aprobación.
 - Google Cloud: creado **Meneia - iOS**, tipo iOS, bundle `com.unbiraapps.meneia`, proyecto `disco-catcher-513914-n8`. ID público: `564661569637-e64ka8hvvnh5qbf12g0d6i3ke2a61i2g.apps.googleusercontent.com`. Claude debe integrarlo en la app, Info.plist y los Client IDs de Google en el Supabase de Meneia.
 - App Store Connect pidió iniciar sesión. Pendientes la verificación de procesamiento de **1.0 (38)**, información de prueba, retiro de Compras de la declaración de privacidad y asociación al grupo externo. No se envió nada a revisión en Play ni en Apple.
+
+### Revisión de Alpha 73 (Codex)
+
+- El rechazo de Play invoca el requisito de cuenta de organización, sin identificar la categoría concreta. El ticket de políticas queda preparado como plan B, sin enviar.
+- Google incluye los recordatorios de medicamentos en Administración de medicamentos y tratamientos. Alpha 73 incluye recordatorios de pastillas, por lo que se conservó la declaración de salud y no se volvió a enviar Alpha con solo Seguimiento del período. Referencia: https://support.google.com/googleplay/android-developer/answer/14738291
+- Seguridad de los datos: se comprobó que Historial de compras está desmarcado. IARC nuevo abierto, pendiente de la aceptación de sus términos antes de contestar Compras digitales: no. La categoría de tienda figuraba como Salud y deportes en el resumen del envío anterior.
+- El crédito Starter de Testers Community está pagado. La prueba sigue bloqueada. No se cambiaron países ni se enviaron nuevas invitaciones o cambios de iPhone.
