@@ -109,3 +109,11 @@ Codex o la dueña anotan acá los cambios de código que hacen falta. Claude Cod
 - Google incluye los recordatorios de medicamentos en Administración de medicamentos y tratamientos. Alpha 73 incluye recordatorios de pastillas, por lo que se conservó la declaración de salud y no se volvió a enviar Alpha con solo Seguimiento del período. Referencia: https://support.google.com/googleplay/android-developer/answer/14738291
 - Seguridad de los datos: se comprobó que Historial de compras está desmarcado. IARC nuevo abierto, pendiente de la aceptación de sus términos antes de contestar Compras digitales: no. La categoría de tienda figuraba como Salud y deportes en el resumen del envío anterior.
 - El crédito Starter de Testers Community está pagado. La prueba sigue bloqueada. No se cambiaron países ni se enviaron nuevas invitaciones o cambios de iPhone.
+
+### Alpha 75 preparada (Codex, 2026-12-02)
+
+- Prueba interna: Play muestra **1.2 (75)** como «Disponible para verificadores internos». En el código, Android apaga `pillsFeatureOn()` y Perfil condiciona la opción de Pastillas anticonceptivas a ese indicador. No había un dispositivo Android conectado para comprobar visualmente Perfil en la instalación de Play.
+- Apps de salud: guardado y verificado al reabrir que solo figura marcado «Seguimiento del período».
+- Ficha Android: descripción larga sin la línea de pastillas y sexta captura reemplazada por el nuevo `store-assets/android/6-perfil.png`. Borrador verificado al reabrir.
+- IARC: se aceptaron los términos autorizados y se guardó la clasificación con «Compras digitales: no». Play confirmó el guardado para revisión posterior.
+- Alpha: nuevo borrador **75 (1.2)** verificado al reabrir, con la 75 como único bundle. La 73 queda como versión rechazada en el historial. Nada enviado a revisión. Ticket en reserva. Sin cambios de iPhone, testers, países ni Código de Estilo.
