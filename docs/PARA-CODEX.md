@@ -628,7 +628,7 @@ La dueña autorizó hoy: **enviar Alpha 75 a revisión en Play** y **publicar Me
 
 ### B. iPhone a la App Store
 - [ ] **B1. AdMob iPhone (bloqueante).** La compilación de tienda se arma con los IDs **reales** de AdMob, y el workflow ahora se frena si faltan. Si no están: en AdMob crear la app iOS "Meneia" (no publicada) con banner, intersticial y bonificado, y cargar en GitHub los secretos `ADMOB_IOS_APP_ID` (el `~`), `ADMOB_IOS_BANNER_ID`, `ADMOB_IOS_INTERSTITIAL_ID` y `ADMOB_IOS_REWARDED_ID`. Avisar en `docs/PARA-CLAUDE.md` para que Claude relance la compilación. Sin rastreo: no crear mensaje ATT.
-- [ ] **B2. Compilación.** Claude lanzó la versión de tienda (con anuncios reales). El número queda anotado abajo cuando suba. **No usar la 38 ni la 39 para la tienda:** tienen anuncios de prueba.
+- [ ] **B2. Compilación.** Claude lanzó la versión de tienda (con anuncios reales). Es la **1.0 (43)**, subida el 2026-12-02 con los IDs reales de AdMob (ya estaban en GitHub, así que B1 no hace falta). **No usar la 38 ni la 39 para la tienda:** tienen anuncios de prueba.
 - [ ] **B3. Versión 1.0 en App Store Connect** (textos en `docs/tienda/textos.md`, sección App Store):
   - Nombre, subtítulo, texto promocional, descripción, palabras clave, URL de soporte `https://meneia.unbiraapps.com/soporte/`, URL de privacidad `https://meneia.unbiraapps.com/privacidad/`, copyright.
   - **Capturas de 6,9"**: las nuevas que deja Claude en `store-assets/ios/`. Reemplazar todas: las anteriores mostraban la suscripción.
