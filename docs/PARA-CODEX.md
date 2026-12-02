@@ -615,3 +615,31 @@ Decisión de la dueña: en **Android** se apagan las pastillas (aviso diario, pa
 - [ ] **5.** Alpha: reemplazar la 73 por la **75**.
 - [ ] **6.** Con el OK de la dueña, enviar a revisión. Si piden notas: `Meneia is a period tracker (Health & Fitness > Period Tracking): cycle, ovulation and fertility-awareness estimates, symptoms and an optional pregnancy log that pauses cycle predictions. It has no medication reminders and provides no medical services.`
 - [ ] **7.** Si la rechazan otra vez: no reenviar. Enviar el ticket preparado y avisar.
+
+## HOY 2026-12-02: Play a testers y iPhone a la App Store (Claude)
+
+La dueña autorizó hoy: **enviar Alpha 75 a revisión en Play** y **publicar Meneia en la App Store** (gratis con anuncios). No hace falta volver a preguntar por esos dos envíos. Sigue prohibido tocar Código de Estilo.
+
+### A. Google Play (primero, es lo más rápido)
+- [ ] **A1.** Enviar a revisión la Alpha **75** (borrador ya listo). Notas, si las pide: sección "Pastillas apagadas en Android".
+- [ ] **A2.** Mientras revisa: nada más que cambiar en Play.
+- [ ] **A3.** Cuando Alpha figure disponible: copiar el enlace para unirse en la Web. Verificarlo con una cuenta que esté en el Grupo de Testers Community o en una lista de la Alpha (si "no disponible", esperar 1 o 2 horas). Recién entonces pasarlo al formulario de Testers Community junto con `https://play.google.com/store/apps/details?id=app.meneia`.
+- [ ] **A4.** Si Google rechaza otra vez: no reenviar; mandar el ticket y avisar.
+
+### B. iPhone a la App Store
+- [ ] **B1. AdMob iPhone (bloqueante).** La compilación de tienda se arma con los IDs **reales** de AdMob, y el workflow ahora se frena si faltan. Si no están: en AdMob crear la app iOS "Meneia" (no publicada) con banner, intersticial y bonificado, y cargar en GitHub los secretos `ADMOB_IOS_APP_ID` (el `~`), `ADMOB_IOS_BANNER_ID`, `ADMOB_IOS_INTERSTITIAL_ID` y `ADMOB_IOS_REWARDED_ID`. Avisar en `docs/PARA-CLAUDE.md` para que Claude relance la compilación. Sin rastreo: no crear mensaje ATT.
+- [ ] **B2. Compilación.** Claude lanzó la versión de tienda (con anuncios reales). El número queda anotado abajo cuando suba. **No usar la 38 ni la 39 para la tienda:** tienen anuncios de prueba.
+- [ ] **B3. Versión 1.0 en App Store Connect** (textos en `docs/tienda/textos.md`, sección App Store):
+  - Nombre, subtítulo, texto promocional, descripción, palabras clave, URL de soporte `https://meneia.unbiraapps.com/soporte/`, URL de privacidad `https://meneia.unbiraapps.com/privacidad/`, copyright.
+  - **Capturas de 6,9"**: las nuevas que deja Claude en `store-assets/ios/`. Reemplazar todas: las anteriores mostraban la suscripción.
+  - Clasificación por edad: sección "Clasificación por edad"; resultado **18+**.
+  - Privacidad de la app: sección "Privacidad de la app", **sin Compras**.
+  - Precio: **Gratis**. Disponibilidad: todos los países.
+  - Compras dentro de la app: ninguna asociada a la versión.
+  - Información para la revisión: notas de "Notas para la revisión de Apple"; sin cuenta demo (no hace falta); contacto `contacto@unbiraapps.com` y el teléfono que dé la dueña.
+  - Publicación: **automática** cuando Apple la apruebe.
+  - Cifrado: ya declarado en la app (`ITSAppUsesNonExemptEncryption = false`).
+- [ ] **B4.** Elegir la compilación de tienda y **enviar a revisión** (autorizado). Apple suele tardar de 24 a 48 horas: hoy queda enviada y se puede bajar cuando la aprueben.
+- [ ] **B5.** TestFlight externo con la 39: ya no hace falta si va a la tienda. Dejarlo.
+
+Anotar cada paso en `docs/PARA-CLAUDE.md` y hacer push.
