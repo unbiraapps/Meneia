@@ -497,7 +497,7 @@ Los cuatro errores que informó Codex quedaron arreglados, con pruebas nuevas (9
 
 - [ ] **D1. Testers.** Crear la lista de correos "Testers Meneia" con los Gmail que pase la dueña (12 o más; mejor 14 o 15 por si alguien se da de baja), o un Grupo de Google. **No guardar los correos en el repo.**
 - [ ] **D2. Canal.** Pruebas › Prueba cerrada (Alpha): países, todos **menos la Unión Europea** (igual que la decisión para iPhone; confirmar con la dueña); verificadores, la lista del paso D1; comentarios, `contacto@unbiraapps.com`.
-- [ ] **D3. Versión.** Promover a la prueba cerrada la compilación **72 (1.2)** (la primera con la copia en la nube del proyecto nuevo; reemplaza a la 69), que ya está en la prueba interna (commit `4d37d76`), o una posterior si la hay. Notas de la versión: «Notas de la versión para la prueba cerrada» de `textos.md`.
+- [x] **D3. Versión.** App Bundle **72 (1.2)** guardado y verificado en el borrador de prueba cerrada Alpha, con las notas es-419 de `textos.md`. Pendiente D4 para enviar a revisión.
 - [ ] **D4. Revisión.** Con el **OK explícito de la dueña**, «Enviar cambios a revisión» (la prueba cerrada pasa por revisión de Google; suele tardar de 1 a 7 días). No tocar producción.
 - [ ] **D5. Link.** Cuando Google la apruebe, copiar el link para unirse a la prueba y pasárselo a la dueña. Ella manda a las testers el mensaje de `docs/tienda/testers.md`.
 - [ ] **D6. Seguimiento.** Los 14 días se cuentan desde que hay 12 testers anotadas **a la vez**. Anotar acá la fecha de inicio y cuántas hay. Si alguna se da de baja, avisar a la dueña.
@@ -554,10 +554,10 @@ Pendiente para Codex:
 **Decisión de la dueña:** Meneia es solo **gratis con anuncios** en Android y iPhone. La suscripción queda en pausa: no activarla ni crearla, y no hace falta el acuerdo de apps pagas de Apple por ahora. En la app ya no aparece ninguna opción de pago (versión 73 en adelante).
 
 ### Android: prueba cerrada
-- [ ] **Play › Monetización › Suscripciones:** dejar `sin_anuncios_mensual` como está pero **sin vender**: desactivar el plan base `mensual` (o archivar la suscripción) para que Play no la muestre en la ficha. No borrar.
-- [ ] **Ficha (borrador):** volver a pegar la descripción larga de `docs/tienda/textos.md` (cambió el párrafo "GRATIS CON ANUNCIOS": ya no menciona la suscripción).
+- [x] **Play › Monetización › Suscripciones:** dejar `sin_anuncios_mensual` como está pero **sin vender**: desactivar el plan base `mensual` (o archivar la suscripción) para que Play no la muestre en la ficha. No borrar.
+- [x] **Ficha (borrador):** volver a pegar la descripción larga de `docs/tienda/textos.md` (cambió el párrafo "GRATIS CON ANUNCIOS": ya no menciona la suscripción).
 - [ ] **Contenido de la app:** Acceso a la app con el texto de "Instrucciones de acceso para revisores" (`textos.md`). Clasificación IARC: si preguntaba por compras digitales, ahora es **no**.
-- [ ] **D3:** reemplazar la 72 del borrador Alpha por la **73** (sin opción de pago). Esperar a que la 73 aparezca en la prueba interna.
+- [x] **D3:** reemplazar la 72 del borrador Alpha por la **73** (sin opción de pago). Esperar a que la 73 aparezca en la prueba interna.
 - [ ] **Testers Community:** con el OK y el pago de la dueña (Starter, 15 testers), pasarles el link de la prueba cerrada y cargar en la lista de Play los correos que manden. No guardar correos en el repo.
 - [ ] **D4:** con el OK explícito de la dueña, enviar la prueba cerrada a revisión. No tocar producción.
 
@@ -567,4 +567,4 @@ Pendiente para Codex:
 - [ ] **Privacidad de la app:** "Compras" ya no se recopila. Email: opcional, solo si usa la copia en la nube (Apple o Google). Salud: datos que quedan en el teléfono; en la nube van cifrados de punta a punta.
 - [ ] **Información de prueba de TestFlight:** "Qué probar" y notas para la revisión de `docs/tienda/textos.md` (actualizadas: sin compras y sin cuenta demo, sirve cualquier Apple ID).
 - [ ] **Grupo externo:** agregar la compilación nueva al grupo de testers y, con el OK de la dueña, enviarla a la revisión beta. Link público con el límite que diga la dueña.
-- [ ] **Google en iPhone (opcional):** cliente OAuth iOS del punto pendiente. Sin él, en iPhone se entra solo con Apple, y alcanza para la prueba.
+- [x] **Google en iPhone (opcional):** cliente OAuth iOS del punto pendiente. Sin él, en iPhone se entra solo con Apple, y alcanza para la prueba.
