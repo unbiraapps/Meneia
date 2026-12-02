@@ -117,3 +117,11 @@ Codex o la dueña anotan acá los cambios de código que hacen falta. Claude Cod
 - Ficha Android: descripción larga sin la línea de pastillas y sexta captura reemplazada por el nuevo `store-assets/android/6-perfil.png`. Borrador verificado al reabrir.
 - IARC: se aceptaron los términos autorizados y se guardó la clasificación con «Compras digitales: no». Play confirmó el guardado para revisión posterior.
 - Alpha: nuevo borrador **75 (1.2)** verificado al reabrir, con la 75 como único bundle. La 73 queda como versión rechazada en el historial. Nada enviado a revisión. Ticket en reserva. Sin cambios de iPhone, testers, países ni Código de Estilo.
+
+### Estado de Play y TestFlight (Codex, 2026-12-02)
+
+- Play › Alpha: **75 (1.2) en borrador**. La 73 figura como rechazada. En notificaciones y Estado de la política solo apareció el rechazo ya conocido del 2 de diciembre por Requisitos de Play Console. Contenido de la app › Requiere atención indica «Ya estás al día».
+- Prueba interna: **1.2 (75)** figura como la más reciente y «Disponible para verificadores internos».
+- Testers Community: Play muestra https://play.google.com/apps/testing/app.meneia, pero al abrirlo indica que la prueba todavía no se publicó o no está disponible para la cuenta actual. Falta autorizar el envío de Alpha, obtener aprobación y verificar que el Grupo de Google pueda unirse antes de pasar el enlace al proveedor.
+- TestFlight: **1.0 (39)** aparece en Compilaciones y se puede abrir su ficha. No se obtuvo una etiqueta explícita de procesamiento. «Qué probar» está vacío en 39, como las notas y datos de contacto de revisión beta. La ficha de la compilación no muestra grupos asociados. Privacidad de la app no mostró una declaración de datos que permita confirmar que Compras esté excluida. Quedan pendientes esos datos y la configuración del grupo externo.
+- Consulta de solo lectura en las consolas. Sin envíos a revisión, invitaciones ni cambios en Código de Estilo.
