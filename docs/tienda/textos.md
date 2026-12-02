@@ -142,7 +142,7 @@ Primera versión de prueba de Meneia. Probá anotar tu período, cómo te sentí
 | Declaración | Respuesta |
 | --- | --- |
 | Política de privacidad | https://meneia.unbiraapps.com/privacidad/ |
-| Acceso a la app | Toda la app funciona sin cuenta ni credenciales. La cuenta es opcional, solo para la copia en la nube. |
+| Acceso a la app | Elegir **«Algunas o todas las funciones están restringidas»** y agregar una instrucción con el texto de abajo («Instrucciones de acceso para revisores»), sin usuario ni contraseña. Marcar la casilla que confirma que los revisores pueden acceder a todas las funciones: es cierto, porque sirve cualquier cuenta de Google. |
 | Anuncios | Sí, contiene anuncios (AdMob, no personalizados). |
 | Clasificación del contenido (IARC) | Categoría: referencia, noticias o educación / salud. Sin violencia, sexo, lenguaje, drogas ni apuestas. Sin interacción entre usuarias ni contenido generado. Comparte ubicación: no. Compras digitales: sí (suscripción). |
 | Público objetivo | **18 años o más.** No está diseñada para niñas ni niños. Los perfiles de hijas los maneja la madre o el padre desde su celular. |
@@ -164,3 +164,17 @@ Todo lo que se registra se guarda en el celular. Solo sale si la usuaria activa 
 | Datos compartidos con terceros | Solo los de AdMob | | | Los datos de salud nunca se comparten |
 | Cifrado en tránsito | Sí | | | |
 | La usuaria puede pedir que se borren | Sí | | | Desde la app (Perfil › Mi cuenta › "Borrar mi copia y mi cuenta") o en https://meneia.unbiraapps.com/borrar-cuenta/ |
+
+### Instrucciones de acceso para revisores (Play › Acceso a la app)
+
+Nombre de la instrucción: `Optional cloud backup (Google sign-in)`
+
+Usuario y contraseña: vacíos. Texto para «Otra información»:
+
+```
+No account or credentials are needed to use Meneia. All features (cycle tracking, calendar, history, symptoms, pregnancy, family profiles, reminders) work without signing in.
+
+The only feature that asks to sign in is the optional cloud backup: Profile > Copia de seguridad > Guardar en la nube. It uses "Sign in with Google" and accepts any Google account, so reviewers can use their own; no prepared test account is required. After signing in, choose any backup password (8 characters or more). The backup is encrypted on the device before upload.
+
+The app PIN lock is off by default and optional.
+```
