@@ -24,6 +24,8 @@ const TEST = env.VITE_ADS_TEST === '1' || !REAL.banner;
 export const ADS_TESTING = TEST;
 const IDS = TEST ? TEST_IDS : { banner: REAL.banner!, interstitial: REAL.interstitial || TEST_IDS.interstitial, rewarded: REAL.rewarded || TEST_IDS.rewarded };
 export const PRODUCT_ID = 'sin_anuncios';
+/** La opción de pagar "Sin anuncios" está apagada (decisión de la dueña, 2026-12-02): solo gratis con anuncios en Android y iPhone. El código queda listo para prenderla. */
+export const PAID_ENABLED = false;
 
 let ready: Promise<void> | null = null;
 export function initAds(): Promise<void> {

@@ -36,7 +36,7 @@ PRIVACIDAD
 • Copia de seguridad opcional: en un archivo, o en la nube cifrada con una contraseña que solo sabés vos.
 
 GRATIS CON ANUNCIOS
-Se puede usar sin pagar. Los anuncios no son personalizados y nunca reciben tus datos de salud. Si preferís no verlos, está la suscripción mensual "Sin anuncios".
+Todas las funciones son gratis. Los anuncios no son personalizados y nunca reciben tus datos de salud.
 
 Las fechas son estimaciones según tus ciclos anteriores. Meneia no es un método anticonceptivo ni reemplaza la consulta médica.
 
@@ -54,7 +54,7 @@ Las fechas son estimaciones según tus ciclos anteriores. Meneia no es un métod
 
 Si "Meneia · Ciclo menstrual" no está disponible, usar "Meneia: tu ciclo".
 
-### Suscripción (App Store Connect)
+### Suscripción (App Store Connect) — EN PAUSA desde 2026-12-02: la app es solo gratis con anuncios; no crear la suscripción todavía
 
 - Grupo: Sin anuncios
 - Nombre visible: Sin anuncios
@@ -67,11 +67,11 @@ Si "Meneia · Ciclo menstrual" no está disponible, usar "Meneia: tu ciclo".
 Meneia is a menstrual cycle tracker. All health data stays on the device; there is no required account.
 
 How to test:
-1. Complete the 4 onboarding steps (any birth date over 18; "Ahora no" skips the PIN; "Continuar gratis con anuncios" uses the free plan).
+1. Complete the 4 onboarding steps (any birth date over 18; "Ahora no" skips the PIN; the last step confirms the app is free with ads).
 2. Today tab: tap "Me vino" to log a period. Calendar and History update.
 3. Profile > Familia: add a daughter and log her period with "Le vino".
-4. Profile > Version: the "Sin anuncios" monthly auto-renewable subscription removes ads; all features are free with ads. "Restaurar compras" restores it.
-5. Profile > Copia de seguridad: optional encrypted cloud backup with Sign in with Apple or email. Demo account (email): [la carga Codex] / password: [la escribe la dueña en App Store Connect]. The backup password is chosen by the user and never leaves the device.
+4. The app is free with ads; there are no in-app purchases. Profile > "Una semana sin anuncios" shows an optional rewarded video.
+5. Profile > Copia de seguridad: optional encrypted cloud backup with Sign in with Apple (or Google). Any Apple ID works; no demo account is needed. The backup password is chosen by the user and never leaves the device.
 6. Account deletion: Profile > Copia de seguridad > "Borrar mi copia y mi cuenta".
 
 Ads are always non-personalized; the app does not track users and does not request App Tracking Transparency. Health data is never shared with the ad SDK.
@@ -144,7 +144,7 @@ Primera versión de prueba de Meneia. Probá anotar tu período, cómo te sentí
 | Política de privacidad | https://meneia.unbiraapps.com/privacidad/ |
 | Acceso a la app | Elegir **«Algunas o todas las funciones están restringidas»** y agregar una instrucción con el texto de abajo («Instrucciones de acceso para revisores»), sin usuario ni contraseña. Marcar la casilla que confirma que los revisores pueden acceder a todas las funciones: es cierto, porque sirve cualquier cuenta de Google. |
 | Anuncios | Sí, contiene anuncios (AdMob, no personalizados). |
-| Clasificación del contenido (IARC) | Categoría: referencia, noticias o educación / salud. Sin violencia, sexo, lenguaje, drogas ni apuestas. Sin interacción entre usuarias ni contenido generado. Comparte ubicación: no. Compras digitales: sí (suscripción). |
+| Clasificación del contenido (IARC) | Categoría: referencia, noticias o educación / salud. Sin violencia, sexo, lenguaje, drogas ni apuestas. Sin interacción entre usuarias ni contenido generado. Comparte ubicación: no. Compras digitales: no. |
 | Público objetivo | **18 años o más.** No está diseñada para niñas ni niños. Los perfiles de hijas los maneja la madre o el padre desde su celular. |
 | Apps de salud (Health apps) | **Salud y fitness › Seguimiento del período** (ciclo, ovulación y fertilidad). Si el formulario lo separa, marcar también **Salud sexual y reproductiva**, por el registro de embarazo y posparto. No es un dispositivo médico. No usa Health Connect. |
 | Seguridad de los datos | Ver la tabla siguiente. |

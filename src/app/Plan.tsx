@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fmtShort } from '../calc';
 import { planAfterCheck } from '../adrules';
-import { manageSubscription, restoreSubscription, showRewarded, subscribe, subscriptionPrice, type SubPrice } from '../ads';
+import { PAID_ENABLED, manageSubscription, restoreSubscription, showRewarded, subscribe, subscriptionPrice, type SubPrice } from '../ads';
 import { isIOS, store, storeAccount } from '../platform';
 import { GRACE_DAYS, rewardUntil } from '../adrules';
 import { isNative } from '../notify';
@@ -11,7 +11,7 @@ import { useToast } from './ui';
 /** Precio y período de "Sin anuncios" según la tienda (null si no se pudo leer). */
 export function usePrice() {
   const [p, setP] = useState<SubPrice | null>(null);
-  useEffect(() => { subscriptionPrice().then(setP); }, []);
+  useEffect(() => { if (PAID_ENABLED) subscriptionPrice().then(setP); }, []);
   return p;
 }
 
@@ -82,9 +82,9 @@ export function PlanSettings() {
           <small>{premium ? (ads.subUntil ? `Suscripción activa${ads.willCancel ? ` hasta el ${fmtShort(ads.subUntil)} (cancelada)` : ` · se renueva el ${fmtShort(ads.subUntil)}`}` : 'Suscripción activa') : rewarded ? `Sin anuncios hasta el ${fmtShort(ads.adFreeUntil)}` : 'Todas las funciones están disponibles'}</small></div></div>
         {premium && <button type="button" className="list-item" onClick={() => manageSubscription()}><span className="grow"><b>Administrar o cancelar</b><small>Se abre {store()}</small></span></button>}
         {!premium && <button type="button" className="list-item" disabled={busy} onClick={reward}><span className="grow"><b>Una semana sin anuncios</b><small>Mirando un video corto</small></span></button>}
-        <button type="button" className="list-item" disabled={busy} onClick={restore}><span className="grow"><b>{isIOS() ? 'Restaurar compras' : 'Restaurar suscripción'}</b><small>Si ya te suscribiste con {storeAccount()}</small></span></button>
+        {(PAID_ENABLED || premium) && <button type="button" className="list-item" disabled={busy} onClick={restore}><span className="grow"><b>{isIOS() ? 'Restaurar compras' : 'Restaurar suscripción'}</b><small>Si ya te suscribiste con {storeAccount()}</small></span></button>}
       </div>
-      {!premium && (
+      {PAID_ENABLED && !premium && (
         <div className="card">
           <b style={{ fontSize: 15 }}>Quitar los anuncios</b>
           <SubTerms price={price} />

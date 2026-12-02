@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ageOn } from '../calc';
 import { saveProfile, setSetting } from '../db';
+import { PAID_ENABLED } from '../ads';
 import { GRACE_TEXT, SubTerms, SubscribeButton, usePrice } from './Plan';
 import { PinForm } from './Pin';
 import { useStore } from './store';
@@ -76,18 +77,18 @@ export function Inicio({ onDone, onBack, restored }: { onDone: (fam: boolean) =>
       )}
       {step === 4 && (
         <>
-          <h1 style={{ fontSize: 30 }}>¿Cómo querés usarla?</h1>
+          <h1 style={{ fontSize: 30 }}>{PAID_ENABLED ? '¿Cómo querés usarla?' : 'Meneia es gratis'}</h1>
           <div className="card">
             <b style={{ font: '700 18px var(--display)' }}>Gratis con anuncios</b>
             <p className="muted" style={{ fontSize: 13.5 }}>{GRACE_TEXT} Sin compromiso.</p>
             <button type="button" className="btn" onClick={() => finish(false)}>Continuar gratis con anuncios</button>
           </div>
-          <div className="card">
+          {PAID_ENABLED && <div className="card">
             <b style={{ font: '700 18px var(--display)' }}>Sin anuncios</b>
             <SubTerms price={price} />
             <SubscribeButton onDone={() => finish(true)} />
-          </div>
-          <p className="muted" style={{ fontSize: 12.5 }}>Los anuncios nunca usan lo que anotás en la app. Podés cambiar de opción cuando quieras desde Perfil.</p>
+          </div>}
+          <p className="muted" style={{ fontSize: 12.5 }}>Los anuncios nunca usan lo que anotás en la app.{PAID_ENABLED ? ' Podés cambiar de opción cuando quieras desde Perfil.' : ''}</p>
           <button type="button" className="btn link" onClick={() => setStep(3)}>Volver</button>
         </>
       )}

@@ -5,6 +5,8 @@ Maqueta de pantallas: "Meneia · maqueta Android" en Claude.
 
 ## Decisiones tomadas
 
+- 2026-12-02: por ahora Meneia es solo gratis con anuncios, en Android y iPhone. La suscripción "Sin anuncios" queda apagada con `PAID_ENABLED = false` en `src/ads.ts` (el código sigue listo). Se sacó de la app, la ficha, la privacidad y el soporte. Para volver a ofrecerla: prender la constante y completar los pasos de pago en Play y App Store Connect.
+
 - 2026-12-01: la copia en la nube usa un Supabase propio de Meneia, en otra cuenta (el límite gratis de la cuenta de Unbira lo ocupa Código de Estilo). Se saca el ingreso con email y contraseña: Android con Google, iPhone con Apple y Google. Así no hay mails que mandar.
 
 - 2026-11-29: herramientas de prueba ocultas (7 toques en la versión, en Acerca de) para simular otra fecha. La fecha simulada vive solo en la sesión (sessionStorage), muestra un aviso arriba con "Volver a hoy" y, mientras está activa, no se programan avisos. Lo que se anota se guarda de verdad.
