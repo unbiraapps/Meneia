@@ -562,7 +562,7 @@ Pendiente para Codex:
 - [ ] **D4:** con el OK explícito de la dueña, enviar la prueba cerrada a revisión. No tocar producción.
 
 ### iPhone: TestFlight para testers
-- [ ] **Compilación nueva:** Claude lanzó la subida a TestFlight con todo lo nuevo (embarazo, síntomas, copia en la nube con Apple, sin pago). Esperar a que figure procesada; el número queda anotado abajo.
+- [ ] **Compilación nueva:** Claude lanzó la subida a TestFlight con todo lo nuevo (embarazo, síntomas, copia en la nube con Apple, sin pago). Esperar a que figure procesada; es la **1.0 (38)**, subida el 2026-12-02.
 - [ ] **App Store Connect › Suscripciones:** si llegaste a crear algo de "Sin anuncios", dejarlo sin enviar. No hace falta para la prueba.
 - [ ] **Privacidad de la app:** "Compras" ya no se recopila. Email: opcional, solo si usa la copia en la nube (Apple o Google). Salud: datos que quedan en el teléfono; en la nube van cifrados de punta a punta.
 - [ ] **Información de prueba de TestFlight:** "Qué probar" y notas para la revisión de `docs/tienda/textos.md` (actualizadas: sin compras y sin cuenta demo, sirve cualquier Apple ID).
