@@ -125,3 +125,9 @@ Codex o la dueña anotan acá los cambios de código que hacen falta. Claude Cod
 - Testers Community: Play muestra https://play.google.com/apps/testing/app.meneia, pero al abrirlo indica que la prueba todavía no se publicó o no está disponible para la cuenta actual. Falta autorizar el envío de Alpha, obtener aprobación y verificar que el Grupo de Google pueda unirse antes de pasar el enlace al proveedor.
 - TestFlight: **1.0 (39)** aparece en Compilaciones y se puede abrir su ficha. No se obtuvo una etiqueta explícita de procesamiento. «Qué probar» está vacío en 39, como las notas y datos de contacto de revisión beta. La ficha de la compilación no muestra grupos asociados. Privacidad de la app no mostró una declaración de datos que permita confirmar que Compras esté excluida. Quedan pendientes esos datos y la configuración del grupo externo.
 - Consulta de solo lectura en las consolas. Sin envíos a revisión, invitaciones ni cambios en Código de Estilo.
+
+### Envíos de Alpha 75 y App Store 1.0 (Codex, 2026-12-02)
+
+- Actualizado el repo a `8893a1b`, con las seis capturas nuevas de iPhone. Para App Store corresponde la 1.0 (43), con AdMob real según el traspaso de Claude.
+- Play: se confirmó y guardó la versión Alpha 75 en el resumen de publicación. No se envió a revisión: la aprobación automática bloqueó el botón final porque Play agrupa 15 cambios, incluidos países y configuración de verificadores, con el envío de Alpha. Ese lote también incluye la ficha y declaraciones actualizadas. No se cambiaron países ni verificadores.
+- App Store Connect volvió a pedir inicio de sesión. Quedan pendientes cargar las seis capturas de 6,9 pulgadas, asociar la compilación 43, completar los datos de la versión 1.0 y enviarla. No se modificó nada en Apple ni en Código de Estilo.
