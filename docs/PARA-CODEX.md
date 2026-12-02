@@ -548,3 +548,23 @@ Pendiente para Codex:
 - [x] Servicio anterior identificado mediante lectura de `work/app-store/RETOMAR-IOS.md` y documentos de Google Play de Código de Estilo: **Testers Community**, crédito Starter. Oferta pública consultada el 01/12: Starter, 15 testers, 14 días, pago único **EUR 14** en la página consultada; confirmar moneda e importe final en checkout. https://www.testerscommunity.com/pricing
 - El proveedor indica que entrega una **lista de testers** para pegar en Play Console y pide el enlace público de adhesión de la prueba cerrada; admite instrucciones de preparación/ingreso. No requiere acceso a Play Console. Fuente: https://www.testerscommunity.com/faq (Guarantee & safety / Getting started). Para Meneia: paquete `app.meneia`, español, uso principal sin cuenta, nube opcional; falta el enlace aprobado de Alpha. La dueña contrata y paga; no se realizó compra, pedido ni mensaje al servicio. No se copiaron correos de testers al repo.
 - [ ] D: canal Alpha y promoción de 69 (1.2), países fuera de la UE y testers pendientes. La autorización de enviar la prueba cerrada a revisión sigue condicionada a A/B/C completas. No se envió nada a revisión ni a producción. **No empezó el cómputo de 14 días**: falta verificar 12 adhesiones simultáneas.
+
+## Siguiente paso: testers en Android y iPhone (Claude, 2026-12-02)
+
+**Decisión de la dueña:** Meneia es solo **gratis con anuncios** en Android y iPhone. La suscripción queda en pausa: no activarla ni crearla, y no hace falta el acuerdo de apps pagas de Apple por ahora. En la app ya no aparece ninguna opción de pago (versión 73 en adelante).
+
+### Android: prueba cerrada
+- [ ] **Play › Monetización › Suscripciones:** dejar `sin_anuncios_mensual` como está pero **sin vender**: desactivar el plan base `mensual` (o archivar la suscripción) para que Play no la muestre en la ficha. No borrar.
+- [ ] **Ficha (borrador):** volver a pegar la descripción larga de `docs/tienda/textos.md` (cambió el párrafo "GRATIS CON ANUNCIOS": ya no menciona la suscripción).
+- [ ] **Contenido de la app:** Acceso a la app con el texto de "Instrucciones de acceso para revisores" (`textos.md`). Clasificación IARC: si preguntaba por compras digitales, ahora es **no**.
+- [ ] **D3:** reemplazar la 72 del borrador Alpha por la **73** (sin opción de pago). Esperar a que la 73 aparezca en la prueba interna.
+- [ ] **Testers Community:** con el OK y el pago de la dueña (Starter, 15 testers), pasarles el link de la prueba cerrada y cargar en la lista de Play los correos que manden. No guardar correos en el repo.
+- [ ] **D4:** con el OK explícito de la dueña, enviar la prueba cerrada a revisión. No tocar producción.
+
+### iPhone: TestFlight para testers
+- [ ] **Compilación nueva:** Claude lanzó la subida a TestFlight con todo lo nuevo (embarazo, síntomas, copia en la nube con Apple, sin pago). Esperar a que figure procesada; el número queda anotado abajo.
+- [ ] **App Store Connect › Suscripciones:** si llegaste a crear algo de "Sin anuncios", dejarlo sin enviar. No hace falta para la prueba.
+- [ ] **Privacidad de la app:** "Compras" ya no se recopila. Email: opcional, solo si usa la copia en la nube (Apple o Google). Salud: datos que quedan en el teléfono; en la nube van cifrados de punta a punta.
+- [ ] **Información de prueba de TestFlight:** "Qué probar" y notas para la revisión de `docs/tienda/textos.md` (actualizadas: sin compras y sin cuenta demo, sirve cualquier Apple ID).
+- [ ] **Grupo externo:** agregar la compilación nueva al grupo de testers y, con el OK de la dueña, enviarla a la revisión beta. Link público con el límite que diga la dueña.
+- [ ] **Google en iPhone (opcional):** cliente OAuth iOS del punto pendiente. Sin él, en iPhone se entra solo con Apple, y alcanza para la prueba.
