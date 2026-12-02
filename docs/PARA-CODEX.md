@@ -477,8 +477,8 @@ Los cuatro errores que informó Codex quedaron arreglados, con pruebas nuevas (9
 ### A. Antes de invitar a testers: que todo funcione para gente de afuera
 
 - [x] **A1. Google OAuth en producción.** Google Cloud › proyecto Meneia (`disco-catcher-513914-n8`) › Pantalla de consentimiento › **Publicar app**. Mientras esté en "Prueba", solo los usuarios de prueba pueden entrar con Google. Los permisos son `openid`, `email` y `profile` (no sensibles), así que no hace falta verificación de Google.
-- [ ] **A2. SMTP propio en Supabase.** El correo de Supabase de fábrica solo manda mails a los miembros del equipo, así que las testers no reciben la confirmación de cuenta ni el "Me olvidé la contraseña". Configurar SMTP (Resend o Zoho de `contacto@unbiraapps.com`), con remitente "Meneia". Probar con una cuenta nueva.
-- [ ] **A3. Supabase › Authentication › URL Configuration.** Site URL `https://meneia.unbiraapps.com`. En Redirect URLs agregar `https://meneia.unbiraapps.com/cuenta-confirmada/` y `https://meneia.unbiraapps.com/nueva-clave/`.
+- [x] ~~**A2. SMTP propio en Supabase.**~~ Ya no hace falta (2026-12-01): sin email y contraseña, solo Google/Apple. El correo de Supabase de fábrica solo manda mails a los miembros del equipo, así que las testers no reciben la confirmación de cuenta ni el "Me olvidé la contraseña". Configurar SMTP (Resend o Zoho de `contacto@unbiraapps.com`), con remitente "Meneia". Probar con una cuenta nueva.
+- [x] **A3. Supabase › Authentication › URL Configuration.** Hecho por Claude en el proyecto nuevo `fqxuanuezsqfmphtgcon` (2026-12-01). Site URL `https://meneia.unbiraapps.com`. En Redirect URLs agregar `https://meneia.unbiraapps.com/cuenta-confirmada/` y `https://meneia.unbiraapps.com/nueva-clave/`.
 - [x] **A4. Web publicada.** Comprobar que `https://meneia.unbiraapps.com/privacidad/` ya muestra los tests de embarazo, la fecha del médico y los controles. Si no, volver a desplegar Cloudflare Pages desde `main`.
 - [x] **A5. app-ads.txt de AdMob.** La cuenta de AdMob de Meneia tiene que figurar en `https://unbiraapps.com/app-ads.txt` (el sitio de la ficha es un subdominio de `unbiraapps.com`). Agregar la línea que da AdMob (Apps › Meneia › app-ads.txt) **sin borrar la de Código de Estilo**.
 
@@ -497,7 +497,7 @@ Los cuatro errores que informó Codex quedaron arreglados, con pruebas nuevas (9
 
 - [ ] **D1. Testers.** Crear la lista de correos "Testers Meneia" con los Gmail que pase la dueña (12 o más; mejor 14 o 15 por si alguien se da de baja), o un Grupo de Google. **No guardar los correos en el repo.**
 - [ ] **D2. Canal.** Pruebas › Prueba cerrada (Alpha): países, todos **menos la Unión Europea** (igual que la decisión para iPhone; confirmar con la dueña); verificadores, la lista del paso D1; comentarios, `contacto@unbiraapps.com`.
-- [ ] **D3. Versión.** Promover a la prueba cerrada la compilación **69 (1.2)**, que ya está en la prueba interna (commit `4d37d76`), o una posterior si la hay. Notas de la versión: «Notas de la versión para la prueba cerrada» de `textos.md`.
+- [ ] **D3. Versión.** Promover a la prueba cerrada la compilación **72 (1.2)** (la primera con la copia en la nube del proyecto nuevo; reemplaza a la 69), que ya está en la prueba interna (commit `4d37d76`), o una posterior si la hay. Notas de la versión: «Notas de la versión para la prueba cerrada» de `textos.md`.
 - [ ] **D4. Revisión.** Con el **OK explícito de la dueña**, «Enviar cambios a revisión» (la prueba cerrada pasa por revisión de Google; suele tardar de 1 a 7 días). No tocar producción.
 - [ ] **D5. Link.** Cuando Google la apruebe, copiar el link para unirse a la prueba y pasárselo a la dueña. Ella manda a las testers el mensaje de `docs/tienda/testers.md`.
 - [ ] **D6. Seguimiento.** Los 14 días se cuentan desde que hay 12 testers anotadas **a la vez**. Anotar acá la fecha de inicio y cuántas hay. Si alguna se da de baja, avisar a la dueña.
