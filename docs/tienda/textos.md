@@ -67,7 +67,7 @@ Si "Meneia · Ciclo menstrual" no está disponible, usar "Meneia: tu ciclo".
 Meneia is a menstrual cycle tracker. All health data stays on the device; there is no required account.
 
 How to test:
-1. Complete the 4 onboarding steps (any birth date over 18; "Ahora no" skips the PIN; the last step confirms the app is free with ads).
+1. Complete the 4 onboarding steps (any birth date over 18; "Ahora no" skips the PIN; the last step only confirms the app is free with ads).
 2. Today tab: tap "Me vino" to log a period. Calendar and History update.
 3. Profile > Familia: add a daughter and log her period with "Le vino".
 4. The app is free with ads; there are no in-app purchases. Profile > "Una semana sin anuncios" shows an optional rewarded video.
@@ -81,7 +81,7 @@ Predictions are estimates and the app states it is not a contraceptive method.
 ### Qué probar (TestFlight)
 
 ```
-Probá el recorrido completo: pasos de inicio, "Me vino", Calendario, Historial, "Cómo estoy", Pastillas, Salud y Familia (agregar una hija y anotar que le vino). Activá el PIN y Face ID en Perfil › Privacidad, cerrá la app y volvé a abrirla. Revisá que los avisos lleguen con texto neutro. La suscripción usa el entorno de prueba de Apple: no se cobra. Anotá cualquier pantalla que se vea cortada o en inglés.
+Probá el recorrido completo: pasos de inicio, "Me vino", Calendario, Historial, "Cómo estoy", Pastillas, Salud y Familia (agregar una hija y anotar que le vino). Activá el PIN y Face ID en Perfil › Privacidad, cerrá la app y volvé a abrirla. Revisá que los avisos lleguen con texto neutro. Probá la copia en la nube (Perfil › Copia de seguridad › Guardar en la nube) entrando con Apple o con Google. La app es gratis con anuncios y no tiene compras. Anotá cualquier pantalla que se vea cortada o en inglés.
 ```
 
 ### Clasificación por edad (cuestionario nuevo)
@@ -115,6 +115,8 @@ Recopila datos: **Sí**.
 
 Fuente para AdMob: https://developers.google.com/admob/ios/privacy/data-disclosure (revisarla al cargar, por si cambió).
 Rastreo: **No** (sin ATT, sin IDFA).
+
+**Compras: no se declara** (desde 2026-12-02 la app no tiene compras dentro de la app). Si figura «Historial de compras» de una versión anterior de esta declaración, quitarlo.
 
 ## Google Play
 

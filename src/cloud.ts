@@ -14,8 +14,8 @@ const env = import.meta.env;
 const URL_ = (env.VITE_SUPABASE_URL as string | undefined) || 'https://fqxuanuezsqfmphtgcon.supabase.co';
 const ANON = (env.VITE_SUPABASE_ANON_KEY as string | undefined) || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxeHVhbnVlenNxZm1waHRnY29uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjc0NTIsImV4cCI6MjExMTcwMzQ1Mn0.hd0j-wfni94Yq09cJe7DeEZgFc5u_IovRePtsK1GlRI';
 const GOOGLE = (env.VITE_GOOGLE_WEB_CLIENT_ID as string | undefined) || '564661569637-3ihegfafcqspb68gvmgjjpov4mj59ocf.apps.googleusercontent.com';
-/** Cliente de Google para iPhone (bundle com.unbiraapps.meneia). Vacío hasta que exista: sin él, en iPhone solo aparece Apple. */
-const GOOGLE_IOS = env.VITE_GOOGLE_IOS_CLIENT_ID as string | undefined;
+/** Cliente de Google para iPhone (bundle com.unbiraapps.meneia, creado por Codex el 2026-12-02). Su esquema invertido está en ios/App/App/Info.plist. */
+const GOOGLE_IOS = (env.VITE_GOOGLE_IOS_CLIENT_ID as string | undefined) || '564661569637-e64ka8hvvnh5qbf12g0d6i3ke2a61i2g.apps.googleusercontent.com';
 const TABLE = 'copias';
 
 /** Estado local. La clave derivada queda solo en este celular (protegido con PIN) para subir sin pedir la contraseña cada vez. */

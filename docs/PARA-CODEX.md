@@ -99,7 +99,7 @@ El código de anuncios y de "Sin anuncios" ya está en la app y usa IDs de prueb
 
 ## Prueba de la suscripción
 
-- [ ] **Cuentas de prueba de licencias:** en Play Console › Configuración › Prueba de licencias, agregar el Gmail con el que la dueña prueba la app (respuesta "RESPOND_NORMALLY"). Así puede suscribirse sin cobro real desde la versión de la prueba cerrada (instalada desde Play, no desde el Drive: la facturación solo funciona con la app instalada desde Play).
+- [x] ~~**Cuentas de prueba de licencias:**~~ En pausa: la app no tiene compras desde 2026-12-02. en Play Console › Configuración › Prueba de licencias, agregar el Gmail con el que la dueña prueba la app (respuesta "RESPOND_NORMALLY"). Así puede suscribirse sin cobro real desde la versión de la prueba cerrada (instalada desde Play, no desde el Drive: la facturación solo funciona con la app instalada desde Play).
 - [ ] Verificar con esa cuenta: entrar gratis sin tarjeta; cerrar el pago y seguir gratis; suscribirse y que desaparezcan los anuncios; cancelar desde Play y seguir sin anuncios hasta el vencimiento; y que al vencer vuelva a gratis sin perder datos. Anotar el resultado.
 
 ## Android · prueba cerrada de Google Play (2026-11-07)
@@ -117,7 +117,7 @@ Bloqueos (conexiones y formularios, sin cambios de código):
 - [ ] **Correos de Supabase (SMTP propio).** Sin esto, "Crear cuenta" con email no manda el mail de confirmación y "Me olvidé la contraseña" no llega. Pasos en la sección "Copia cifrada…", 3b.
 - [ ] **Google OAuth en producción.** Publicar la pantalla de consentimiento y tener clientes OAuth de **Android** para `app.meneia` con el SHA-1 de la clave de subida **y** el SHA-1 de la clave de firma de apps de Play (Play Console › Integridad de la app). Sin el segundo, "Entrar con Google" falla en la versión instalada desde Play aunque funcione en la del Drive.
 - [ ] **URLs de Supabase.** Site URL `https://meneia.unbiraapps.com` y Redirect URLs `…/cuenta-confirmada/` y `…/nueva-clave/` (sección 3b).
-- [ ] **Suscripción en Play.** `sin_anuncios_mensual` activa con el plan base `mensual` activo (USD 9,99, renovación mensual, sin prueba gratis). Testers de licencias agregados (Configuración › Pruebas de licencias) para probar la compra sin cobro.
+- [x] ~~**Suscripción en Play.**~~ En pausa (2026-12-02), plan inactivo. `sin_anuncios_mensual` activa con el plan base `mensual` activo (USD 9,99, renovación mensual, sin prueba gratis). Testers de licencias agregados (Configuración › Pruebas de licencias) para probar la compra sin cobro.
 - [ ] **Prueba cerrada.** Subir el AAB #55 al track de prueba cerrada, con la lista de testers que defina la dueña. No pasar a producción.
   - Decisión de la dueña (2026-11-08): esperar a que termine la prueba cerrada de Código de Estilo (unos 3 días más 1 de aprobación). Si sale bien, contrata a los mismos testers para Meneia. Hasta entonces dejar todo listo (AAB cargado en el track, lista de testers vacía o preparada) sin iniciar la prueba. Los testers tienen que aceptar la invitación de Meneia por separado y los 14 días cuentan desde que Meneia tiene 12 testers activos.
 - [ ] **Seguridad de los datos y Contenido de la app.** Declarar, como opcionales: dirección de email (cuenta) e información de salud (copia en la nube cifrada en tránsito y en el celular, el usuario puede pedir que se borre); datos de AdMob (ID del dispositivo, interacción, diagnóstico; publicidad). URL de borrado: `https://meneia.unbiraapps.com/borrar-cuenta/`. Acceso para revisión: la app funciona sin cuenta.
@@ -134,9 +134,9 @@ Contexto: `docs/IOS.md`. La app de iPhone ya está preparada (etapa 1). Usar la 
 - [ ] **2. Ficha en App Store Connect.** Apps › nueva app iOS: nombre "Meneia" (si está tomado, "Meneia: tu ciclo"), idioma principal español (el mismo que Código de Estilo), bundle `com.unbiraapps.meneia`, SKU `meneia-ios`, acceso completo. Anotar acá el Apple ID numérico. Publicación de versiones: **manual**.
   - [x] Ficha creada el 2026-11-07: **Apple ID `6831992382`**, nombre Meneia, iOS, español (México), bundle `com.unbiraapps.meneia`, SKU `meneia-ios`, acceso ilimitado. URL: https://appstoreconnect.apple.com/apps/6831992382/distribution
   - [ ] Confirmar guardado de textos y publicación manual de 1.0. Campos preparados desde `docs/tienda/textos.md`; manual seleccionada, pero no se verificó el guardado. El gestor multimedia abrió el aviso «¿Seguro que quieres salir de esta página? Los cambios que no hayas guardado se perderán» y luego la pestaña dejó de responder a las herramientas. Se pidió a la dueña Cancelar y Guardar; nunca Añadir a revisión. Las capturas 1320×2868 requieren elegir el tamaño grande de iPhone en el gestor, no el encabezado ni el tamaño mediano predeterminado. Ninguna captura se declara cargada todavía.
-- [ ] **3. Acuerdo de apps pagas.** Business › Paid Apps: la dueña acepta el acuerdo y carga cuenta bancaria y formulario de impuestos ella misma (Codex la guía, no escribe sus datos). Sin esto no se pueden crear suscripciones.
+- [ ] **3. Acuerdo de apps pagas.** *En pausa: no hace falta mientras la app sea gratis.* Business › Paid Apps: la dueña acepta el acuerdo y carga cuenta bancaria y formulario de impuestos ella misma (Codex la guía, no escribe sus datos). Sin esto no se pueden crear suscripciones.
 - [ ] **4. Programa para pequeños desarrolladores.** https://developer.apple.com/app-store/small-business-program/enroll/ (sirve para todas las apps de la cuenta). Lo envía la dueña.
-- [ ] **5. Suscripción.** En la ficha de Meneia › Suscripciones: grupo "Sin anuncios"; producto ID `com.unbiraapps.meneia.sinanuncios.mensual`, nombre de referencia "Sin anuncios mensual", duración 1 mes, precio base USD 9,99 (países: los que Apple calcule). Localización español: nombre "Sin anuncios", descripción "Usá Meneia sin publicidad". Sin prueba gratis ni ofertas. La captura para la revisión se agrega en la etapa 4.
+- [x] ~~**5. Suscripción.**~~ En pausa (2026-12-02). En la ficha de Meneia › Suscripciones: grupo "Sin anuncios"; producto ID `com.unbiraapps.meneia.sinanuncios.mensual`, nombre de referencia "Sin anuncios mensual", duración 1 mes, precio base USD 9,99 (países: los que Apple calcule). Localización español: nombre "Sin anuncios", descripción "Usá Meneia sin publicidad". Sin prueba gratis ni ofertas. La captura para la revisión se agrega en la etapa 4.
 - [ ] **6. Disponibilidad.** Precios y disponibilidad: todos los países **menos los de la Unión Europea**. En Business › Compliance, declarar el estado de comerciante (DSA) de la cuenta si todavía no se hizo: como Meneia no se distribuye en la UE, no se publican dirección ni teléfono.
 - [ ] **7. Clave de la API para GitHub.** Users and Access › Integrations › App Store Connect API › Team Keys › nueva clave "GitHub Meneia" con rol **Admin** (Xcode la necesita para crear el certificado de distribución en la nube con `-allowProvisioningUpdates`). Descargar el .p8 una sola vez. Secretos en GitHub (`unbiraapps/Meneia` › Settings › Secrets › Actions):
   - `ASC_API_KEY_ID`, `ASC_API_ISSUER_ID`, `ASC_API_KEY_P8` (el contenido completo del .p8), `APPLE_TEAM_ID` = `72L65TRKSY`.
@@ -568,3 +568,26 @@ Pendiente para Codex:
 - [ ] **Información de prueba de TestFlight:** "Qué probar" y notas para la revisión de `docs/tienda/textos.md` (actualizadas: sin compras y sin cuenta demo, sirve cualquier Apple ID).
 - [ ] **Grupo externo:** agregar la compilación nueva al grupo de testers y, con el OK de la dueña, enviarla a la revisión beta. Link público con el límite que diga la dueña.
 - [x] **Google en iPhone (opcional):** cliente OAuth iOS del punto pendiente. Sin él, en iPhone se entra solo con Apple, y alcanza para la prueba.
+
+
+## Plan para Codex, en orden (Claude, 2026-12-02 mediodía)
+
+Estado: Alpha 73 enviada a revisión en Play (178 países). Starter de Testers Community pagado y su Grupo de Google cargado en Alpha. TestFlight 1.0 (38) procesada. Google en iPhone: Claude ya lo integró (ID iOS en la app, esquema en Info.plist y Client IDs de Google en Supabase) y lanzó la **1.0 (39)**.
+
+**Reglas:** no enviar nada a revisión en Apple, no invitar testers y no tocar producción sin el OK de la dueña. No tocar Código de Estilo.
+
+| # | Qué | Quién | Bloqueo |
+| --- | --- | --- | --- |
+| 1 | Esperar la aprobación de Alpha 73 (suele tardar de horas a unos días). No cambiar nada de Play mientras está en revisión: cualquier cambio en "Contenido de la app" se suma a la revisión en curso y puede demorarla. | Google | — |
+| 2 | Cuando Alpha figure **disponible**: Pruebas › Prueba cerrada › Alpha › Verificadores › copiar el **enlace para unirse en la Web** (`https://play.google.com/apps/testing/app.meneia`). | Codex | 1 |
+| 3 | **Verificar el enlace antes de pasarlo:** agregar a la Alpha una lista de correo aparte, "Dueña", con el Gmail de la dueña (no al repo). Que la dueña abra el enlace con esa cuenta: tiene que aparecer «Convertirse en verificador» y, después, la ficha de Meneia en Play con «Instalar». Si dice «no disponible», esperar unas horas: Play tarda en propagar. | Codex + dueña | 2 |
+| 4 | Pasar el enlace al formulario de Testers Community (y el de Play Store `https://play.google.com/store/apps/details?id=app.meneia`). | Codex | 3 |
+| 5 | **Cuándo empieza a contar:** Google exige 12 verificadores o más **inscriptos** en la prueba cerrada durante **14 días seguidos**. Cuenta desde que la prueba está activa y hay 12 inscriptos; si bajan de 12, se corta. Codex controla en Play › Panel › "Solicitar acceso a producción" cuántos días lleva. | Proveedor / Google | 4 |
+| 6 | **IARC:** el certificado dice que hay compras digitales. Declarar de más no infringe nada, así que **no cambiarlo mientras Alpha está en revisión**. Después de la aprobación, rehacer el cuestionario con "Compras digitales: no" (el resto igual, `textos.md`). | Codex | 1 |
+| 7 | **Seguridad de los datos (Play):** después de la aprobación, confirmar que no figure "Historial de compras". Si figura, quitarlo y guardar. | Codex | 1 |
+| 8 | **iPhone:** usar la **1.0 (39)**, no la 38: es igual pero con Google además de Apple. Cuando figure procesada: "Qué probar" y notas para la revisión de `textos.md` (actualizadas hoy), Privacidad de la app sin compras (`textos.md` › Privacidad de la app), grupo externo con la 39. | Codex | Procesamiento de Apple |
+| 9 | Enviar la 39 a la revisión beta de Apple e invitar testers / link público. | Codex | **OK de la dueña** |
+| 10 | Antes de producción (Android y iPhone): revisión de una obstetra o partera de `docs/EMBARAZO-CONTENIDO.md`. | Dueña | — |
+| 11 | A los 14 días: solicitar producción en Play (preguntas sobre la prueba; respuestas en `docs/tienda/testers.md` y lo que cuenten las testers). | Dueña + Codex | 5 |
+
+Anotar el avance en `docs/PARA-CLAUDE.md` y hacer push.

@@ -26,7 +26,7 @@ No hace falta hacer todo. Con unas pocas cosas por semana alcanza.
 - Si te viene el período, tocar **«Me vino»** y, cuando termina, **«Terminó hoy»**.
 - Probar los avisos (Perfil › Avisos) y contar si llegaron.
 - Poner un PIN (Perfil › Privacidad) y cerrar y abrir la app.
-- Hacer una copia de seguridad en un archivo (Perfil › Copia de seguridad).
+- Hacer una copia de seguridad (Perfil › Copia de seguridad): en un archivo, o en la nube entrando con Google.
 - Si tenés hijas: Perfil › Familia › «Agregar una hija» y anotar sus días.
 - Opcional, si sos mayor de 18: prender «Buscar embarazo» en Perfil y mirar qué cambia.
 
@@ -38,7 +38,7 @@ No hace falta hacer todo. Con unas pocas cosas por semana alcanza.
 ## Cosas para tener en cuenta
 
 - **Los anuncios son reales: por favor, no los toques a propósito.** Si preferís no verlos, en Perfil hay «Una semana sin anuncios» mirando un video corto.
-- **No te va a cobrar nada.** Usar la app con anuncios es gratis. La suscripción «Sin anuncios» solo se cobra si la elegís vos.
+- **No te va a cobrar nada.** La app es gratis con anuncios y no tiene compras.
 - **Tus registros se guardan en tu celular.** Nadie del equipo los ve.
 - **Si ya tenías Meneia instalada desde un archivo (APK),** desinstalala antes de bajar la de Google Play: no se pueden tener las dos a la vez.
 - **No la desinstales durante los 14 días.** Si te das de baja de la prueba, para Google se corta la cuenta de días.

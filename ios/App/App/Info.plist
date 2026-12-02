@@ -80,5 +80,16 @@
 	<string>Dark</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>google</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.564661569637-e64ka8hvvnh5qbf12g0d6i3ke2a61i2g</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
