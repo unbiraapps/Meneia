@@ -21,7 +21,8 @@ const TEST_IDS = IOS
   : { banner: 'ca-app-pub-3940256099942544/9214589741', interstitial: 'ca-app-pub-3940256099942544/1033173712', rewarded: 'ca-app-pub-3940256099942544/5224354917' };
 const TEST = env.VITE_ADS_TEST === '1' || !REAL.banner;
 /** true mientras la app usa los anuncios de prueba de Google (todavía no están los IDs reales). */
-export const ADS_TESTING = TEST;
+// En las capturas (VITE_DEMO) rige la semana de gracia: no aparecen anuncios de prueba en la tienda
+export const ADS_TESTING = TEST && env.VITE_DEMO !== '1';
 const IDS = TEST ? TEST_IDS : { banner: REAL.banner!, interstitial: REAL.interstitial || TEST_IDS.interstitial, rewarded: REAL.rewarded || TEST_IDS.rewarded };
 export const PRODUCT_ID = 'sin_anuncios';
 /** La opción de pagar "Sin anuncios" está apagada (decisión de la dueña, 2026-12-02): solo gratis con anuncios en Android y iPhone. El código queda listo para prenderla. */
