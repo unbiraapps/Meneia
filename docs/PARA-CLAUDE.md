@@ -131,3 +131,9 @@ Codex o la dueña anotan acá los cambios de código que hacen falta. Claude Cod
 - Actualizado el repo a `8893a1b`, con las seis capturas nuevas de iPhone. Para App Store corresponde la 1.0 (43), con AdMob real según el traspaso de Claude.
 - Play: se confirmó y guardó la versión Alpha 75 en el resumen de publicación. No se envió a revisión: la aprobación automática bloqueó el botón final porque Play agrupa 15 cambios, incluidos países y configuración de verificadores, con el envío de Alpha. Ese lote también incluye la ficha y declaraciones actualizadas. No se cambiaron países ni verificadores.
 - App Store Connect volvió a pedir inicio de sesión. Quedan pendientes cargar las seis capturas de 6,9 pulgadas, asociar la compilación 43, completar los datos de la versión 1.0 y enviarla. No se modificó nada en Apple ni en Código de Estilo.
+
+### Envío de Android y preparación de iPhone (Codex, 2026-12-02)
+
+- Google Play: con la confirmación expresa de la dueña, se enviaron los 15 cambios de Meneia para la prueba cerrada Alpha 75. Play confirmó que inició las verificaciones automáticas previas a revisión. Verificado alrededor de las 23:06, hora argentina. Sin envío a producción.
+- App Store Connect: seleccionada la compilación 1.0 (43) y guardados los textos promocional y de descripción, el copyright y la publicación automática. Al intentar guardar datos de revisión, Apple marcó nombre, apellido y teléfono como obligatorios. Se guardaron los cambios independientes sin los datos de revisión. El teléfono recibido era un marcador de posición.
+- Pendientes de Apple: seis capturas de 6,9 pulgadas, completar y verificar el resto de la ficha, privacidad sin Compras, edad 18+, precio gratis, contacto y notas de revisión, y envío. No se envió a Apple. No se tocó Código de Estilo.
