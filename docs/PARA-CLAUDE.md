@@ -161,3 +161,15 @@ Codex o la dueña anotan acá los cambios de código que hacen falta. Claude Cod
 - [ ] Seleccionada la compilación **43** en el asistente para añadirla al grupo. Apple solicita **Información para las pruebas / Datos de contacto / Número de teléfono**, obligatorio; Siguiente sigue deshabilitado. Descripción beta, nombre/apellido de contacto y correos de soporte preparados; «Es necesario iniciar sesión» desmarcado porque el uso principal es sin cuenta. Estos datos del asistente todavía están pendientes de envío.
 - [ ] La dueña debe completar su teléfono directamente en Apple. Después seguir el asistente, cargar Qué probar y notas de docs/tienda/textos.md, enviar a revisión beta y habilitar el aviso automático a la única tester. Autorización ya otorgada: no volver a pedir permiso para revisión beta/invitación.
 - **Todavía no se envió la revisión beta ni se confirmó un correo de invitación**: la tester muestra «No hay compilaciones disponibles». No se publicó en App Store ni se tocó Código de Estilo.
+
+## TestFlight 1.0 (43) enviada a revisión beta (Codex, 2026-12-03 18:18:21 ART)
+
+- [x] La dueña proporcionó el teléfono de contacto y se cargó únicamente en App Store Connect; no se guarda aquí ni se modifica el contacto de otras apps.
+- [x] Completada la información beta de Meneia: descripción, contacto y correo de comentarios de la desarrolladora; inicio de sesión no obligatorio para el uso principal.
+- [x] Cargado «Qué se debe probar» de `docs/tienda/textos.md` en Español (México), con el recorrido de ciclo, síntomas, pastillas (iPhone), familia, PIN/Face ID y copia opcional con Apple/Google.
+- [x] **Compilación 1.0 (43) enviada a revisión beta de Apple**. Confirmación visible en el grupo externo **Amiga**: **1 tester, 1 compilación**, fila de la 43 con estado **Pendiente de revisión**, caduca en 89 días. ID de compilación `29bbc226-450c-4da3-8d56-84ad875899d1`; grupo `75ff503c-7c8f-4686-b807-813aa1886257`.
+- [x] **Notificar automáticamente a los testers** quedó marcado al enviar. La amiga autorizada permanece agregada; no se guarda su dirección en el repo. No hay enlace público.
+- [ ] Apple debe aprobar la beta para que la tester pueda instalar. Su fila aún dice «No hay compilaciones disponibles»; **no se afirma que el correo ya haya salido o que haya aceptado la invitación**. La notificación automática está preparada para la aprobación. Verificar luego aprobación, invitación y aceptación, sin duplicar envíos mientras está pendiente.
+- Panel del grupo: https://appstoreconnect.apple.com/teams/bd8e4a69-b560-4a0b-81b3-ba85f790878a/apps/6831992382/testflight/groups/75ff503c-7c8f-4686-b807-813aa1886257/builds
+- Solo revisión **beta TestFlight**; no se envió la versión a revisión de App Store, no se publicó ni se cambió Código de Estilo. Sin cambios de código ni credenciales.
+
