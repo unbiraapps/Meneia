@@ -150,13 +150,13 @@ Codex o la dueña anotan acá los cambios de código que hacen falta. Claude Cod
 ## TestFlight externo 1.0 (43): acceso pendiente (Codex, 2026-12-03 18:08:28 ART)
 
 - La dueña autorizó agregar a su amiga al grupo externo de Meneia, asociar **1.0 (43)**, enviar esa compilación a revisión beta e invitarla. Su dirección se conserva solo en la conversación y debe cargarse únicamente en App Store Connect; no se agrega al repositorio.
-- App Store Connect redirige al inicio de sesión con uthResult=FAILED. Se dejó visible https://appstoreconnect.apple.com/apps/6831992382/testflight para que la dueña ingrese y complete la autenticación de Apple.
+- App Store Connect redirige al inicio de sesión con authResult=FAILED. Se dejó visible https://appstoreconnect.apple.com/apps/6831992382/testflight para que la dueña ingrese y complete la autenticación de Apple.
 - Pendientes por ese acceso: verificar grupo externo, agregar a la tester, asociar la 43, completar información beta necesaria, enviar a revisión beta e invitación. **Ninguno de esos pasos se declara realizado todavía.** Sin envío a revisión de App Store ni cambios en Código de Estilo.
 
 ## TestFlight externo: grupo y tester creados (Codex, 2026-12-03 18:14:19 ART)
 
 - [x] Sesión de Apple recuperada. Compilación **1.0 (43)** procesada, estado **Lista para enviar**, caduca en 89 días. ID de compilación: 29bbc226-450c-4da3-8d56-84ad875899d1.
-- [x] Apple exige un grupo interno antes de crear uno externo: creado **Equipo Meneia**, ID  8fda177-81ba-4892-998d-0c756ef65e59, vacío, sin testers ni compilaciones y con distribución automática desactivada.
+- [x] Apple exige un grupo interno antes de crear uno externo: creado **Equipo Meneia**, ID 08fda177-81ba-4892-998d-0c756ef65e59, vacío, sin testers ni compilaciones y con distribución automática desactivada.
 - [x] Creado grupo externo **Amiga**, ID 75ff503c-7c8f-4686-b807-813aa1886257. La amiga autorizada quedó agregada: **1 tester**, confirmación «Se ha añadido 1 tester a este grupo». Su correo se cargó exclusivamente en Apple y no se incluye en el repo. No se creó enlace público.
 - [ ] Seleccionada la compilación **43** en el asistente para añadirla al grupo. Apple solicita **Información para las pruebas / Datos de contacto / Número de teléfono**, obligatorio; Siguiente sigue deshabilitado. Descripción beta, nombre/apellido de contacto y correos de soporte preparados; «Es necesario iniciar sesión» desmarcado porque el uso principal es sin cuenta. Estos datos del asistente todavía están pendientes de envío.
 - [ ] La dueña debe completar su teléfono directamente en Apple. Después seguir el asistente, cargar Qué probar y notas de docs/tienda/textos.md, enviar a revisión beta y habilitar el aviso automático a la única tester. Autorización ya otorgada: no volver a pedir permiso para revisión beta/invitación.
