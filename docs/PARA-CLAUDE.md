@@ -230,3 +230,7 @@ La dueña pidió continuar hasta enviar Meneia a revisión de App Store, con pub
 - [x] **Enviada a revisión** la versión 1.0, compilación **43**, con publicación automática. Apple: «1 artículo enviado», puede tardar hasta 48 horas.
 - [ ] **Reglamento de Servicios Digitales (UE):** sin configurar. Apple pide declarar si la cuenta es de "comerciante" y verificar sus datos; si es comerciante, la dirección y el teléfono se muestran en la tienda de la UE. Sin esa declaración la app puede no publicarse en la UE. Lo decide la dueña (App Store Connect › Negocio o Cumplimiento › Reglamento de Servicios Digitales › Configurar).
 - TestFlight 43 para la amiga sigue en revisión beta desde el 2026-12-03 18:18.
+
+## Seguimiento diario
+
+- 2026-12-04 12:50 ART (Claude): App Store 1.0 (43) **Pendiente de revisión**. TestFlight grupo «Amiga»: compilación 1.0 (43) **En pruebas** (beta aprobada); la tester figura **Invitada** (3 dic): ya tiene que tener el mail de TestFlight. Play y Testers Community: no revisados (el navegador de Claude no tiene la cuenta de Play); queda para Codex.
