@@ -173,3 +173,9 @@ Codex o la dueña anotan acá los cambios de código que hacen falta. Claude Cod
 - Panel del grupo: https://appstoreconnect.apple.com/teams/bd8e4a69-b560-4a0b-81b3-ba85f790878a/apps/6831992382/testflight/groups/75ff503c-7c8f-4686-b807-813aa1886257/builds
 - Solo revisión **beta TestFlight**; no se envió la versión a revisión de App Store, no se publicó ni se cambió Código de Estilo. Sin cambios de código ni credenciales.
 
+## Lista Dueña y verificación de Alpha (Codex, 2026-12-03 23:33:22 ART)
+
+- [x] Creada en Play Console la lista **Dueña**, con **1 verificadora**, usando exclusivamente la cuenta indicada por la dueña. La dirección no se guarda en el repo. Play advierte que las listas están disponibles a nivel de cuenta; no se vinculó a otras apps.
+- [ ] **No quedó vinculada a Alpha**: Play permite seleccionar **Listas de direcciones de correo electrónico** o **Grupos de Google**, mediante controles excluyentes. Vincular Dueña sustituiría el grupo del proveedor. Se descartó el cambio de modalidad sin guardarlo: quedó **Grupos de Google** seleccionado, grupo de Testers Community conservado y Guardar deshabilitado. Alpha 75 continúa activa.
+- Para comprobar instalación sin quitar al proveedor, la cuenta de la dueña debe unirse al Grupo de Testers Community o utilizarse otra cuenta ya perteneciente. No se añadió esa cuenta al grupo ni se cambió la modalidad de Alpha sin autorización específica.
+- [ ] Envío al proveedor **todavía no realizado**. La dueña lo autorizó condicionado a confirmar desde su celular que la app aparece para instalar o actualizar. Esperar esa confirmación antes de enviar https://play.google.com/apps/testing/app.meneia y https://play.google.com/store/apps/details?id=app.meneia . Registrar la hora real del envío cuando ocurra; no confundirla con esta comprobación.
