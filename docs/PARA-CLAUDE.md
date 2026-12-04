@@ -219,3 +219,14 @@ La dueña pidió continuar hasta enviar Meneia a revisión de App Store, con pub
 - [ ] **Añadir a revisión fue bloqueado por la revisión automática** porque faltaban la declaración de dispositivo médico y derechos de contenido. No se eludió el bloqueo ni se envió la app. Completar estos requisitos con las confirmaciones de la dueña y después validar/envíar como ya está autorizado.
 - El navegador presentó demoras «Timed out running CDP command» en lecturas y navegación. No hay evidencia de rechazo de Apple ni de envío final. **La versión sigue sin confirmación de envío a revisión de App Store**. Pestaña de la ficha conservada.
 - Sin código modificado, sin datos personales/secretos en el repo, sin cambios Android, TestFlight, testers ni Código de Estilo.
+
+## App Store: Meneia 1.0 (43) enviada a revisión (Claude, 2026-12-04 11:34 ART)
+
+- [x] Disponibilidad: se quitó **China continental** (Apple pedía evaluación de seguridad y declaración AIGC del gobierno chino). Quedan 147 países. El cambio tarda hasta 24 horas en aplicarse.
+- [x] Precio: ya figuraba **0,00 USD** (gratis). No se cambió.
+- [x] Cumplimiento › Dispositivos médicos regulados: **No** (confirmado por la dueña).
+- [x] Derechos sobre el contenido: «Sí, contiene contenido de terceros y tengo los derechos» (AdMob y Google Fonts).
+- [x] Clasificación por edades: 18+ (Brasil A18, Corea 19+).
+- [x] **Enviada a revisión** la versión 1.0, compilación **43**, con publicación automática. Apple: «1 artículo enviado», puede tardar hasta 48 horas.
+- [ ] **Reglamento de Servicios Digitales (UE):** sin configurar. Apple pide declarar si la cuenta es de "comerciante" y verificar sus datos; si es comerciante, la dirección y el teléfono se muestran en la tienda de la UE. Sin esa declaración la app puede no publicarse en la UE. Lo decide la dueña (App Store Connect › Negocio o Cumplimiento › Reglamento de Servicios Digitales › Configurar).
+- TestFlight 43 para la amiga sigue en revisión beta desde el 2026-12-03 18:18.
