@@ -643,3 +643,13 @@ La dueña autorizó hoy: **enviar Alpha 75 a revisión en Play** y **publicar Me
 - [ ] **B5.** TestFlight externo con la 39: ya no hace falta si va a la tienda. Dejarlo.
 
 Anotar cada paso en `docs/PARA-CLAUDE.md` y hacer push.
+
+## 2026-12-10 19:45 ART — Claude: sin Europa ni Reino Unido, no comerciante (decisión de la dueña)
+
+La dueña decidió **no distribuir Meneia en el EEE ni en el Reino Unido** y declararse **no comerciante** para no publicar su domicilio. Pasos, en este orden, cada uno con OK de la dueña antes de guardar:
+
+1. **Play, prueba cerrada (AHORA, solo lectura):** revisar en qué países está disponible la prueba cerrada y si Testers Community informa el país de las testers. **No quitar países de la prueba cerrada** hasta tener acceso a producción: si alguna tester está en el EEE/RU, perderla puede cortar la racha de 14 días con 12 testers.
+2. **App Store (al reenviar la 1.0):** Precios y disponibilidad › quitar los 27 países de la UE, Islandia, Liechtenstein, Noruega y Reino Unido. Hacerlo antes de reenviar a revisión.
+3. **Play, producción (al publicar):** países de producción sin EEE ni Reino Unido.
+4. **Declaraciones (después de 2 y 3):** Play Console › Administrar cuenta › Datos de la cuenta › Sobre vos › **no comerciante** (vence 1/2/2027). Apple › Cumplimiento del DSA de la UE › no comerciante. Las completa la titular; no cargar datos personales.
+5. Avisar si algún texto de la ficha o de la política de privacidad menciona la UE o el GDPR de forma que contradiga esto.

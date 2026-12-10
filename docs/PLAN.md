@@ -5,6 +5,8 @@ Maqueta de pantallas: "Meneia · maqueta Android" en Claude.
 
 ## Decisiones tomadas
 
+- **2026-12-10 — Sin Europa ni Reino Unido, sin declararse comerciante (decisión de la dueña).** Meneia no se distribuye en el EEE (UE + Islandia, Liechtenstein, Noruega) ni en el Reino Unido, en Google Play ni en la App Store. La dueña se declara **no comerciante** en Play (vence 1/2/2027) y en Apple, para no publicar su domicilio particular. Orden: no tocar los países de la **prueba cerrada** de Play hasta tener acceso a producción (si hay testers en esos países, se cortaría la racha de 14 días); excluir esos países en producción de Play y en la disponibilidad de la App Store antes de publicar; recién entonces declarar no comerciante.
+
 - 2026-12-02: por ahora Meneia es solo gratis con anuncios, en Android y iPhone. La suscripción "Sin anuncios" queda apagada con `PAID_ENABLED = false` en `src/ads.ts` (el código sigue listo). Se sacó de la app, la ficha, la privacidad y el soporte. Para volver a ofrecerla: prender la constante y completar los pasos de pago en Play y App Store Connect.
 
 - 2026-12-01: la copia en la nube usa un Supabase propio de Meneia, en otra cuenta (el límite gratis de la cuenta de Unbira lo ocupa Código de Estilo). Se saca el ingreso con email y contraseña: Android con Google, iPhone con Apple y Google. Así no hay mails que mandar.
