@@ -34,6 +34,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Meneia muestra anuncios para ser gratis. Si lo permitís, los anuncios pueden ser más relevantes. Lo que anotás en la app nunca se usa para los anuncios.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Meneia usa Face ID para desbloquear la app sin escribir el PIN.</string>
 	<key>SKAdNetworkItems</key>

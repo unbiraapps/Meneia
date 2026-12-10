@@ -12,6 +12,7 @@ import { PillToday } from './Pastillas';
 import { DuplicateCard } from './Duplicado';
 import { PinSheet } from './Pin';
 import { PeriodSheet } from './PeriodSheet';
+import { FuentesLink } from './Fuentes';
 import { getSetting, setSetting } from '../db';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -166,6 +167,7 @@ export function Hoy({ onCover, goTo }: { onCover: () => void; goTo: (t: 'salud' 
               <div className={'mini' + (profile.trying ? ' try' : '')}><span>{profile.trying ? '♥ Mejores días para buscar' : 'Días fértiles'}</span><b>{fmtShort(A.fertile[0])} – {fmtShort(A.fertile[1])}</b></div>
             </div>
           )}
+          {fertility && A.ovu && A.fertile && !pending && <FuentesLink />}
           {A.onPill && usesPills(profile, A) && <p className="muted" style={{ fontSize: 13, textAlign: 'center' }}>Con pastillas la ovulación estimada no aplica.</p>}
           {!pending && <div className="btns">
             {profile.kind === 'child' && !ongoing

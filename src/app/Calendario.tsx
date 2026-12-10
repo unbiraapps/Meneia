@@ -6,6 +6,7 @@ import { useStore } from './store';
 import { useToast } from './ui';
 import { PeriodSheet } from './PeriodSheet';
 import { SymptomSheet } from './SymptomSheet';
+import { FuentesLink } from './Fuentes';
 
 const NAMES: Record<DayKind, string> = { period: 'período', pred: 'período probable', maybe: 'posible período', fertile: 'fértil', ovu: 'ovulación', pill: 'cambio de pastillas', try: 'buscando embarazo', sym: 'síntomas anotados' };
 
@@ -95,6 +96,7 @@ export function Calendario() {
         {checkDays.size > 0 && <span><i style={{ background: 'var(--lavender)', borderRadius: '50%', width: 9, height: 9 }} />Todavía no</span>}
         {preg && testDays.size > 0 && <span><i style={{ background: 'var(--try)', borderRadius: '50%', width: 9, height: 9 }} />Test</span>}
       </div>
+      {fert && <FuentesLink />}
       <div className="card">
         <div className="top">
           <h2>{fmtLong(sel).charAt(0).toUpperCase() + fmtLong(sel).slice(1)}</h2>

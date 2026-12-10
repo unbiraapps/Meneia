@@ -33,6 +33,14 @@ export function initAds(): Promise<void> {
   if (!native()) return Promise.resolve();
   if (!ready) ready = (async () => {
     try {
+      // iPhone: Apple exige pedir permiso con App Tracking Transparency antes de que los anuncios junten datos.
+      // Se pide una sola vez, antes de iniciar AdMob y antes del aviso de consentimiento (GDPR).
+      if (IOS) {
+        try {
+          const { status } = await AdMob.trackingAuthorizationStatus();
+          if (status === 'notDetermined') await AdMob.requestTrackingAuthorization();
+        } catch { /* sigue: los anuncios igual son no personalizados */ }
+      }
       await AdMob.initialize({ initializeForTesting: TEST, maxAdContentRating: MaxAdContentRating.ParentalGuidance });
       // Consentimiento (pedido por ley en algunos países): Google decide si hace falta mostrarlo.
       const info = await AdMob.requestConsentInfo();
@@ -128,7 +136,7 @@ export interface SubStatus { active: boolean; willCancel: boolean; until: string
 
 /** Estado vigente de la suscripción con la cuenta de la tienda. null si no se pudo consultar (sin conexión, web). */
 export async function subscriptionStatus(): Promise<SubStatus | null> {
-  if (!native()) return null;
+  if (!native() || !PAID_ENABLED) return null; // sin la opción paga no se consulta la tienda (Apple: sin compras)
   try {
     const { purchases } = await NativePurchases.getPurchases({ productType: PURCHASE_TYPE.SUBS, onlyCurrentEntitlements: true });
     const active = activePurchase(purchases as StorePurchase[], SUB_ID, Date.now());
@@ -143,7 +151,7 @@ export async function subscriptionStatus(): Promise<SubStatus | null> {
 
 /** "Restaurar compras": en iPhone primero sincroniza con el App Store (lo exige Apple), después consulta. */
 export async function restoreSubscription(): Promise<SubStatus | null> {
-  if (!native()) return null;
+  if (!native() || !PAID_ENABLED) return null;
   if (IOS) { try { await NativePurchases.restorePurchases(); } catch { /* sigue con la consulta */ } }
   return subscriptionStatus();
 }

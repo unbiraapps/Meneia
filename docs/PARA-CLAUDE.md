@@ -253,3 +253,15 @@ La dueña pidió continuar hasta enviar Meneia a revisión de App Store, con pub
 - Los estados del 4 de diciembre son solo antecedentes: no se presentan como comprobados hoy. No se inventan cantidad de testers, días transcurridos, aprobación ni invitación aceptada. No se preparó ni envió solicitud de producción.
 - Sin cambios de código, cuentas, declaraciones, testers, otras apps ni envíos. Sin datos personales ni secretos en esta nota. Avisar a la dueña del bloqueo y continuar el seguimiento cuando vuelva a estar disponible el navegador.
 - 2026-12-08 23:25 ART (Claude): App Store 1.0 (43) **En revisión** (Apple ya la está revisando). Correo de Unbira: sin rechazo ni aprobación todavía; solo el aviso ITMS-90725 (desde abril de 2027 hay que compilar con el SDK de iOS 27 / Xcode 27): no frena esta versión, tenerlo en cuenta para las próximas.
+
+## App Store: 1.0 (43) RECHAZADA y arreglos (Claude, 2026-12-10 00:30 ART)
+
+Apple rechazó la 1.0 (43) el 2026-12-09 (revisada en iPad Air 11" M3, iPadOS 27.2.1). Envío `bfafac57-dfd0-4c55-b333-8a3f171c3d5e`. Cinco motivos y qué se hizo:
+
+1. **5.1.2(i) Privacidad / rastreo:** aparecía el aviso de consentimiento (GDPR, UMP) sin App Tracking Transparency. **Código:** en iPhone se pide ATT (`AdMob.requestTrackingAuthorization`) antes de iniciar AdMob y antes del aviso de consentimiento; `NSUserTrackingUsageDescription` en `Info.plist`. Los anuncios siguen siendo no personalizados (`npa: true`). **Panel (pendiente):** en App Store Connect › Privacidad de la app, declarar que se rastrea (Identificadores del dispositivo y Datos de publicidad, "usados para rastrear"), con OK de la dueña.
+2. **2.1(b) Compras no enviadas:** en App Store Connect existe el grupo de suscripción «Sin anuncios» con 1 suscripción sin enviar. La app no ofrece compras (`PAID_ENABLED = false`). **Código:** con `PAID_ENABLED = false` ya no se consulta StoreKit ni se restauran compras. **Panel (pendiente):** borrar o dejar sin uso esa suscripción y explicarlo en la respuesta a Apple.
+3. **2.1 Cuenta demo con suscripción vencida:** no aplica (no hay compras). Se explica en la respuesta.
+4. **2.1(a) Error al entrar con Apple/Google:** el proyecto Supabase de Meneia (`fqxuanuezsqfmphtgcon`) estaba **pausado** por inactividad del plan Free; se reactivó el 2026-12-09 22:44 ART y quedó un ping diario (Worker de Cloudflare `supabase-ping-diario`). Verificar en un iPad/iPhone real con la compilación nueva antes de reenviar.
+5. **1.4.1 Información médica sin citas:** nueva pantalla y hoja `src/app/Fuentes.tsx` con fuentes (NHS, Office on Women's Health, Wilcox et al. NEJM 1995 en PubMed, MedlinePlus). Enlace "Cómo se calcula · Fuentes" debajo de la ovulación y los días fértiles en Hoy, debajo de la leyenda del Calendario, en el embarazo ("Fuentes médicas") y en Perfil › Acerca de › Fuentes médicas.
+
+Pendiente: compilación nueva para la tienda (workflow "App de iPhone" con `subir` y `anuncios_reales`), probarla en TestFlight, elegirla en la versión 1.0, actualizar privacidad, responder a Apple y reenviar (con OK de la dueña).

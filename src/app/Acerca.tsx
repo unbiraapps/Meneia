@@ -4,6 +4,7 @@ import { Marca } from './Marca';
 import { TestTools } from './Prueba';
 import { simDate } from '../simdate';
 import { Icon, SubHeader } from './ui';
+import { Fuentes } from './Fuentes';
 
 const SITE = 'https://meneia.unbiraapps.com';
 
@@ -11,7 +12,9 @@ const SITE = 'https://meneia.unbiraapps.com';
 export function Acerca({ onBack, onCopia }: { onBack: () => void; onCopia: () => void }) {
   const [ver, setVer] = useState('');
   const [taps, setTaps] = useState(simDate() ? 7 : 0);
+  const [fuentes, setFuentes] = useState(false);
   useEffect(() => { import('@capacitor/app').then(m => m.App.getInfo()).then(i => setVer(`Versión ${i.version} (${i.build})`)).catch(() => setVer('Versión web')); }, []);
+  if (fuentes) return <Fuentes onBack={() => setFuentes(false)} />;
   return (
     <div className="screen">
       <SubHeader title="Acerca de" onBack={onBack} />
@@ -31,6 +34,7 @@ export function Acerca({ onBack, onCopia }: { onBack: () => void; onCopia: () =>
       {taps >= 7 && <TestTools />}
       <div className="list">
         <button type="button" className="list-item" onClick={onCopia}><span className="grow"><b>Copia de seguridad</b></span><Icon.chev /></button>
+        <button type="button" className="list-item" onClick={() => setFuentes(true)}><span className="grow"><b>Fuentes médicas</b><small>De dónde sale la información de salud</small></span><Icon.chev /></button>
         <a className="list-item" href={`${SITE}/privacidad/`} target="_blank" rel="noopener"><span className="grow"><b>Política de privacidad</b></span><Icon.chev /></a>
         <a className="list-item" href={`${SITE}/soporte/`} target="_blank" rel="noopener"><span className="grow"><b>Ayuda y contacto</b></span><Icon.chev /></a>
       </div>

@@ -8,6 +8,7 @@ import {
   type Control,
 } from '../embarazo';
 import { Fruta } from './Frutas';
+import { FuentesLink } from './Fuentes';
 import { useStore, type ProfileData } from './store';
 import { DateField, Icon, Sheet, SubHeader, Switch, useToast } from './ui';
 
@@ -187,6 +188,7 @@ function SizeView({ d, preg, onBack, open }: { d: ProfileData; preg: Registro; o
         <span className="eyebrow">Esta semana</span>
         <p style={{ fontSize: 14.5, margin: 0 }}>{weekText(info.week)}</p>
       </div>
+      <FuentesLink label="Fuentes médicas" />
       <div className="list">
         <button type="button" className="list-item" onClick={() => open('consultar')}><span className="grow"><b>Cuándo consultar</b><small>Señales para llamar sin esperar al control</small></span><Icon.chev /></button>
         <div className="setting"><div className="stack grow"><b>Comparar con frutas</b><small>Si lo apagás, queda solo la medida</small></div><Switch on={fruits} label="Comparar con frutas" onChange={setFruits} /></div>
