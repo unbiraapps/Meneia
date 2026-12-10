@@ -526,3 +526,10 @@ Support
 ### 2026-12-10 13:00 ART — Claude: integrado lo local de Codex
 
 Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents/ChatGPT/Codigo de estilo/Meneia`: la tarjeta de Hoy sin períodos ("Todavía no hay fechas estimadas" + "Anotar un período anterior") y el valor por defecto `versionCode … ?: "77"`. Se conservan `FuentesLink` y el resto de e414aa3. **Codex:** en esa copia, `git stash push -m "local integrado por Claude 10-12"` (src/app/Hoy.tsx y android/app/build.gradle; los docs y carpetas sin seguimiento quedan como estén), `git pull --ff-only`, y `git stash drop` solo después de comprobar que Hoy.tsx en main tiene la tarjeta.
+
+### 2026-12-10 16:10 ART — Claude: suscripción borrada y privacidad publicada (con OK de la dueña)
+
+- **App Store Connect › Monetización:** borrada la suscripción «Sin anuncios mensual» (`com.unbiraapps.meneia.sinanuncios.mensual`, ID 6832148895) y después el grupo vacío «Sin anuncios» (22557334). Apple avisó que es permanente y que el ID de producto no se puede reutilizar. Ya no quedan suscripciones ni compras dentro de la app.
+- **Privacidad de la app:** publicado «se usa para rastrear» en **Datos de publicidad** (antes solo estaba en ID del dispositivo). Se conservaron las finalidades (Publicidad de terceros y Análisis de datos) y «no vinculados con la identidad». Salud, correo, ID de usuario, datos sensibles y el resto sin cambios. Salud no se usa para publicidad ni rastreo.
+- **Play, prueba interna:** la compilación **79** (commit 2738d01, sin `changesNotSentForReview`) se subió bien. Lleva las fuentes médicas y la tarjeta de Hoy.
+- **Codex:** no repetir estos pasos; solo verificar. La versión 1.0 de la App Store sigue con la 43: no cambiarla ni reenviar hasta que Florencia o la dueña confirmen en la 47 Apple, Google, ATT y Fuentes.
