@@ -275,3 +275,250 @@ Pendiente: compilación nueva para la tienda (workflow "App de iPhone" con `subi
 - **Testers Community verificado:** pedido In Progress/Active, Overview **15/15 testers, 6/16 días**, Reports **0/2**, Feedback Report y Production Access Report pendientes (previstos entre días 7–10). No hay informes nuevos para transcribir ni se tocaron otras apps.
 - **Bandeja de Play:** solo aviso impositivo de Tanzania del 1 dic visible; sin nuevo rechazo/pedido de políticas de Meneia en el centro consultado. Sigue el banner de condición de comerciante; no se modificó.
 - Pendiente ingreso seguro de la dueña a Apple para confirmar rechazo y transcribir texto completo, revisar TestFlight y bandeja. Sin datos personales ni secretos; sin cambios de paneles ni código.
+
+
+## Seguimiento diario y preparación de Apple — 2026-12-10 12:46:33 ART (Codex)
+
+### Copia local para que Claude integre, sin perder FuentesLink
+
+Ruta exacta: `C:/Users/lenovo/Documents/ChatGPT/Codigo de estilo/Meneia` (distinta de `C:/Users/lenovo/Documents/Meneia`). La dueña/Claude aclararon que estos cambios reales no se originaron en la copia que comparó Claude: **dejarlos intactos, Claude integra**. No se hizo stash, pop, reset, descarte, merge ni edición de código. No se puede completar pull mientras estos cambios se superpongan; tampoco se recuperan copias viejas sobre las fuentes médicas de main.
+
+`git status --short`:
+```text
+ M android/app/build.gradle
+ M android/app/capacitor.build.gradle
+ M android/capacitor.settings.gradle
+ M docs/PARA-CLAUDE.md
+ M docs/PARA-CODEX.md
+ M src/app/Hoy.tsx
+?? docs/branding/
+?? docs/revision-2026-11-28/
+```
+
+`git log -1 --oneline`:
+```text
+6c5f9e1 docs: registrar bloqueo de seguimiento diario [skip ci]
+```
+
+`git diff --stat`:
+```text
+ android/app/build.gradle | 2 +-
+ docs/PARA-CLAUDE.md      | 9 +++++++++
+ docs/PARA-CODEX.md       | 8 ++++++++
+ src/app/Hoy.tsx          | 8 +++++++-
+ 4 files changed, 25 insertions(+), 2 deletions(-)
+```
+
+`git diff -- src/app/Hoy.tsx android/app/build.gradle`:
+```diff
+diff --git a/android/app/build.gradle b/android/app/build.gradle
+index 50a2161..f16d1fc 100644
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -7,7 +7,7 @@ android {
+         applicationId "app.meneia"
+         minSdkVersion rootProject.ext.minSdkVersion
+         targetSdkVersion rootProject.ext.targetSdkVersion
+-        versionCode Integer.parseInt(System.getenv("MENEIA_VERSION_CODE") ?: "2")
++        versionCode Integer.parseInt(System.getenv("MENEIA_VERSION_CODE") ?: "77")
+         versionName "1.2"
+         // AdMob: ID real desde el secreto ADMOB_APP_ID; si no está, el ID de prueba de Google
+         manifestPlaceholders = [admobAppId: System.getenv("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"]
+diff --git a/src/app/Hoy.tsx b/src/app/Hoy.tsx
+index 82924e2..0366f5a 100644
+--- a/src/app/Hoy.tsx
++++ b/src/app/Hoy.tsx
+@@ -144,9 +144,15 @@ export function Hoy({ onCover, goTo }: { onCover: () => void; goTo: (t: 'salud'
+                   <span className="ring-big num">{daysLeft != null && daysLeft > 0 ? daysLeft : A.late > 0 ? A.late : (A.rangeEnd ? Math.max(0, daysBetween(today, A.rangeEnd)) : 0)}</span>
+                   <span className="muted" style={{ fontSize: 14 }}>{daysLeft != null && daysLeft > 0 ? 'días para el período' : A.late > 0 ? (A.late === 1 ? 'día después de lo estimado' : 'días después de lo estimado') : daysLeft === 0 ? 'hoy es el día más probable' : 'posibles días que quedan'}</span>
+                 </>
+-              ) : <span className="muted" style={{ fontSize: 14, maxWidth: 150 }}>{profile.kind === 'child' ? 'Anotá su último período para empezar' : 'Anotá tu último período para empezar'}</span>}
++              ) : <span className="muted" style={{ fontSize: 14, maxWidth: 150 }}>Todavía no hay fechas estimadas</span>}
+             </div>
+           </div>
++          {!last && (
++            <div className="card soft">
++              <p className="muted">Cuando anotes el último período, acá vas a ver el día del ciclo y una fecha estimada para el próximo.</p>
++              <button type="button" className="btn ghost" onClick={() => setSheet('period')}>Anotar un período anterior</button>
++            </div>
++          )}
+           {pending && <PendingCard d={active} onCameIn={() => setSheet('period')} />}
+           {A.next && A.rangeStart && A.rangeEnd && !pending && (
+             <div className="next">
+```
+
+Al integrar, conservar el import `import { FuentesLink } from './Fuentes';` y la condición `{fertility && A.ovu && A.fertile && !pending && <FuentesLink />}` de e414aa3, además de evaluar la tarjeta local. Comparación normalizada CRLF/LF: Inicio.tsx coincide con 26b229e; Hoy.tsx NO coincide con 4d37d76 y build.gradle NO coincide con 2405f48. No se atribuye autoría desconocida.
+
+### Apple: comprobado en vivo, propuesta sin guardar
+
+- Es **el mismo rechazo del 9/12 de 1.0 (43)**, no uno nuevo. Revisión de apps muestra Problemas sin resolver y la 43 Rechazada. Leído el mensaje completo; transcripción debajo. No se respondió ni reenvió.
+- **1.0 (47) terminó de procesarse: Lista para enviar**, caduca en 90 días, ID `1fbdeb87-9700-48ea-a06a-4787c9551d3d`. **Sin grupo asignado**, instalaciones y errores figuran «–». No hay evidencia de que la dueña tenga la 47 en su iPhone: debe confirmarlo y probar Apple, Google y el cartel ATT antes de reenviar. No se distribuyó ni se invitó a nadie.
+- La **43 continúa En pruebas en Amiga**, con métricas «–»; no confundir eso con acceso a la 47.
+- Versión 1.0 de tienda: todavía seleccionada **43**, Guardar deshabilitado; publicación automática permanece seleccionada. Las notas viejas dicen literalmente que no hay rastreo y que no se pide ATT: **hay que reemplazar esa frase**, no agregar texto contradictorio debajo.
+- Privacidad publicada actualmente: **sin rastreo**. ID del dispositivo y Datos de publicidad ya tienen «Publicidad de terceros y Análisis de datos». Propuesta para OK: marcar **usado para rastrear** en esos dos tipos, conservar sus finalidades ya declaradas, correo/ID de usuario/Salud/Datos sensibles y el resto sin cambios. No declarar salud para publicidad/rastreo. No se abrió un formulario con cambios ni se guardó/publicó la propuesta.
+- Monetización: existe grupo **Sin anuncios**, ID `22557334`, con **1 producto**. La página de detalle quedó vacía al navegar, por lo que no se afirma estado ni disponibilidad de venta del producto individual. Propuesta conservadora: **dejar sin uso y sin adjuntar al envío**, explicando a Apple que la 47 no ofrece ni consulta compras/restauraciones, según la implementación que informó Claude. Si la dueña prefiere retirarlo o borrarlo, verificar el producto individual y pedir OK específico antes de cualquier cambio/borrado. No se eliminó ni se retiró nada.
+- Propuesta de compilación: sustituir **43 por 47** solo después de prueba real y OK; no se pulsó Eliminar ni se cambió la selección.
+- Edad: 18+ (Corea 19+). Se abrió el cuestionario solo para leer: **Ubicación compartida: No** y **Citas y relaciones: No** ya seleccionados; publicidad Sí. Esas respuestas corresponden a no compartir ubicación con personas/grupos y no ofrecer relaciones románticas, respectivamente; la ubicación aproximada que trata el SDK publicitario es otra declaración. Se cerró con **Cancelar**, sin guardar ni alterar edad.
+- DSA de Apple: aviso de cuenta exige declarar condición de comerciante para distribución UE; lo decide la titular según su actividad. Para actividad comercial de la app con anuncios corresponde considerar comerciante y completar personalmente verificación/contacto; no declararse no comerciante solo por ser una persona o app gratuita. La alternativa de no distribuir en UE requiere decisión de disponibilidad, no se cambió. No se completaron datos ni declaraciones.
+
+### Notas de revisión propuestas (inglés; NO guardadas ni enviadas)
+
+Borrador condicionado a que la dueña confirme pruebas satisfactorias de la 47. No presentarlo como verificado antes de esa confirmación:
+
+```text
+Meneia 1.0 (47) is a menstrual cycle tracker. Its main features work without an account. Optional cloud backups are encrypted on the device before upload; health data is not shared with the advertising SDK.
+
+App Tracking Transparency: on a fresh installation, the system ATT permission request is presented at first launch, before initializing ads and before the UMP/GDPR consent message. The system request may not appear again if the device already has an ATT decision or system restrictions. Please test using a fresh install with tracking requests permitted in device settings. Ads remain non-personalized.
+
+Purchases: this build does not offer in-app purchases, premium services or subscriptions, and it does not query StoreKit or restore purchases. No purchase flow or expired-subscription demo account is applicable. Main features do not require sign-in. The unused subscription product is not part of this submission.
+
+Medical references: tap “Cómo se calcula · Fuentes” (How it is calculated · Sources) below the ovulation/fertile-day cards on Today, the sources link on Calendar, “Fuentes médicas” in Pregnancy, or Profile > About > Medical sources. These screens contain citations and links to the underlying sources. Predictions are estimates, not a contraceptive method or a substitute for medical advice.
+
+Optional backup login: the earlier Apple/Google sign-in error occurred while the backend project was paused. The backend has been resumed. Please test Profile > Backup with Sign in with Apple or Google. No demo credentials are required. The user chooses their own backup encryption password.
+```
+
+### Respuesta propuesta a Apple (NO enviada)
+
+```text
+Hello App Review,
+
+Thank you for the detailed review of Meneia 1.0 (43). We have prepared build 1.0 (47) to address the reported issues:
+
+5.1.2(i): the native ATT permission request is presented on first launch before ad initialization and the UMP consent message. We will update the privacy disclosure for Device ID and Advertising Data before resubmission. Health data is not used for advertising or tracking.
+
+2.1(b) / 2.1 Information Needed: build 47 does not offer purchases, subscriptions or premium services, query StoreKit, or restore purchases. There is no subscription purchase flow to review and no expired-subscription demo account is applicable. The unused subscription product is not part of the submission. Main features work without an account.
+
+2.1(a): the optional Apple/Google backup sign-in failed because the backend project was paused. It has been resumed. We will complete device testing of both sign-in providers before resubmission.
+
+1.4.1: citations and source links have been added to Today below ovulation/fertile-day estimates, Calendar, Pregnancy and Profile > About > Medical sources.
+
+We will resubmit only after completing device testing and updating the review notes and privacy disclosure. Thank you.
+```
+
+Antes de enviar, actualizar los futuros «will» a hechos solo cuando estén realmente completados. Este borrador todavía no afirma pruebas realizadas ni privacidad actualizada.
+
+### Android: revisión de lectura completa
+
+- Panel oficial: **12 verificadores, 6 días consecutivos**, Solicitar acceso a producción **deshabilitado**. No bajó de 12. Estimación: **18/12/2026** para cumplir 14 días si se conserva la continuidad; manda el contador de Google, no una hora calculada ni el plazo del proveedor. No se envió solicitud.
+- Testers Community: Active / In Progress; **15/15**, Overview **6/16** y Progress **día 7/16, 40 %, 9 días restantes**. Ambos informes **Pending, 0/2** (previstos días 7–10). Sin feedback recibido que resumir; no se inventaron fallas ni respuestas de producción.
+- Android vitals > Fallas y ANR: últimos 28 días, **12/11–10/12/2026**, filtro **percibidos por el usuario**, actualización **hoy 05:00**, tabla **Sin resultados**. No hay error/versión afectada que transcribir en ese filtro; no equivale a certificar cero fallas de toda clase.
+- Comentarios sobre pruebas: solo pantalla explicativa, **sin comentarios visibles**. Opiniones: **0 usuarios, 0 calificaciones con opiniones**, «No hay ninguna opinión sobre tu app». Sin respuestas enviadas.
+- Pistas: **Alpha 75 (1.2)**, interna **1.2 (76)**, sin cambios no publicados. La versión con fuentes médicas del commit **e414aa3 (10/12)** **no aparece publicada en la pista interna**. La versión ofrecida a Alpha es la 75; la pista por sí sola no demuestra qué APK tiene instalada cada tester ni su adopción individual.
+- Avisos técnicos nuevos para Claude, paquete **75 (1.2)**: «La optimización del código DEX está por debajo de nuestro umbral», **Ofuscación 0 %**, «Solucionar antes del feb 2027»; «Es posible que la pantalla de borde a borde no se muestre para todos los usuarios» y «Tu app usa APIs o parámetros obsoletos para la pantalla de borde a borde» (Android 15). Son avisos preventivos, no clústeres de crashes observados. No se tocó código.
+- Recordatorio: declaración de comerciante en Play, fecha límite **1/2/2027**, banner todavía visible. No se respondió en nombre de la titular.
+
+Sin envíos, cambios de privacidad, borrados, países, testers, código ni credenciales. Documentación solamente. Pendientes explícitos: integración local por Claude, acceso de la dueña a la 47 y pruebas físicas, OK sobre privacidad/producto/notas y selección de compilación; nuevo OK para reenviar.
+
+
+### Mensaje completo de Apple leído en App Store Connect (9/12/2026, 06:24)
+
+Transcripción del contenido visible, conservando el inglés original; los textos de enlaces se mantienen. Sin datos personales de contacto, credenciales ni respuesta enviada.
+
+```text
+Hello,
+
+We noticed this is your first app submission.
+
+When App Review identifies an issue with a submission, we’ll contact you with a message in App Store Connect with details about what we found and how to resolve the issue. Learn more about App Review and tips for a smooth review experience.
+
+See below for additional information about the issues that require your attention for this submission. If you have any questions, reply to this message in App Store Connect and let us know.
+
+Review Environment
+Submission ID: bfafac57-dfd0-4c55-b333-8a3f171c3d5e
+Review date: December 09, 2026
+Review Device: iPad Air 11-inch (M3)
+Version reviewed: 1.0 (43)
+
+Guideline 5.1.2(i) - Legal - Privacy - Data Use and Sharing
+Issue Description
+The app includes a GDPR prompt, informing the user that the app tracks. However, you do not use App Tracking Transparency to request the user's permission before collecting data used to track.
+
+Apps need to receive the user’s permission through the AppTrackingTransparency framework before collecting data used to track them.
+
+Next Steps
+Follow these steps to resolve this issue:
+1. If you haven't already, update the app privacy information in App Store Connect to disclose that you track users. You must have the Account Holder or Admin role to update app privacy information.
+2. Implement App Tracking Transparency.
+3. Request permission using App Tracking Transparency before collecting data used to track the user. When you resubmit, indicate in the Review Notes where the permission request is located.
+
+You may also choose to remove the tracking functionality from the app.
+
+Note that if the app behaves differently in different countries or regions, you should provide a way for App Review to review these variations in the app submission. Additionally, these differences should be documented in the Review Notes section of App Store Connect.
+
+Resources
+- Tracking is linking data collected from the app with third-party data for advertising purposes, or sharing the collected data with a data broker. Learn more about tracking.
+- See Frequently Asked Questions about the requirements for apps that track users.
+- Learn more about designing appropriate permission requests.
+
+Guideline 2.1(b) - Performance - App Completeness
+Issue Description
+We are unable to complete the review of the app because one or more of the In-App Purchase products have not been submitted for review.
+
+Specifically, the app includes references to premium services but the associated In-App Purchase products have not been submitted for review.
+
+Next Steps
+To resolve this issue, submit the In-App Purchase products and upload a new binary in App Store Connect so we can proceed with our review.
+
+Note you must provide an App Review screenshot in App Store Connect in order to submit In-App Purchases for review. Learn more about required In-App Purchase metadata.
+
+Resources
+- Learn more about how to offer In-App Purchases.
+- Learn more about submitting In-App Purchases and subscriptions to App Review.
+
+Guideline 2.1(a) - Performance - App Completeness
+Issue Description
+The app exhibited one or more bugs that would negatively impact users.
+
+Bug description: We were unable to use the core feature, log in, because because an error was produced when we used Sign in with Apple or Google login option.
+
+Review device details:
+- Device type: iPad Air 11-inch (M3)
+- OS version: iPadOS 27.2.1
+- Internet Connection: Active
+
+Next Steps
+Test the app on supported devices to identify and resolve bugs and stability issues before submitting for review.
+
+If the bug cannot be reproduced, try the following:
+- For new apps, uninstall all previous versions of the app from a device, then install and follow the steps to reproduce.
+- For app updates, install the new version as an update to the previous version, then follow the steps to reproduce.
+
+Note that users expect apps they download to function on all the devices where they are available. For example, apps that may be downloaded onto iPad devices should function as expected for iPad users.
+
+Resources
+- For information about testing apps and preparing them for review, see Testing a Release Build.
+- To learn about troubleshooting networking issues, see Networking Overview.
+- Learn more about testing the app on compatible devices.
+
+Guideline 2.1 - Information Needed
+We are not able to continue our review because we need access to a demo account with an expired subscription to review the entire purchase flow.
+
+Specifically, we are currently not able to access the subscriptions purchase flow.
+
+Next Steps
+To resolve this issue, provide a user name and password for a demo account with expired subscriptions in the App Review Information section of App Store Connect.
+
+Resources
+- Watch a video with tips for preventing common rejections.
+- To learn more about providing information to App Review in App Store Connect, see App Store Connect Help.
+- Learn more about providing information for a complete review.
+
+Guideline 1.4.1 - Safety - Physical Harm
+Issue Description
+The app includes medical information but does not include citations for the medical information.
+
+Specifically, the app provides health or medical recommendations and calculations in the ovulation calendar without citations, such as links to sources for this information.
+
+All apps with medical and health information should include citations to ensure users are provided accurate information.
+
+Next Steps
+Include citations in the app of the sources of the recommendations or information, such as links to those sources. The citations to the sources should be easy for the user to find.
+
+Resources
+Learn more about requirements for medical apps in guideline 1.4.1.
+
+Support
+- Reply to this message in your preferred language if you need assistance. If you need additional support, use the Contact Us module.
+- Consult with fellow developers and Apple engineers on the Apple Developer Forums.
+- Provide feedback on this message and your review experience by completing a short survey.
+```
