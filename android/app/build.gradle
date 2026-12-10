@@ -7,7 +7,7 @@ android {
         applicationId "app.meneia"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode Integer.parseInt(System.getenv("MENEIA_VERSION_CODE") ?: "2")
+        versionCode Integer.parseInt(System.getenv("MENEIA_VERSION_CODE") ?: "77")
         versionName "1.2"
         // AdMob: ID real desde el secreto ADMOB_APP_ID; si no está, el ID de prueba de Google
         manifestPlaceholders = [admobAppId: System.getenv("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"]

@@ -145,9 +145,15 @@ export function Hoy({ onCover, goTo }: { onCover: () => void; goTo: (t: 'salud' 
                   <span className="ring-big num">{daysLeft != null && daysLeft > 0 ? daysLeft : A.late > 0 ? A.late : (A.rangeEnd ? Math.max(0, daysBetween(today, A.rangeEnd)) : 0)}</span>
                   <span className="muted" style={{ fontSize: 14 }}>{daysLeft != null && daysLeft > 0 ? 'días para el período' : A.late > 0 ? (A.late === 1 ? 'día después de lo estimado' : 'días después de lo estimado') : daysLeft === 0 ? 'hoy es el día más probable' : 'posibles días que quedan'}</span>
                 </>
-              ) : <span className="muted" style={{ fontSize: 14, maxWidth: 150 }}>{profile.kind === 'child' ? 'Anotá su último período para empezar' : 'Anotá tu último período para empezar'}</span>}
+              ) : <span className="muted" style={{ fontSize: 14, maxWidth: 150 }}>Todavía no hay fechas estimadas</span>}
             </div>
           </div>
+          {!last && (
+            <div className="card soft">
+              <p className="muted">Cuando anotes el último período, acá vas a ver el día del ciclo y una fecha estimada para el próximo.</p>
+              <button type="button" className="btn ghost" onClick={() => setSheet('period')}>Anotar un período anterior</button>
+            </div>
+          )}
           {pending && <PendingCard d={active} onCameIn={() => setSheet('period')} />}
           {A.next && A.rangeStart && A.rangeEnd && !pending && (
             <div className="next">

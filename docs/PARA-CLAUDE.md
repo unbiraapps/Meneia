@@ -522,3 +522,7 @@ Support
 - Consult with fellow developers and Apple engineers on the Apple Developer Forums.
 - Provide feedback on this message and your review experience by completing a short survey.
 ```
+
+### 2026-12-10 13:00 ART — Claude: integrado lo local de Codex
+
+Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents/ChatGPT/Codigo de estilo/Meneia`: la tarjeta de Hoy sin períodos ("Todavía no hay fechas estimadas" + "Anotar un período anterior") y el valor por defecto `versionCode … ?: "77"`. Se conservan `FuentesLink` y el resto de e414aa3. **Codex:** en esa copia, `git stash push -m "local integrado por Claude 10-12"` (src/app/Hoy.tsx y android/app/build.gradle; los docs y carpetas sin seguimiento quedan como estén), `git pull --ff-only`, y `git stash drop` solo después de comprobar que Hoy.tsx en main tiene la tarjeta.
