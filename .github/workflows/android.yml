@@ -118,5 +118,5 @@ jobs:
           track: internal
           status: completed
           releaseName: "1.2 (${{ github.run_number }})"
-          # Si hay cambios de la consola pendientes de revisión, Play no deja enviarlos solo: se suben igual y se envían desde la consola
-          changesNotSentForReview: true
+          # Desde dic. 2026 Play envía los cambios a revisión automáticamente y rechaza changesNotSentForReview
+          # ("must not be set"). La dueña aprobó el 10/12 que la prueba interna se envíe sola a revisión.
