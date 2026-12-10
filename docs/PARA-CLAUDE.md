@@ -265,3 +265,13 @@ Apple rechazó la 1.0 (43) el 2026-12-09 (revisada en iPad Air 11" M3, iPadOS 27
 5. **1.4.1 Información médica sin citas:** nueva pantalla y hoja `src/app/Fuentes.tsx` con fuentes (NHS, Office on Women's Health, Wilcox et al. NEJM 1995 en PubMed, MedlinePlus). Enlace "Cómo se calcula · Fuentes" debajo de la ovulación y los días fértiles en Hoy, debajo de la leyenda del Calendario, en el embarazo ("Fuentes médicas") y en Perfil › Acerca de › Fuentes médicas.
 
 Pendiente: compilación nueva para la tienda (workflow "App de iPhone" con `subir` y `anuncios_reales`), probarla en TestFlight, elegirla en la versión 1.0, actualizar privacidad, responder a Apple y reenviar (con OK de la dueña).
+
+
+### 2026-12-10 09:09:47 ART — Codex (seguimiento diario)
+
+- `git pull --ff-only` abortó sin sobrescribir nada: «Your local changes to the following files would be overwritten by merge: src/app/Hoy.tsx». Se conservaron todos los cambios ajenos. Se leyeron las notas nuevas desde origin/main (`e414aa3`) sin cambiar código.
+- **Apple:** la lista inicial mostraba Pendiente de revisión, pero al entrar en Revisión de apps redirigió al login; esa lista no se considera estado actual fiable. No fue posible confirmar revisión, TestFlight ni mensajes completos. La nota de Claude del 10/12 informa **rechazo de 1.0 (43) del 9/12** y cinco motivos (rastreo/privacidad, compras no enviadas, demo con suscripción vencida, error de login, fuentes médicas); es antecedente documental, pendiente de leer el mensaje completo en Apple tras recuperar sesión. No se respondió, no se reenvió y no se cambiaron declaraciones ni suscripciones. La propuesta nueva de rastreo requiere decisión explícita de la dueña; no se ejecutó.
+- **Play verificado en vivo:** «Actualmente, 12 verificadores aceptaron participar durante 6 días consecutivos». Se conserva el mínimo, no hay caída por debajo de 12. Solicitar acceso a producción deshabilitado; faltan los 14 días. No se envió solicitud.
+- **Testers Community verificado:** pedido In Progress/Active, Overview **15/15 testers, 6/16 días**, Reports **0/2**, Feedback Report y Production Access Report pendientes (previstos entre días 7–10). No hay informes nuevos para transcribir ni se tocaron otras apps.
+- **Bandeja de Play:** solo aviso impositivo de Tanzania del 1 dic visible; sin nuevo rechazo/pedido de políticas de Meneia en el centro consultado. Sigue el banner de condición de comerciante; no se modificó.
+- Pendiente ingreso seguro de la dueña a Apple para confirmar rechazo y transcribir texto completo, revisar TestFlight y bandeja. Sin datos personales ni secretos; sin cambios de paneles ni código.
