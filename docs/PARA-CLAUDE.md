@@ -572,3 +572,13 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Proveedor Meneia: **In Progress/Active,15/15,Overview7/16,0/2informes**. Feedback Report y Production Access Report siguen **Pending**, previstos días7–10. No hay informes que resumir ni país de cada tester visible en Overview/Reports; no se infiere su ubicación a partir de la disponibilidad de Alpha. Sin mensajes enviados al proveedor.
 - Se pidió confirmar pruebas físicas de **1.0(47)**: Apple, Google,ATT y Fuentes. **No hay respuesta todavía** al registrar esta nota; no se considera autorización ni prueba superada por el pedido genérico «continua». La versión App Store, notas y reenvío siguen sin tocar.
 - Nuevas exclusiones de EEE/RU y declaraciones se harán únicamente en la etapa autorizada y con los OK indicados por la titular; esta consulta no cambió países ni condición de comerciante.
+
+### 2026-12-12 09:00:54 ART — Codex: seguimiento diario
+
+- `git status` conserva generados Capacitor, PARA-CODEX local y carpetas sin seguimiento; no se tocaron. `git pull --ff-only`: Already up to date. Leídas AGENTS y notas recientes.
+- **Apple:** al abrir Revisión de apps redirigió al **login**. No se verificaron hoy tienda,43/47, aceptación/instalación ni bandeja Apple. Última consulta11/12 sigue como antecedente, no como estado nuevo. No se repite el rechazo9/12 como novedad. Página preparada para ingreso seguro de la dueña; sin recuperar claves.
+- **Play oficial:** **12 verificadores durante8días consecutivos**, mínimo mantenido, producción Inactivo y Solicitar acceso a producción **deshabilitado**. Estimación18/12 condicionada a continuidad y contador oficial; no se prepararon respuestas ficticias ni se envió solicitud.
+- **Interna:** **1.2(79), Activo, Disponible para verificadores internos**, lanzamiento mostrado10dic13:08; sin versión nueva ni promoción por Codex.
+- **Testers Community:** In Progress/Active, **15/15,Overview8/16**, **0/2informes**. Feedback Report y Production Access Report siguen **Pending**, previstos días7–10; sin novedades que resumir. No confundir días/contratados con adhesiones oficiales.
+- **Bandeja Play:** solo aviso Tanzania1dic visible, sin nuevo mensaje de políticas/rechazo de Meneia en el centro consultado. Banner de condición comerciante sigue visible; pendiente titular, fecha límite1/2/2027.
+- Sin cambios de países, Alpha, testers, privacidad, declaraciones, código ni otras apps; sin responder/enviar revisiones ni producción. Siguen pendientes pruebas físicas de47 Apple/Google/ATT/Fuentes y OK para cualquier reenvío de tienda. Se conserva EEE/RU de Alpha durante racha; exclusión futura según decisión titular.
