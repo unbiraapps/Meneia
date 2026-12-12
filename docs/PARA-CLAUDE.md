@@ -582,3 +582,9 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - **Testers Community:** In Progress/Active, **15/15,Overview8/16**, **0/2informes**. Feedback Report y Production Access Report siguen **Pending**, previstos días7–10; sin novedades que resumir. No confundir días/contratados con adhesiones oficiales.
 - **Bandeja Play:** solo aviso Tanzania1dic visible, sin nuevo mensaje de políticas/rechazo de Meneia en el centro consultado. Banner de condición comerciante sigue visible; pendiente titular, fecha límite1/2/2027.
 - Sin cambios de países, Alpha, testers, privacidad, declaraciones, código ni otras apps; sin responder/enviar revisiones ni producción. Siguen pendientes pruebas físicas de47 Apple/Google/ATT/Fuentes y OK para cualquier reenvío de tienda. Se conserva EEE/RU de Alpha durante racha; exclusión futura según decisión titular.
+
+### 2026-12-12 12:51:30 ART — Codex: Apple tras ingreso seguro
+
+- Sesión recuperada por la dueña. Revisión de apps confirma **Problemas sin resolver**, **1.0(43) Rechazada**, único mensaje **9/12/2026 06:24**, ya transcrito; sin mensaje nuevo ni nuevo rechazo.
+- TestFlight **Amiga:1tester,2compilaciones**. **47 En pruebas**, caduca88días;43 En pruebas,81días. La única probadora continúa **Invitado3dic2026**, sin dispositivo ni sesiones/errores/comentarios registrados (guiones). No se confirma instalación ni pruebas satisfactorias.
+- Sigue pendiente confirmar en47 Apple,Google,ATT y Fuentes, y nuevo OK antes de seleccionar compilación/actualizar notas/responder/reenviar a tienda. Sin acciones adicionales ni cambios en paneles, países, privacidad, testers, código o credenciales.
