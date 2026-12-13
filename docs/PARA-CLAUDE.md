@@ -588,3 +588,13 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Sesión recuperada por la dueña. Revisión de apps confirma **Problemas sin resolver**, **1.0(43) Rechazada**, único mensaje **9/12/2026 06:24**, ya transcrito; sin mensaje nuevo ni nuevo rechazo.
 - TestFlight **Amiga:1tester,2compilaciones**. **47 En pruebas**, caduca88días;43 En pruebas,81días. La única probadora continúa **Invitado3dic2026**, sin dispositivo ni sesiones/errores/comentarios registrados (guiones). No se confirma instalación ni pruebas satisfactorias.
 - Sigue pendiente confirmar en47 Apple,Google,ATT y Fuentes, y nuevo OK antes de seleccionar compilación/actualizar notas/responder/reenviar a tienda. Sin acciones adicionales ni cambios en paneles, países, privacidad, testers, código o credenciales.
+
+### 2026-12-13 09:58:02 ART — Codex: seguimiento diario
+
+- Repositorio: `git status` conserva cambios ajenos en generados Capacitor/PARA-CODEX y carpetas no rastreadas; no se tocaron. `git pull --ff-only`: Already up to date. Leídas AGENTS y notas.
+- **Apple:** al abrir Revisión de apps redirigió a login `authResult=FAILED`; formulario comprobado. No se pudo verificar hoy43/47, bandeja ni aceptación/instalación. Los estados de12/12 son antecedentes, sin afirmar rechazo nuevo. Se deja acceso visible para ingreso seguro; no se recuperaron credenciales.
+- **Play oficial:12verificadores,9días consecutivos**, Solicitar acceso a producción deshabilitado. No cayó bajo12. Estimación18/12 condicionada a mantener racha y al contador oficial. No se envió solicitud ni se inventaron respuestas.
+- **Interna1.2(79):Disponible para verificadores internos**, fecha mostrada10dic13:08; no se promovió ni cambió pista.
+- **Testers Community:In Progress/Active**, resumen **15/15,9/16días,0/2informes**. Overview tuvo valores transitorios0/0 que difieren del resumen; no se usa eso para afirmar pérdida de testers, pues Google conserva12/9días. Reports comprobado: Feedback Report y Production Access Report siguen **Pending**, previstos días7–10. Sin fallas/sugerencias recibidas que transcribir.
+- **Bandeja Play:** solo aviso Tanzania1dic visible; sin nueva política/rechazo de Meneia en centro consultado. Banner comerciante persiste; titular pendiente, límite1/2/2027.
+- Solo lectura/registro. Sin cambios de países (EEE/RU de Alpha conservados durante racha), testers, privacidad, declaraciones, código, otras apps ni nuevos envíos. Pendientes pruebas físicas47 y OK antes de cualquier reenvío App Store.
