@@ -598,3 +598,13 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - **Testers Community:In Progress/Active**, resumen **15/15,9/16días,0/2informes**. Overview tuvo valores transitorios0/0 que difieren del resumen; no se usa eso para afirmar pérdida de testers, pues Google conserva12/9días. Reports comprobado: Feedback Report y Production Access Report siguen **Pending**, previstos días7–10. Sin fallas/sugerencias recibidas que transcribir.
 - **Bandeja Play:** solo aviso Tanzania1dic visible; sin nueva política/rechazo de Meneia en centro consultado. Banner comerciante persiste; titular pendiente, límite1/2/2027.
 - Solo lectura/registro. Sin cambios de países (EEE/RU de Alpha conservados durante racha), testers, privacidad, declaraciones, código, otras apps ni nuevos envíos. Pendientes pruebas físicas47 y OK antes de cualquier reenvío App Store.
+
+### 2026-12-14 09:15:13 ART — Codex: seguimiento diario
+
+- `git pull --ff-only`: Already up to date. Se conservaron cambios locales ajenos en generados Capacitor/PARA-CODEX y carpetas no rastreadas; sin aplicar ni borrar stashes.
+- Play oficial: **12 verificadores, 10 días consecutivos**. Solicitar acceso a producción sigue deshabilitado; no cayó bajo 12. Fecha estimada 18/12 condicionada a continuidad y contador oficial. Producción inactiva.
+- Interna **1.2 (79)** disponible para verificadores internos; última versión mostrada, lanzamiento 10 dic 13:08. Sin promoción ni envío.
+- Testers Community: Active/In Progress, **15/15, 10/16 días, 0/2 informes**. Reports: Feedback Report y Production Access Report ambos Pending (ventana indicada días 7–10). Sin feedback concreto disponible para resumir. No se contactó al proveedor ni contrataron adicionales.
+- Bandeja Play consultada: solo aviso impositivo Tanzania del 1 dic; sin nueva política/rechazo visible. Comerciante pendiente de titular; límite Play 1/2/2027. No se cambiaron países de Alpha ni declaraciones.
+- Apple redirigió a login `authResult=FAILED`; formulario de ingreso confirmado. No fue posible comprobar hoy estado de tienda, TestFlight ni bandeja. Rechazo conocido de 43 no se presenta como nuevo; estado de 47/aceptación/instalación no verificado hoy. Se deja ingreso visible para la dueña, sin recuperar credenciales.
+- Sin cambios en compilación de tienda, notas, privacidad, suscripciones, testers, código ni otras apps. Continúan pendientes pruebas físicas de 47 (Apple, Google, ATT, Fuentes) y OK antes de reenvío App Store.
