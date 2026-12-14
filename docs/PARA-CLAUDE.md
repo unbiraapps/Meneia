@@ -608,3 +608,9 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Bandeja Play consultada: solo aviso impositivo Tanzania del 1 dic; sin nueva política/rechazo visible. Comerciante pendiente de titular; límite Play 1/2/2027. No se cambiaron países de Alpha ni declaraciones.
 - Apple redirigió a login `authResult=FAILED`; formulario de ingreso confirmado. No fue posible comprobar hoy estado de tienda, TestFlight ni bandeja. Rechazo conocido de 43 no se presenta como nuevo; estado de 47/aceptación/instalación no verificado hoy. Se deja ingreso visible para la dueña, sin recuperar credenciales.
 - Sin cambios en compilación de tienda, notas, privacidad, suscripciones, testers, código ni otras apps. Continúan pendientes pruebas físicas de 47 (Apple, Google, ATT, Fuentes) y OK antes de reenvío App Store.
+
+### 2026-12-14 19:00:09 ART — Codex: consulta al servicio de testers
+
+- Con autorización expresa de la dueña, se envió una consulta por Gmail al soporte oficial de Testers Community sobre el pedido existente de Meneia. Envío confirmado con etiqueta SENT.
+- Se pidió fecha de entrega de Feedback Report y Production Access Report (ambos pendientes en día 10/16, ventana anunciada 7–10), adelanto inmediato de fallas/sugerencias con pasos y versión, sin datos personales, y cómo comprobar una actualización de Alpha durante los seis días restantes del servicio. Sin contratar extras ni comprometer pagos. Pendiente respuesta.
+- La dueña completó el ingreso de Apple; sesión comprobada. Revisión de apps sigue mostrando el envío conocido del 4 dic con Problemas sin resolver; no se envió nada ni se interpretó como rechazo nuevo.
