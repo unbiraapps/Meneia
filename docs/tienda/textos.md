@@ -180,3 +180,68 @@ The only feature that asks to sign in is the optional cloud backup: Profile > Co
 
 The app PIN lock is off by default and optional.
 ```
+
+## Google Play: propuesta 2026-12-15 (después de los informes de testers)
+
+Para que Codex la cargue **cuando la dueña la apruebe**. Reemplaza la descripción breve, la completa y las capturas de la ficha de Google Play. No cambia nada de la App Store.
+
+**Descripción breve** (73 de 80):
+
+> Tu ciclo, síntomas e historial en tu celular, con avisos discretos y PIN.
+
+**Descripción completa** (Google Play, sin pastillas):
+
+```
+Meneia te ayuda a seguir tu ciclo y cómo te sentís, con calma y sin ruido. Tus registros se guardan en tu celular.
+
+CÓMO EMPEZAR
+1. Tocá "Me vino" el día que empieza tu período (o cargá períodos anteriores desde el Calendario).
+2. Tocá "Cómo estoy" para anotar síntomas y ánimo.
+3. Mirá tu Historial: cada período con su duración y lo que anotaste.
+Con unos ciclos anotados, Meneia estima cuándo te toca de nuevo, con un rango de días posibles que se ajusta a vos.
+
+TU CICLO
+• En qué día del ciclo estás y cuándo te viene, de un vistazo.
+• Calendario con tus días, los más probables y los posibles.
+• Si pasan los días estimados, lo ves como período pendiente. Si tus ciclos son irregulares, te lo dice claro y podés ajustar el margen.
+
+SÍNTOMAS
+• Dolor, cuerpo y ánimo, en pocos toques.
+• "Tus síntomas": qué se repite ciclo a ciclo y en qué días.
+
+HISTORIAL
+• Todos tus períodos con su duración, editables cuando quieras.
+• Lo que se repite en tus últimos ciclos.
+
+TAMBIÉN
+• Salud: tus consultas, un aviso para el próximo control y preguntas para llevar.
+• Buscar embarazo (solo mayores de 18): días fértiles estimados y registro de tests.
+• Si quedás embarazada, podés registrarlo: Meneia pausa las fechas del ciclo y guarda tu historial.
+• Familia: anotá los días de tus hijas desde tu celular y recibí un aviso antes. Ellas no necesitan la app.
+• Ayuda dentro de la app, con primeros pasos que podés saltear.
+
+PRIVACIDAD
+• Tus registros quedan en este celular. Sin cuenta obligatoria.
+• Bloqueo con PIN o huella.
+• Avisos con texto neutro: nunca nombran el período ni a nadie.
+• Copia de seguridad opcional: en un archivo, o en la nube cifrada con una contraseña que solo sabés vos.
+
+GRATIS CON ANUNCIOS
+Todas las funciones son gratis. Los anuncios no son personalizados y nunca reciben tus datos de salud.
+
+Las fechas son estimaciones según tus ciclos anteriores. Meneia no es un método anticonceptivo ni reemplaza la consulta médica.
+```
+
+**Capturas con texto** (1080×1920, en `store-assets/android/con-texto/`, en este orden):
+
+| # | Archivo | Título | Subtítulo |
+| --- | --- | --- | --- |
+| 1 | `1-hoy.png` | Tu ciclo de un vistazo | En qué día estás y cuándo te viene, con un rango que se ajusta a vos |
+| 2 | `2-calendario.png` | Todo el mes en un calendario | Tus días, los más probables y los posibles |
+| 3 | `3-sintomas.png` | Anotá cómo te sentís | Y mirá qué síntomas se repiten ciclo a ciclo |
+| 4 | `4-historial.png` | Tu historial, ordenado | Cada período con su duración y lo que anotaste. Lo editás cuando quieras |
+| 5 | `5-familia.png` | Los ciclos de tus hijas | Anotá sus días desde tu celular y recibí un aviso antes |
+| 6 | `6-perfil.png` | Tus datos, en tu celular | Sin cuenta obligatoria, con PIN y copia cifrada opcional |
+| 7 | `7-embarazo.png` | Si quedás embarazada | Registralo y Meneia pausa las fechas del ciclo, sin perder tu historial |
+
+Las capturas sin texto siguen en `store-assets/android/` (más `4b-historial.png`, nueva). Los datos que se ven son inventados.

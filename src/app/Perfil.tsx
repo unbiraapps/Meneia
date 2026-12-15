@@ -10,13 +10,14 @@ import { Copia } from './Copia';
 import { Pastillas } from './Pastillas';
 import { PlanSettings } from './Plan';
 import { Acerca } from './Acerca';
+import { Ayuda, canRate, rateUrl } from './Ayuda';
 import { Marca } from './Marca';
 import { isIOS } from '../platform';
 import { PinSheet } from './Pin';
 import { cloudAvailable, currentUser, signOut } from '../cloud';
 import { useEffect } from 'react';
 
-type Sub = null | 'familia' | 'privacidad' | 'avisos' | 'copia' | 'pastillas' | 'acerca';
+type Sub = null | 'familia' | 'privacidad' | 'avisos' | 'copia' | 'pastillas' | 'acerca' | 'ayuda';
 
 export function Perfil({ onLock }: { onLock: () => void }) {
   const { self, profiles, today, refresh, privacy } = useStore();
@@ -27,12 +28,14 @@ export function Perfil({ onLock }: { onLock: () => void }) {
   const [ver, setVer] = useState('');
   useEffect(() => { import('@capacitor/app').then(m => m.App.getInfo()).then(i => setVer(`Versión ${i.version} (${i.build})`)).catch(() => setVer('Versión web')); }, []);
   useEffect(() => { if (cloudAvailable()) currentUser().then(setEmail).catch(() => setEmail(null)); }, [sub]);
+  useEffect(() => { window.scrollTo(0, 0); }, [sub]);
   if (!self) return null;
   if (sub === 'familia') return <Familia onBack={() => setSub(null)} />;
   if (sub === 'privacidad') return <Privacidad onBack={() => setSub(null)} />;
   if (sub === 'avisos') return <Avisos onBack={() => setSub(null)} />;
   if (sub === 'copia') return <Copia onBack={() => setSub(null)} />;
   if (sub === 'pastillas') return <Pastillas onBack={() => setSub(null)} />;
+  if (sub === 'ayuda') return <Ayuda onBack={() => setSub(null)} />;
   if (sub === 'acerca') return <Acerca onBack={() => setSub(null)} onCopia={() => setSub('copia')} />;
 
   const me = self.profile;
@@ -101,7 +104,7 @@ export function Perfil({ onLock }: { onLock: () => void }) {
               <span style={{ color: 'var(--plum)', display: 'grid', width: 20, height: 20 }}><Icon.user /></span><span className="grow"><b>Salir de mi cuenta</b><small>{email || 'Copia en la nube'} · la copia queda guardada</small></span></button>
           ) : (
             <button type="button" className="list-item" onClick={() => setSub('copia')}>
-              <span style={{ color: 'var(--plum)', display: 'grid', width: 20, height: 20 }}><Icon.user /></span><span className="grow"><b>Mi cuenta</b><small>{`Opcional: entrar con ${isIOS() ? 'Apple' : 'Google'} o con email para la copia en la nube`}</small></span><Icon.chev /></button>
+              <span style={{ color: 'var(--plum)', display: 'grid', width: 20, height: 20 }}><Icon.user /></span><span className="grow"><b>Mi cuenta</b><small>{`Opcional: entrar con ${isIOS() ? 'Apple o Google' : 'Google'} para la copia en la nube`}</small></span><Icon.chev /></button>
           )}
           <button type="button" className="list-item" onClick={() => { if (privacy.lock && privacy.pinHash) onLock(); else setPin(true); }}>
             <span style={{ color: 'var(--plum)' }}><Icon.lock /></span><span className="grow"><b>Cerrar sesión</b><small>{privacy.lock && privacy.pinHash ? 'Bloquea Meneia: para volver a entrar te pide el PIN' : 'Primero elegí un PIN para poder cerrar sesión'}</small></span></button>
@@ -109,6 +112,8 @@ export function Perfil({ onLock }: { onLock: () => void }) {
       </div>
       {pin && <PinSheet onClose={() => setPin(false)} />}
       <div className="list">
+        <button type="button" className="list-item" onClick={() => setSub('ayuda')}><span style={{ color: 'var(--plum)', display: 'grid', width: 20, height: 20 }}><Icon.help /></span><span className="grow"><b>Ayuda y comentarios</b><small>Cómo se usa Meneia y cómo escribirnos</small></span><Icon.chev /></button>
+        {canRate() && <a className="list-item" href={rateUrl()} target="_blank" rel="noopener"><span style={{ color: 'var(--plum)', display: 'grid', width: 20, height: 20 }}><Icon.star /></span><span className="grow"><b>Valorar Meneia</b><small>Si te gusta, contalo en {isIOS() ? 'la App Store' : 'Google Play'}</small></span><Icon.chev /></a>}
         <button type="button" className="list-item" onClick={() => setSub('acerca')}><Marca size={28} /><span className="grow"><b>Acerca de Meneia</b><small>{ver || 'Versión, privacidad y ayuda'}</small></span><Icon.chev /></button>
       </div>
       <p className="muted" style={{ fontSize: 12, textAlign: 'center' }}>Las fechas son estimaciones según tus ciclos anteriores. No sirven como método anticonceptivo.</p>

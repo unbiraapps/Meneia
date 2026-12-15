@@ -16,7 +16,7 @@ export function Historial() {
   const [test, setTest] = useState<Registro | null>(null);
   const [sint, setSint] = useState(false);
   if (!active) return null;
-  if (sint) return <SymptomsScreen d={active} onBack={() => setSint(false)} />;
+  if (sint) return <SymptomsScreen d={active} onBack={() => { setSint(false); window.scrollTo(0, 0); }} />;
   const { profile, A } = active;
   // Con el interruptor de pastillas apagado, el historial no las muestra (los datos se conservan)
   const pillsOn = usesPills(profile, A);
@@ -46,7 +46,7 @@ export function Historial() {
   return (
     <div className="screen">
       <div className="top"><h1>Historial</h1><span className="muted num" style={{ fontSize: 13 }}>{plural(A.rows.length, 'período', 'períodos')}</span></div>
-      <SymptomsEntry d={active} onOpen={() => setSint(true)} />
+      <SymptomsEntry d={active} onOpen={() => { setSint(true); window.scrollTo(0, 0); }} />
       <div className="fum"><span>FUM · fecha de última menstruación</span><b>{A.last ? fmtLong(A.last.start) : 'Sin datos'}</b></div>
 
       {profile.kind === 'self' && A.tryingCycles > 0 && (
@@ -67,7 +67,7 @@ export function Historial() {
           {reps.map((x, i) => <span key={i} style={{ fontSize: 14 }}><b>{x.what}</b> {x.when}, en {x.hits} de tus últimos {x.of} ciclos.</span>)}
         </div>
       )}
-      {!items.length ? <div className="empty">Todavía no hay nada anotado{profile.kind === 'child' ? ` para ${profile.name}` : ''}.</div> : (
+      {!items.length ? <div className="empty">Todavía no hay nada anotado{profile.kind === 'child' ? ` para ${profile.name}` : ''}.<br /><span style={{ fontSize: 13 }}>Anotá un período desde Hoy, o tocando un día en Calendario.</span></div> : (
         <ul className="hist">
           {items.map(({ r, e, g }) => g ? (
             <li key={'g' + g.id} className={'ev reg ' + g.tipo}>

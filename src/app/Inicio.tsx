@@ -5,6 +5,7 @@ import { PAID_ENABLED } from '../ads';
 import { GRACE_TEXT, SubTerms, SubscribeButton, usePrice } from './Plan';
 import { PinForm } from './Pin';
 import { useStore } from './store';
+import { useBack } from './back';
 
 /** Primera vez: fecha de nacimiento y qué querés seguir. Buscar embarazo solo con 18 años o más. */
 export function Inicio({ onDone, onBack, restored }: { onDone: (fam: boolean) => void; onBack?: () => void; restored?: boolean }) {
@@ -15,6 +16,8 @@ export function Inicio({ onDone, onBack, restored }: { onDone: (fam: boolean) =>
   const [fam, setFam] = useState(!!restored && profiles.some(p => p.kind === 'child'));
   const age = ageOn(birth, today);
   const adult = age != null && age >= 18;
+  // Atrás de Android: vuelve un paso (en el primero, a la bienvenida)
+  useBack(step > 1 ? () => setStep(step - 1) : onBack);
 
   const price = usePrice();
   async function finish(premium = false) {

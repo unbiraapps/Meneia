@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useBack } from './back';
 import { localToday } from '../calc';
 
 // ---------- Íconos (trazo, heredan el color) ----------
@@ -18,6 +19,8 @@ export const Icon = {
   pill: () => <svg width="20" height="20" viewBox="0 0 24 24" {...P} aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3" /><path d="M12 9v6" /></svg>,
   save: () => <svg width="20" height="20" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>,
   family: () => <svg width="20" height="20" viewBox="0 0 24 24" {...P} aria-hidden="true"><circle cx="8" cy="8" r="3" /><circle cx="17" cy="10" r="2.4" /><path d="M2.5 20c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5M13.5 20c.5-2.4 2-3.6 3.5-3.6s3 1.2 3.5 3.6" /></svg>,
+  help: () => <svg width="20" height="20" viewBox="0 0 24 24" {...P} aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17h.01" /></svg>,
+  star: () => <svg width="20" height="20" viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" /></svg>,
   x: () => <svg width="18" height="18" viewBox="0 0 24 24" {...P} strokeWidth={2} aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>,
   logo: () => <svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="268" r="128" fill="none" stroke="#fff" strokeWidth="40" strokeDasharray="560 244" strokeLinecap="round" transform="rotate(-35 256 268)" /><circle cx="256" cy="140" r="40" fill="#fff" /></svg>,
 };
@@ -29,6 +32,7 @@ export function Switch({ on, onChange, label, variant }: { on: boolean; onChange
 
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  useBack(onClose);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     ref.current?.focus();
@@ -47,6 +51,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
 }
 
 export function SubHeader({ title, onBack }: { title: string; onBack: () => void }) {
+  useBack(onBack);
   return <div className="top-left"><button type="button" className="icon-btn" aria-label="Volver" onClick={onBack}><Icon.back /></button><h1 style={{ fontSize: 26 }}>{title}</h1></div>;
 }
 

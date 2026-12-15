@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { PasosCard } from './Ayuda';
 import { daysBetween, fmtLong, fmtShort, plural, ageOn, showsFertility, patterns, canSayNotYet, isPending, usesPills, CONFIDENCE_TEXT } from '../calc';
 import { PendingCard, TestsCard, useNotYet, AwaitingCard } from './Embarazo';
 import { GestationView, PauseToday, PostpartumToday, PregnancyToday, type GestView } from './Gestacion';
@@ -184,6 +185,7 @@ export function Hoy({ onCover, goTo }: { onCover: () => void; goTo: (t: 'salud' 
               : <button type="button" className="btn ghost" style={{ flex: 'none' }} onClick={() => setSheet('sym')}>Cómo estoy</button>}
           </div>}
           {(pending || (canSayNotYet(A, today) && !ongoing)) && <button type="button" className="btn link" onClick={() => setSheet('sym')}>Cómo estoy</button>}
+          {profile.kind === 'self' && <PasosCard periods={A.rows.length} />}
           <TestsCard d={active} />
         </>
       )}

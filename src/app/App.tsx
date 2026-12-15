@@ -7,7 +7,8 @@ import { isNative } from '../notify';
 import { bannerAllowed } from '../adrules';
 import { ADS_TESTING, hideBanner, showBanner } from '../ads';
 import { StoreProvider, useStore } from './store';
-import { Icon, ToastProvider } from './ui';
+import { Icon, ToastProvider, useToast } from './ui';
+import { runBack } from './back';
 import { Hoy } from './Hoy';
 import { Calendario } from './Calendario';
 import { Historial } from './Historial';
@@ -72,6 +73,28 @@ function Shell() {
   }, []);
 
   const unlock = useCallback(() => { setLocked(false); setCovered(false); }, []);
+
+  // Botón Atrás de Android: cierra la hoja o la pantalla abierta; en otra pestaña vuelve a Hoy;
+  // en Hoy pide tocar dos veces para salir. Bloqueada o tapada, solo minimiza (no toca el PIN).
+  const toast = useToast();
+  const nav = useRef({ tab, onboarded, blocked: false, famFirst, lastBack: 0 });
+  nav.current = { ...nav.current, tab, onboarded, famFirst, blocked: (lockOn.current && locked) || covered };
+  useEffect(() => {
+    if (!isNative()) return;
+    let off: (() => void) | undefined;
+    CapApp.addListener('backButton', () => {
+      const n = nav.current;
+      if (n.blocked) { CapApp.minimizeApp(); return; }
+      if (runBack()) return;
+      if (n.onboarded && n.famFirst) { setFamFirst(false); return; }
+      if (n.onboarded && n.tab !== 'hoy') { setTab('hoy'); window.scrollTo(0, 0); return; }
+      const now = Date.now();
+      if (now - n.lastBack < 2500) { n.lastBack = 0; CapApp.minimizeApp(); return; }
+      n.lastBack = now;
+      toast('Tocá Atrás otra vez para salir');
+    }).then(h => { off = () => h.remove(); });
+    return () => off?.();
+  }, [toast]);
 
   // Banner: solo al pie de Calendario e Historial, nunca bloqueada, tapada ni en perfiles de hijas.
   const isLocked = (lockOn.current && locked) || covered;
