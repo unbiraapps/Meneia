@@ -653,3 +653,39 @@ La dueña decidió **no distribuir Meneia en el EEE ni en el Reino Unido** y dec
 3. **Play, producción (al publicar):** países de producción sin EEE ni Reino Unido.
 4. **Declaraciones (después de 2 y 3):** Play Console › Administrar cuenta › Datos de la cuenta › Sobre vos › **no comerciante** (vence 1/2/2027). Apple › Cumplimiento del DSA de la UE › no comerciante. Las completa la titular; no cargar datos personales.
 5. Avisar si algún texto de la ficha o de la política de privacidad menciona la UE o el GDPR de forma que contradiga esto.
+
+## 2026-12-15 — Claude: mejoras por los informes de testers (Android 1.3, compilación 80, commit 84eb480)
+
+Base: informes de Testers Community del 14/12 (sin errores críticos, solo sugerencias). **No publicar ni promover** a Alpha, producción ni App Store: la 80 va sola a la **prueba interna** para que la dueña la pruebe. iPhone no cambia (la App Store sigue con su propio proceso).
+
+### Qué cambió y cómo probarlo (en la 80 de la prueba interna)
+
+- [ ] **Botón Atrás de Android** (antes cerraba la app desde cualquier pantalla):
+  - Desde una pantalla secundaria (Perfil › Privacidad, Avisos, Familia › una hija, Historial › Tus síntomas, Hoy › Embarazo): vuelve a la pantalla anterior.
+  - Con una hoja abierta ("Me vino", "Cómo estoy", Editar un período): la cierra **sin guardar**.
+  - En Calendario, Historial, Salud o Perfil: vuelve a Hoy.
+  - En Hoy: muestra "Tocá Atrás otra vez para salir"; un segundo toque dentro de 2,5 s minimiza la app.
+  - En los pasos de inicio: vuelve un paso.
+  - Con Meneia bloqueada por PIN: solo la minimiza; no desbloquea ni saltea el PIN.
+- [ ] **Perfil › Ayuda y comentarios** (nuevo): guía corta (período, síntomas, historial, calendario, fechas estimadas, datos), "Ver los primeros pasos", "Mandar un comentario" (abre el correo a contacto@unbiraapps.com con solo la versión y el sistema, sin datos de salud) y "Preguntas frecuentes" (la página de soporte).
+- [ ] **Hoy › Primeros pasos** (nuevo, se puede omitir): tarjeta con 3 pasos (Me vino, Cómo estoy, Historial). Aparece en el perfil propio mientras haya menos de 3 períodos, hasta tocar "Entendido". Se vuelve a ver desde Ayuda › Ver los primeros pasos.
+- [ ] **Perfil › Valorar Meneia** (nuevo, solo Android): abre la ficha de Google Play. No hay ventanas que lo pidan ni nada depende de valorar. En iPhone queda oculto hasta que la app esté publicada (`RATE_ON_IOS` en `src/app/Ayuda.tsx`).
+- [ ] **Historial:** con nada anotado explica cómo empezar; al entrar y salir de "Tus síntomas" vuelve arriba. Perfil también vuelve arriba al abrir cada sección.
+- [ ] **Perfil › Mi cuenta:** el texto ya no menciona el email (solo Google; en iPhone, Apple o Google).
+- Pruebas: `npm test` (99, con 2 nuevas del botón Atrás) y `npm run build` pasan. Revisé en el navegador el recorrido de una usuaria nueva (bienvenida → pasos → Hoy → Perfil → Ayuda → Historial vacío). El botón Atrás solo existe en el celular: hay que probarlo en la 80.
+
+### Sugerencias ya resueltas o que no apliqué
+
+- **Ayuda / contacto:** ya existía "Ayuda y contacto" en Acerca de (enlace web). Lo dejé y agregué la ayuda dentro de la app en Perfil.
+- **Tutorial interactivo con superposiciones:** no. Va una tarjeta de primeros pasos que se cierra, sin cambiar el diseño.
+- **Varios idiomas / selector de idioma:** no, según lo pedido (consultar antes). La app sigue en español rioplatense.
+- **Confirmación de salida opcional en ajustes:** no agregué el ajuste. El doble toque en Hoy no molesta y evita salir sin querer.
+- **Rendimiento del historial:** no encontré un problema concreto (cálculos chicos, sin listas pesadas). Solo los ajustes de scroll de arriba.
+- **Pedir valoración con ventana:** no. Solo un acceso en Perfil.
+- **Cuestionario de producción del proveedor:** no copiarlo. Afirma cambios y métricas que no hicimos (idiomas, tutorial interactivo, aumentos de uso). Responder solo con lo de esta lista, una vez probado por la dueña.
+
+### Materiales de la ficha de Google Play (cargar solo con el OK de la dueña)
+
+- Descripción breve, descripción completa y orden de capturas: `docs/tienda/textos.md`, sección **"Google Play: propuesta 2026-12-15"**.
+- Capturas con título y subtítulo, 1080×1920: `store-assets/android/con-texto/1-hoy.png` … `7-embarazo.png` (7 imágenes). Captura nueva sin texto: `store-assets/android/4b-historial.png`.
+- La ficha de la App Store no cambia.
