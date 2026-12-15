@@ -656,9 +656,9 @@ La dueña decidió **no distribuir Meneia en el EEE ni en el Reino Unido** y dec
 
 ## 2026-12-15 — Claude: mejoras por los informes de testers (Android 1.3, compilación 80, commit 84eb480)
 
-Base: informes de Testers Community del 14/12 (sin errores críticos, solo sugerencias). **No publicar ni promover** a Alpha, producción ni App Store: la 80 va sola a la **prueba interna** para que la dueña la pruebe. iPhone no cambia (la App Store sigue con su propio proceso).
+Base: informes de Testers Community del 14/12 (sin errores críticos, solo sugerencias). **No publicar ni promover** a Alpha, producción ni App Store. Las compilaciones **80** (estos cambios) y **81** (estos cambios + R8, commit d37c460 de otra sesión de Claude) compilaron bien y se subieron solas a la **prueba interna**. **La dueña prueba la 81**, la más nueva. Como R8 achica el código, en la 81 probar además: entrar con Google en la copia en la nube, que aparezcan los anuncios y que lleguen los avisos. iPhone no cambia (la App Store sigue con su propio proceso).
 
-### Qué cambió y cómo probarlo (en la 80 de la prueba interna)
+### Qué cambió y cómo probarlo (en la 81 de la prueba interna)
 
 - [ ] **Botón Atrás de Android** (antes cerraba la app desde cualquier pantalla):
   - Desde una pantalla secundaria (Perfil › Privacidad, Avisos, Familia › una hija, Historial › Tus síntomas, Hoy › Embarazo): vuelve a la pantalla anterior.
@@ -672,7 +672,7 @@ Base: informes de Testers Community del 14/12 (sin errores críticos, solo suger
 - [ ] **Perfil › Valorar Meneia** (nuevo, solo Android): abre la ficha de Google Play. No hay ventanas que lo pidan ni nada depende de valorar. En iPhone queda oculto hasta que la app esté publicada (`RATE_ON_IOS` en `src/app/Ayuda.tsx`).
 - [ ] **Historial:** con nada anotado explica cómo empezar; al entrar y salir de "Tus síntomas" vuelve arriba. Perfil también vuelve arriba al abrir cada sección.
 - [ ] **Perfil › Mi cuenta:** el texto ya no menciona el email (solo Google; en iPhone, Apple o Google).
-- Pruebas: `npm test` (99, con 2 nuevas del botón Atrás) y `npm run build` pasan. Revisé en el navegador el recorrido de una usuaria nueva (bienvenida → pasos → Hoy → Perfil → Ayuda → Historial vacío). El botón Atrás solo existe en el celular: hay que probarlo en la 80.
+- Pruebas: `npm test` (99, con 2 nuevas del botón Atrás) y `npm run build` pasan. Revisé en el navegador el recorrido de una usuaria nueva (bienvenida → pasos → Hoy → Perfil → Ayuda → Historial vacío). El botón Atrás solo existe en el celular: hay que probarlo en la 81.
 
 ### Sugerencias ya resueltas o que no apliqué
 
