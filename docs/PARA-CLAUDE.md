@@ -667,3 +667,9 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - TestersCommunity:Active/InProgress, **15/15,12/16días,2/2informes listos**; informes ya resumidos15/12. Sin pedido adicional ni pagos.
 - BandejaPlay: aviso deactualización publicada16dic, aviso general de cambiospolíticas14dic y Tanzania1dic. Sin nuevo rechazoMeneia visible; aviso general14dic no ampliado hoy. Comerciante titular pendiente, límitePlay1/2/2027.
 - Apple redirige a login `authResult=FAILED`; no se pudo verificar estado43/47, bandeja o instalaciónhoy. No se repite rechazo9/12 como nuevo. Acceso se deja visible para ingreso seguro de dueña; sin recuperar credenciales ni cambiar nada.
+
+### 2026-12-16 10:05:19 ART — Codex: ingreso de Apple completado
+
+- Dueña avisó ingreso completado. Sesión autenticada comprobada en App Store Connect; Revisión de apps muestra únicamente envío4dic11:33, iOS1.0, **Problemas sin resolver**. No hay nuevo envío ni aprobación visible en esa lista.
+- Detalle del envío y TestFlight grupoAmiga quedaron sin contenido central/progressbar, incluso tras recargar detalle. No se puede confirmar hoy mensajes nuevos, estado47 ni aceptación/instalación individual. No se interpreta falla de carga como rechazo nuevo.
+- Sin cambios en Apple, sin respuestas, invitaciones ni reenvíos. Pendiente confirmación física47 y autorización correspondiente antes del reenvío de tienda.
