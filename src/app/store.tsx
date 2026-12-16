@@ -6,7 +6,7 @@ import {
   analyze, usesPills, upcomingReminders, childReminders, finalizeReminders, localToday, addDays, showsFertility, optsFor, pillReminders, activePregnancy, lastCheck,
   type Analysis, type Period, type PillEvent, type Profile, type ReminderSettings, type PrivacySettings, type Reminder, type PillSettings, type SymptomLog, type Registro,
 } from '../calc';
-import { db, ensureSelf, getReminders, getPrivacy, getShopping, getPills, getSetting, setSetting, migrateFromPrototype, SELF_ID } from '../db';
+import { db, ensureSelf, getReminders, getPrivacy, getShopping, getPills, getSetting, setSetting, migrateFromPrototype, markCurrentTrying, SELF_ID } from '../db';
 import { syncReminders } from '../notify';
 import { DEFAULT_ADS, NAV_EVERY, interstitialAllowed, planAfterCheck, type AdState } from '../adrules';
 import { ADS_TESTING, preloadInterstitial, showInterstitial, subscriptionStatus } from '../ads';
@@ -86,6 +86,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     await ensureSelf();
     const migrated = await migrateFromPrototype().catch(() => false);
     const today = appToday();
+    // Buscar embarazo activo con el ciclo actual sin marcar (se activó a mitad de ciclo, antes de la 1.3): se corrige acá
+    if ((await db.profiles.get(SELF_ID))?.trying && !(await db.registros.toArray()).some(r => r.tipo === 'embarazo' && !r.fin)) await markCurrentTrying(SELF_ID, today);
     const registros = await db.registros.toArray();
     const [profiles, periods, events, symptoms, reminders, privacy, shopping, pills, health, onboarded] = await Promise.all([
       db.profiles.toArray(), db.periods.toArray(), db.events.toArray(), db.symptoms.toArray(), getReminders(), getPrivacy(), getShopping(), getPills(),

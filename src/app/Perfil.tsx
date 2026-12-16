@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ageOn, canTry, fmtLong, pillsFeatureOn, usesPills } from '../calc';
-import { saveProfile } from '../db';
+import { markCurrentTrying, saveProfile } from '../db';
 import { useStore } from './store';
 import { Avatar, Icon, Switch, useToast } from './ui';
 import { Familia } from './Familia';
@@ -46,7 +46,7 @@ export function Perfil({ onLock }: { onLock: () => void }) {
 
   const pillsOn = usesPills(me, self.A);
   async function setPills(v: boolean) { await saveProfile({ ...me, pills: v }); await refresh(); toast(v ? 'Pastillas activadas' : 'Pastillas apagadas: no se muestran ni avisan'); }
-  async function setTrying(v: boolean) { await saveProfile({ ...me, trying: v }); await refresh(); toast(v ? 'Buscar embarazo activado' : 'Buscar embarazo apagado'); }
+  async function setTrying(v: boolean) { await saveProfile({ ...me, trying: v }); if (v) await markCurrentTrying(me.id!, today); await refresh(); toast(v ? 'Buscar embarazo activado' : 'Buscar embarazo apagado'); }
 
   return (
     <div className="screen">

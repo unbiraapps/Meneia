@@ -1,7 +1,7 @@
 // Datos guardados en el celular (IndexedDB vía Dexie). Nada sale del dispositivo.
 import Dexie, { type Table } from 'dexie';
 import type { Period, PillEvent, ReminderSettings, Flow, PillType, Profile, PrivacySettings, PillSettings, SymptomLog, Registro, TestResult } from './calc';
-import { NOTE_MAX } from './calc';
+import { NOTE_MAX, daysBetween } from './calc';
 import { DEFAULT_REMINDERS, DEFAULT_PRIVACY, DEFAULT_SHOPPING, DEFAULT_PILLS } from './calc';
 
 interface Setting { key: string; value: unknown }
@@ -81,10 +81,22 @@ export async function savePeriod(p: Period): Promise<void> {
   await db.transaction('rw', db.periods, async () => {
     const same = await db.periods.where('[profileId+start]').equals([profileId, p.start]).first();
     if (same && same.id !== p.id) await db.periods.delete(same.id!);
-    const row: Period = { profileId, start: p.start, end: p.end, flow: p.flow, note: p.note, trying: !!p.trying };
+    const row: Period = { profileId, start: p.start, end: p.end, flow: p.flow, note: p.note, trying: !!p.trying, ...(p.atypical ? { atypical: true } : {}) };
     if (p.id != null) await db.periods.put({ ...row, id: p.id });
     else await db.periods.add(row);
   });
+}
+
+/**
+ * Buscar embarazo se marca en cada período al anotarlo. Si se activa con un ciclo ya empezado, ese ciclo
+ * también cuenta: marca el último período si empezó hace 45 días o menos. Devuelve true si cambió algo.
+ */
+export async function markCurrentTrying(profileId: number, today: string): Promise<boolean> {
+  const ps = await periodsOf(profileId);
+  const last = ps.sort((a, b) => (a.start < b.start ? 1 : -1))[0];
+  if (!last || last.trying || last.start > today || daysBetween(last.start, today) > 45) return false;
+  await db.periods.update(last.id!, { trying: true });
+  return true;
 }
 
 export async function savePillEvent(e: PillEvent): Promise<void> {

@@ -49,9 +49,10 @@ export function Historial() {
       <SymptomsEntry d={active} onOpen={() => { setSint(true); window.scrollTo(0, 0); }} />
       <div className="fum"><span>FUM · fecha de última menstruación</span><b>{A.last ? fmtLong(A.last.start) : 'Sin datos'}</b></div>
 
-      {profile.kind === 'self' && A.tryingCycles > 0 && (
+      {profile.kind === 'self' && (A.tryingCycles > 0 || profile.trying) && (
         <div className="status try"><span aria-hidden="true">♥</span><div className="stack">
-          {A.tryingSince ? <><b>Buscando embarazo desde el {fmtLong(A.tryingSince)}</b><span className="muted" style={{ fontSize: 12.5 }}>{seguidos === 1 ? 'Primer ciclo' : `${seguidos} ciclos seguidos`}{meses >= 1 ? ` · ${plural(meses, 'mes', 'meses')}` : ''}</span></>
+          {profile.trying && !A.tryingSince ? <><b>Buscar embarazo está activo</b><span className="muted" style={{ fontSize: 12.5 }}>Se marca desde tu próximo período{A.tryingCycles > 0 ? ` · antes: ${plural(A.tryingCycles, 'ciclo', 'ciclos')} buscando` : ''}</span></>
+          : profile.trying && A.tryingSince ? <><b>Buscando embarazo desde el {fmtLong(A.tryingSince)}</b><span className="muted" style={{ fontSize: 12.5 }}>{seguidos === 1 ? 'Primer ciclo' : `${seguidos} ciclos seguidos`}{meses >= 1 ? ` · ${plural(meses, 'mes', 'meses')}` : ''}</span></>
             : <><b>{plural(A.tryingCycles, 'ciclo', 'ciclos')} buscando embarazo</b><span className="muted" style={{ fontSize: 12.5 }}>En este momento no está activo</span></>}
         </div></div>
       )}
