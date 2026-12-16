@@ -718,5 +718,5 @@ Bug que reportó la dueña: con Buscar embarazo activado de nuevo después de un
 - [x] Confirmada81 disponible (Play:15dic22:25); no cancelar revisión ya terminada.
 - [x] Crear actualizaciónAlpha1.3(82) con bundle82 de biblioteca y notas con Buscar embarazo/Ciclo raro.
 - [x] Enviar único cambioAlpha82 a revisión16/12 aprox01:04ART; verificaciones rápidas en curso.
-- [ ] Confirmar aprobación82 y registrar hora en PARA-CLAUDE.
-- [ ] Avisar desde panelTestersCommunity que actualicen a1.3(82) y continúen uso, sin pedir reseñas/valoraciones; registrar hora y push. **Sustituye aviso pendiente81.**
+- [x] Confirmar aprobación82 y registrar hora en PARA-CLAUDE. Play: lanzamiento16/12 01:13, disponible.
+- [x] Avisar desde panelTestersCommunity que actualicen a1.3(82) y continúen uso, sin pedir reseñas/valoraciones; aviso16/12aprox09:03ART, respuestaTC Assistant confirmada. Detalle enPARA-CLAUDE. **Sustituye aviso pendiente81; no duplicar.**
