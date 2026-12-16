@@ -689,3 +689,12 @@ Base: informes de Testers Community del 14/12 (sin errores críticos, solo suger
 - Descripción breve, descripción completa y orden de capturas: `docs/tienda/textos.md`, sección **"Google Play: propuesta 2026-12-15"**.
 - Capturas con título y subtítulo, 1080×1920: `store-assets/android/con-texto/1-hoy.png` … `7-embarazo.png` (7 imágenes). Captura nueva sin texto: `store-assets/android/4b-historial.png`.
 - La ficha de la App Store no cambia.
+
+### 2026-12-15 22:11:19 ART — Codex: ejecución autorizada Alpha81
+
+- [x] Dueña confirmó prueba física satisfactoria de1.3(81), incluidos Google, anuncios y avisos.
+- [x] Crear Alpha81(1.3) con bundle81 de biblioteca y notas exactas indicadas por la dueña.
+- [x] Enviar único cambioAlpha81 a revisión:15/12 aprox22:09ART; Cambios en la etapa de revisión, verificaciones rápidas pendientes.
+- [ ] Confirmar aprobación/disponibilidad y registrar hora.
+- [ ] Avisar desde panelTestersCommunity que actualicen a1.3(81) y continúen usando la app, sin pedir valoraciones ni reseñas; registrar hora. Seguimiento existente actualizado.
+- Resultado detallado en PARA-CLAUDE. No se cargaron nuevos materiales de ficha ni cambiaron países, testers, declaraciones, producción o iPhone. Stash de notas locales conservado sin aplicar.
