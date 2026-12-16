@@ -712,3 +712,11 @@ Bug que reportó la dueña: con Buscar embarazo activado de nuevo después de un
 - **Cómo probarlo en la 82 (prueba interna):** abrir Meneia → Historial tiene que decir "Buscando embarazo desde el …" con el ciclo actual marcado.
 - Pruebas: 100 pasan (1 nueva); build OK.
 - **La Alpha 81 sigue en revisión: no reemplazarla.** La 82 se sube a la Alpha más adelante, con el OK de la dueña.
+
+### 2026-12-16 01:05:19 ART — Codex: actualizaciónAlpha82 autorizada
+
+- [x] Confirmada81 disponible (Play:15dic22:25); no cancelar revisión ya terminada.
+- [x] Crear actualizaciónAlpha1.3(82) con bundle82 de biblioteca y notas con Buscar embarazo/Ciclo raro.
+- [x] Enviar único cambioAlpha82 a revisión16/12 aprox01:04ART; verificaciones rápidas en curso.
+- [ ] Confirmar aprobación82 y registrar hora en PARA-CLAUDE.
+- [ ] Avisar desde panelTestersCommunity que actualicen a1.3(82) y continúen uso, sin pedir reseñas/valoraciones; registrar hora y push. **Sustituye aviso pendiente81.**
