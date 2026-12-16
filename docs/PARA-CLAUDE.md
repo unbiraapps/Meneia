@@ -679,3 +679,12 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Revisión de apps: un solo envío (4/12, 1.0 (43)), **Rechazado** el 9/12, con estas pautas: 5.1.2(i) ATT; 2.1(b) referencias a compras sin productos; 2.1(a) error al entrar con Apple/Google en **iPad Air (M3), iPadOS 27.2.1**; 2.1 cuenta demo con suscripción vencida; 1.4.1 citas para el calendario de ovulación. **No hay rechazo nuevo.**
 - TestFlight «Amiga»: **1.0 (47)** y 1.0 (43) "En pruebas". La tester sigue **"Invitada"** desde el 3/12, sin sesiones ni dispositivos: no instaló nunca.
 - Pendiente para reenviar: prueba física de la 47 (idealmente también en **iPad**, por el 2.1(a)), y OK de la dueña. En la respuesta a Apple: 2.1(b) y 2.1 se resuelven porque ya no hay compras ni suscripción.
+
+## 2026-12-16 10:15 — App Store: 1.0 (47) reenviada a revisión (con OK de la dueña)
+
+- Disponibilidad: se quitaron Islandia, Noruega y Reino Unido (EEE/UE y China ya excluidos). Quedan 144 países.
+- Versión 1.0: compilación cambiada de 43 a **47** (la 47 se compiló con IDs reales de AdMob, VITE_ADS_TEST=0).
+- Notas para revisión reemplazadas: sin compras ni StoreKit, ATT al primer inicio, dónde están las fuentes médicas, copia opcional con Apple/Google sin cuenta demo, backend reactivado y mantenido activo.
+- Respuesta enviada a Apple en el envío `bfafac57-…` punto por punto (5.1.2(i), 2.1(b), 2.1(a), 2.1, 1.4.1). Solo hechos comprobables; no se afirmaron pruebas en dispositivo.
+- Estado: **Pendiente de revisión**. Publicación automática al aprobarse (sin cambios).
+- Pendiente: si Apple vuelve a rechazar, revisar el mensaje en Revisión de apps. La dueña todavía tiene que declarar su condición de comerciante (DSA) solo si algún día se distribuye en la UE.
