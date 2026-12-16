@@ -698,3 +698,17 @@ Base: informes de Testers Community del 14/12 (sin errores críticos, solo suger
 - [ ] Confirmar aprobación/disponibilidad y registrar hora.
 - [ ] Avisar desde panelTestersCommunity que actualicen a1.3(81) y continúen usando la app, sin pedir valoraciones ni reseñas; registrar hora. Seguimiento existente actualizado.
 - Resultado detallado en PARA-CLAUDE. No se cargaron nuevos materiales de ficha ni cambiaron países, testers, declaraciones, producción o iPhone. Stash de notas locales conservado sin aplicar.
+
+## 2026-12-16 — Claude: arreglo de Buscar embarazo (Android 1.3, compilación 82, commit 3c47953)
+
+Bug que reportó la dueña: con Buscar embarazo activado de nuevo después de un mes apagado, Perfil lo mostraba activo pero Historial decía "En este momento no está activo" y el ciclo actual no figuraba como buscando.
+
+- **Causa:** la marca se guardaba en cada período **al anotarlo**. Si se activaba con el ciclo ya empezado, ese ciclo quedaba sin marcar hasta el próximo período.
+- **Arreglo:**
+  - al activarlo se marca el período en curso (si empezó hace 45 días o menos);
+  - al abrir la app se corrige solo si ya estaba activo, así que la dueña no tiene que hacer nada;
+  - Historial toma el estado del perfil.
+- **Otro arreglo:** "Ciclo raro" se perdía al guardar un período.
+- **Cómo probarlo en la 82 (prueba interna):** abrir Meneia → Historial tiene que decir "Buscando embarazo desde el …" con el ciclo actual marcado.
+- Pruebas: 100 pasan (1 nueva); build OK.
+- **La Alpha 81 sigue en revisión: no reemplazarla.** La 82 se sube a la Alpha más adelante, con el OK de la dueña.
