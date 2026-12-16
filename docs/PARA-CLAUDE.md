@@ -673,3 +673,9 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Dueña avisó ingreso completado. Sesión autenticada comprobada en App Store Connect; Revisión de apps muestra únicamente envío4dic11:33, iOS1.0, **Problemas sin resolver**. No hay nuevo envío ni aprobación visible en esa lista.
 - Detalle del envío y TestFlight grupoAmiga quedaron sin contenido central/progressbar, incluso tras recargar detalle. No se puede confirmar hoy mensajes nuevos, estado47 ni aceptación/instalación individual. No se interpreta falla de carga como rechazo nuevo.
 - Sin cambios en Apple, sin respuestas, invitaciones ni reenvíos. Pendiente confirmación física47 y autorización correspondiente antes del reenvío de tienda.
+
+### 2026-12-16 10:10 ART — Claude: App Store revisado (sesión de la dueña)
+
+- Revisión de apps: un solo envío (4/12, 1.0 (43)), **Rechazado** el 9/12, con estas pautas: 5.1.2(i) ATT; 2.1(b) referencias a compras sin productos; 2.1(a) error al entrar con Apple/Google en **iPad Air (M3), iPadOS 27.2.1**; 2.1 cuenta demo con suscripción vencida; 1.4.1 citas para el calendario de ovulación. **No hay rechazo nuevo.**
+- TestFlight «Amiga»: **1.0 (47)** y 1.0 (43) "En pruebas". La tester sigue **"Invitada"** desde el 3/12, sin sesiones ni dispositivos: no instaló nunca.
+- Pendiente para reenviar: prueba física de la 47 (idealmente también en **iPad**, por el 2.1(a)), y OK de la dueña. En la respuesta a Apple: 2.1(b) y 2.1 se resuelven porque ya no hay compras ni suscripción.
