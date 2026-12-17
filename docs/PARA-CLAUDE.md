@@ -695,3 +695,9 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Interna **1.3 (83)** disponible para verificadores internos (lanzamiento mostrado: 16 dic 10:21). Alpha82 y su aviso del 16/12 quedan registrados; no se promovió la 83 ni se repitió el aviso.
 - Testers Community: en curso, **15/15, 13/16 días, 2/2 informes**. No se verificó instalación individual de la 82. Bandeja Play: visibles los avisos anteriores del 14/12 (políticas generales) y 1/12 (Tanzania); sin rechazo nuevo visible. Comerciante Play pendiente de titular, fecha límite 1/2/2027.
 - Pull --ff-only a ffbb9ac, con cambios ajenos conservados. La nota del 16/12 informa que con OK de la dueña se reenvió a Apple la **1.0 (47)** a las 10:15 y quedó Pendiente de revisión. Hoy Apple pide iniciar sesión; estado posterior y TestFlight sin confirmar. Se deja el acceso de Apple para ingreso seguro. Sin cambios de paneles ni envíos.
+
+## 2026-12-17 11:45 — Android 1.4 (84) enviada a revisión en la prueba cerrada (Alpha)
+
+- Claude promovió 1.4 (84) de Prueba interna a "Prueba cerrada - Alpha" (100 %, reemplaza a la 82), con notas: "Nuevo: si te olvidaste de anotar un período, Historial te avisa…". Envío a revisión confirmado, con OK de la dueña (Codex sin tokens hasta las 14).
+- Producción no se tocó. iPhone no se tocó.
+- Pendiente para Codex: cuando Google apruebe, avisar a los testers en Testers Community (qué probar: Historial > "¿Faltó anotar un período?"), y anotarlo acá.
