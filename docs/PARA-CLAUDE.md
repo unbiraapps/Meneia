@@ -688,3 +688,10 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Respuesta enviada a Apple en el envío `bfafac57-…` punto por punto (5.1.2(i), 2.1(b), 2.1(a), 2.1, 1.4.1). Solo hechos comprobables; no se afirmaron pruebas en dispositivo.
 - Estado: **Pendiente de revisión**. Publicación automática al aprobarse (sin cambios).
 - Pendiente: si Apple vuelve a rechazar, revisar el mensaje en Revisión de apps. La dueña todavía tiene que declarar su condición de comerciante (DSA) solo si algún día se distribuye en la UE.
+
+### 2026-12-17 09:03:52 ART — Codex: seguimiento diario
+
+- Play Console confirma **12 verificadores y 13 días consecutivos**; Solicitar acceso a producción deshabilitado. Si se mantiene la racha, el objetivo es el 18/12; esperar habilitación real antes de preparar el formulario.
+- Interna **1.3 (83)** disponible para verificadores internos (lanzamiento mostrado: 16 dic 10:21). Alpha82 y su aviso del 16/12 quedan registrados; no se promovió la 83 ni se repitió el aviso.
+- Testers Community: en curso, **15/15, 13/16 días, 2/2 informes**. No se verificó instalación individual de la 82. Bandeja Play: visibles los avisos anteriores del 14/12 (políticas generales) y 1/12 (Tanzania); sin rechazo nuevo visible. Comerciante Play pendiente de titular, fecha límite 1/2/2027.
+- Pull --ff-only a ffbb9ac, con cambios ajenos conservados. La nota del 16/12 informa que con OK de la dueña se reenvió a Apple la **1.0 (47)** a las 10:15 y quedó Pendiente de revisión. Hoy Apple pide iniciar sesión; estado posterior y TestFlight sin confirmar. Se deja el acceso de Apple para ingreso seguro. Sin cambios de paneles ni envíos.
