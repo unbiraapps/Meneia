@@ -4,7 +4,7 @@
 export type Flow = 'Leve' | 'Normal' | 'Abundante';
 export type PillType = 'stop' | 'start';
 
-export interface Period { id?: number; profileId?: number; start: string; end: string; flow: Flow; note: string; trying?: boolean; atypical?: boolean }
+export interface Period { id?: number; profileId?: number; start: string; end: string; flow: Flow; note: string; trying?: boolean; atypical?: boolean; missed?: boolean }
 export interface PillEvent { id?: number; profileId?: number; date: string; type: PillType }
 
 /** Registros de un ciclo: "todavía no me vino", tests y embarazo (solo lo que ella anota). */
@@ -180,7 +180,7 @@ export function analyze(periods: Period[], events: PillEvent[], today: string, o
       dur: p.end ? daysBetween(p.start, p.end) + 1 : null,
       cycle: i < ps.length - 1 ? daysBetween(p.start, ps[i + 1].start) : null,
       flags: [], adapt, preg,
-      counts: !p.atypical && !adapt && !preg,
+      counts: !p.atypical && !p.missed && !adapt && !preg,
     };
   });
 
@@ -647,5 +647,25 @@ export function mergedPeriod(a: Period, b: Period): Period {
   const ends = [a.end, b.end].filter(Boolean).sort();
   const end = ends.length ? ends[ends.length - 1] : '';
   const notes = [a.note, b.note].map(n => n.trim()).filter(Boolean);
-  return { id: a.id, profileId: a.profileId, start: a.start < b.start ? a.start : b.start, end, flow: a.flow, note: [...new Set(notes)].join(' · ').slice(0, 300), trying: !!(a.trying || b.trying), atypical: a.atypical };
+  return { id: a.id, profileId: a.profileId, start: a.start < b.start ? a.start : b.start, end, flow: a.flow, note: [...new Set(notes)].join(' · ').slice(0, 300), trying: !!(a.trying || b.trying), atypical: a.atypical, ...(b.missed ? { missed: true } : {}) };
+}
+
+/**
+ * ¿Faltó anotar un período? Busca el ciclo más reciente que dura casi el doble (o más) de lo habitual:
+ * más de 38 días y al menos 1,6 veces la mediana de los otros ciclos válidos (hacen falta 2 o más).
+ * Devuelve ese período, el siguiente y una fecha aproximada para el que falta.
+ */
+export function missedHint(rows: Row[]): { row: Row; next: string; guess: string; cycle: number; usual: number } | null {
+  for (let i = rows.length - 2; i >= 0; i--) {
+    const r = rows[i];
+    if (r.cycle == null || !r.counts) continue;
+    const others = rows.filter((x, j) => j !== i && x.cycle != null && x.counts).map(x => x.cycle!).slice(-6);
+    if (others.length < 2) return null;
+    const usual = Math.round(median(others));
+    if (r.cycle > FIGO.maxCycle && r.cycle >= usual * 1.6) {
+      const parts = Math.max(2, Math.round(r.cycle / usual));
+      return { row: r, next: rows[i + 1].start, guess: addDays(r.start, Math.round(r.cycle / parts)), cycle: r.cycle, usual };
+    }
+  }
+  return null;
 }

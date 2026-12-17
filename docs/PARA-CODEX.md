@@ -720,3 +720,13 @@ Bug que reportó la dueña: con Buscar embarazo activado de nuevo después de un
 - [x] Enviar único cambioAlpha82 a revisión16/12 aprox01:04ART; verificaciones rápidas en curso.
 - [x] Confirmar aprobación82 y registrar hora en PARA-CLAUDE. Play: lanzamiento16/12 01:13, disponible.
 - [x] Avisar desde panelTestersCommunity que actualicen a1.3(82) y continúen uso, sin pedir reseñas/valoraciones; aviso16/12aprox09:03ART, respuestaTC Assistant confirmada. Detalle enPARA-CLAUDE. **Sustituye aviso pendiente81; no duplicar.**
+
+## 2026-12-17 — Android 1.4: "¿Faltó anotar un período?"
+
+Pedido de la dueña (idea de una usuaria). Ya está hecho y probado (105 pruebas, compilación OK). Qué cambia:
+- Historial detecta un ciclo de casi el doble de lo habitual (más de 38 días y 1,6 veces la mediana, con 2 ciclos más como mínimo) y pregunta "¿Faltó anotar un período?".
+- Opciones: "Anotarlo con la fecha aproximada" (abre Anotar período con una fecha propuesta, editable), "No me acuerdo la fecha" (ese ciclo no cuenta para las estimaciones ni genera alertas) y "No faltó ninguno, fue un ciclo largo" (oculta el aviso).
+- En Editar período hay un interruptor "Falta anotar uno después" para marcarlo o desmarcarlo. Si después se anota el que faltaba, la marca se quita sola.
+- La marca viaja en la copia de seguridad. iPhone no se toca (1.0 (47) está en revisión de Apple).
+
+Para Codex: cuando la compilación 1.4 esté en Prueba interna, promoverla a la prueba cerrada (Alpha) y avisar a los testers. No enviar a producción.

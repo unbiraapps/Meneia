@@ -81,9 +81,15 @@ export async function savePeriod(p: Period): Promise<void> {
   await db.transaction('rw', db.periods, async () => {
     const same = await db.periods.where('[profileId+start]').equals([profileId, p.start]).first();
     if (same && same.id !== p.id) await db.periods.delete(same.id!);
-    const row: Period = { profileId, start: p.start, end: p.end, flow: p.flow, note: p.note, trying: !!p.trying, ...(p.atypical ? { atypical: true } : {}) };
+    const row: Period = { profileId, start: p.start, end: p.end, flow: p.flow, note: p.note, trying: !!p.trying, ...(p.atypical ? { atypical: true } : {}), ...(p.missed ? { missed: true } : {}) };
     if (p.id != null) await db.periods.put({ ...row, id: p.id });
-    else await db.periods.add(row);
+    else {
+      await db.periods.add(row);
+      // Si es el que faltaba (queda entre dos períodos), el anterior deja de estar marcado como "falta uno"
+      const all = await db.periods.where('profileId').equals(profileId).toArray();
+      const prev = all.filter(x => x.start < p.start).sort((a, b) => (a.start < b.start ? 1 : -1))[0];
+      if (prev?.missed && all.some(x => x.start > p.start)) await db.periods.update(prev.id!, { missed: undefined });
+    }
   });
 }
 
@@ -147,7 +153,7 @@ export async function exportBackup(): Promise<Backup> {
     app: 'mi-ciclo-lila', version: 3, exportedAt: new Date().toISOString(),
     registros: registros.map(({ id: _id, ...r }) => r),
     profiles: profiles.map(p => ({ ...p })),
-    periods: periods.map(({ profileId, start, end, flow, note, trying, atypical }) => ({ profileId, start, end, flow, note, ...(trying ? { trying: true } : {}), ...(atypical ? { atypical: true } : {}) })),
+    periods: periods.map(({ profileId, start, end, flow, note, trying, atypical, missed }) => ({ profileId, start, end, flow, note, ...(trying ? { trying: true } : {}), ...(atypical ? { atypical: true } : {}), ...(missed ? { missed: true } : {}) })),
     symptoms: symptoms.map(({ profileId, date, pain, body, mood, note }) => ({ profileId, date, pain, body, mood, note })),
     pills,
     ...(health ? { health } : {}),
@@ -194,7 +200,7 @@ export function parseBackup(text: string): { ok: true; data: Backup } | { ok: fa
   for (const p of r.periods as Record<string, unknown>[]) {
     if (!p || typeof p.start !== 'string' || !DATE_RE.test(p.start)) return { ok: false, error: 'Hay un período con una fecha inválida.' };
     const end = typeof p.end === 'string' && DATE_RE.test(p.end) && p.end >= p.start ? p.end : '';
-    periods.push({ profileId: pid(p.profileId), start: p.start, end, flow: FLOWS.includes(p.flow as Flow) ? (p.flow as Flow) : 'Normal', note: typeof p.note === 'string' ? p.note.slice(0, 500) : '', ...(p.trying === true ? { trying: true } : {}), ...(p.atypical === true ? { atypical: true } : {}) });
+    periods.push({ profileId: pid(p.profileId), start: p.start, end, flow: FLOWS.includes(p.flow as Flow) ? (p.flow as Flow) : 'Normal', note: typeof p.note === 'string' ? p.note.slice(0, 500) : '', ...(p.trying === true ? { trying: true } : {}), ...(p.atypical === true ? { atypical: true } : {}), ...(p.missed === true ? { missed: true } : {}) });
   }
   const events: PillEvent[] = [];
   for (const e of (Array.isArray(r.events) ? r.events : []) as Record<string, unknown>[]) {

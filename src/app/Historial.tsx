@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { canTry, usesPills, cycleSymptoms, daysBetween, fmtLong, fmtShort, patterns, plural, type Period, type PillEvent, type Registro, type Row } from '../calc';
+import { useEffect, useState } from 'react';
+import { canTry, missedHint, usesPills, cycleSymptoms, daysBetween, fmtLong, fmtShort, patterns, plural, type Period, type PillEvent, type Registro, type Row } from '../calc';
 import { RESULT_LABEL, TestSheet } from './Embarazo';
 import { SymptomsEntry, SymptomsScreen } from './Sintomas';
-import { db } from '../db';
+import { db, getSetting, savePeriod, setSetting } from '../db';
 import { useStore } from './store';
 import { useToast } from './ui';
 import { PeriodSheet } from './PeriodSheet';
@@ -15,6 +15,9 @@ export function Historial() {
   const [sure, setSure] = useState<string | null>(null);
   const [test, setTest] = useState<Registro | null>(null);
   const [sint, setSint] = useState(false);
+  const [falta, setFalta] = useState<string | null>(null); // fecha aproximada del período que falta, para anotarlo
+  const [descartado, setDescartado] = useState<string[] | null>(null);
+  useEffect(() => { getSetting<string[]>('faltaDescartado', []).then(setDescartado); }, []);
   if (!active) return null;
   if (sint) return <SymptomsScreen d={active} onBack={() => { setSint(false); window.scrollTo(0, 0); }} />;
   const { profile, A } = active;
@@ -40,6 +43,20 @@ export function Historial() {
   const ev = pillsOn ? A.lastPill : null;
   const reps = patterns(active.symptoms, A.rows);
   const nextStart = (r: Row) => { const i = A.rows.findIndex(x => x.start === r.start); return A.rows[i + 1]?.start ?? null; };
+  // ¿Faltó anotar un período? (ciclo de casi el doble de lo habitual)
+  const hint = missedHint(A.rows);
+  const hintKey = hint ? `${profile.id}:${hint.row.start}` : '';
+  const showHint = !!hint && descartado != null && !descartado.includes(hintKey);
+  async function noRecuerdo() {
+    if (!hint) return;
+    const { dur: _d, cycle: _c, flags: _f, adapt: _a, preg: _p, counts: _k, ...p } = hint.row;
+    await savePeriod({ ...p, missed: true });
+    await refresh(); toast('Listo: ese ciclo no cuenta para las estimaciones');
+  }
+  async function fueAsi() {
+    const next = [...(descartado ?? []), hintKey];
+    setDescartado(next); await setSetting('faltaDescartado', next);
+  }
   let seguidos = 0, meses = 0;
   if (A.tryingSince) { seguidos = A.rows.filter(r => r.start >= A.tryingSince!).length; meses = Math.floor(daysBetween(A.tryingSince, today) / 30.4); }
 
@@ -66,6 +83,15 @@ export function Historial() {
         <div className="card soft" style={{ gap: 4 }}>
           <span className="muted" style={{ fontSize: 12 }}>Lo que se repite</span>
           {reps.map((x, i) => <span key={i} style={{ fontSize: 14 }}><b>{x.what}</b> {x.when}, en {x.hits} de tus últimos {x.of} ciclos.</span>)}
+        </div>
+      )}
+      {showHint && (
+        <div className="card soft" style={{ gap: 8 }}>
+          <b style={{ fontSize: 15 }}>¿Faltó anotar un período?</b>
+          <span style={{ fontSize: 13.5 }}>Entre el {fmtShort(hint!.row.start)} y el {fmtShort(hint!.next)} pasaron {hint!.cycle} días, y lo habitual {profile.kind === 'child' ? 'para ' + profile.name + ' ' : ''}es {hint!.usual}. Si faltó uno, las fechas estimadas salen corridas.</span>
+          <button type="button" className="btn" onClick={() => setFalta(hint!.guess)}>Anotarlo con la fecha aproximada</button>
+          <button type="button" className="btn ghost" onClick={noRecuerdo}>No me acuerdo la fecha</button>
+          <button type="button" className="btn link" style={{ fontSize: 13 }} onClick={fueAsi}>No faltó ninguno, fue un ciclo largo</button>
         </div>
       )}
       {!items.length ? <div className="empty">Todavía no hay nada anotado{profile.kind === 'child' ? ` para ${profile.name}` : ''}.<br /><span style={{ fontSize: 13 }}>Anotá un período desde Hoy, o tocando un día en Calendario.</span></div> : (
@@ -98,6 +124,7 @@ export function Historial() {
                 <div className="meta num">{r!.dur ? plural(r!.dur, 'día', 'días') : ongoing(r!) ? 'Todavía sin último día' : 'Falta el último día'} · {r!.flow}{r!.cycle ? ` · ciclo de ${r!.cycle} días` : ' · ciclo actual'}</div>
                 {r!.note && <div className="note">{r!.note}</div>}
                 {(() => { const sy = cycleSymptoms(active.symptoms, r!.start, nextStart(r!)); return sy.length ? <div className="meta" style={{ marginTop: 4 }}>Síntomas: {sy.join(', ').toLowerCase()}</div> : null; })()}
+                {r!.missed && <div className="flags"><span className="flag" style={{ background: 'var(--soft)', color: 'var(--muted)' }}>Falta anotar uno después · no cuenta</span></div>}
                 {(r!.flags.length > 0 || r!.trying || r!.adapt || r!.atypical || r!.preg) && profile.kind === 'self' && (
                   <div className="flags">{r!.preg && <span className="flag" style={{ background: 'var(--ok-bg)', color: 'var(--ok-ink)' }}>Ciclo con embarazo · no cuenta para estimar</span>}{r!.trying && <span className="flag try">♥ Buscando embarazo</span>}{r!.adapt && <span className="flag" style={{ background: 'var(--soft)', color: 'var(--plum)' }}>Ciclo de adaptación</span>}{r!.atypical && <span className="flag" style={{ background: 'var(--soft)', color: 'var(--muted)' }}>Ciclo raro · no cuenta</span>}{r!.flags.map((f, i) => <span key={i} className={'flag ' + f.level}>{f.text}</span>)}</div>
                 )}
@@ -113,6 +140,7 @@ export function Historial() {
       <button type="button" className="btn ghost" onClick={() => setAdding(true)}>Anotar un período anterior</button>
       {editing && <PeriodSheet editing={editing} onClose={() => setEditing(null)} />}
       {adding && <PeriodSheet onClose={() => setAdding(false)} />}
+      {falta && <PeriodSheet defaultStart={falta} approx onClose={() => setFalta(null)} />}
       {test && <TestSheet d={active} editing={test} onClose={() => setTest(null)} />}
     </div>
   );
