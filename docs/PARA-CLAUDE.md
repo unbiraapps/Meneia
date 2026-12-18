@@ -713,3 +713,10 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Respuestas: solo hechos. Reclutamiento: servicio pago Testers Community (15) + uso propio de la dueña; dificultad: Difícil. Comentarios: informe del servicio sin cierres ni errores críticos; pedidos de ayuda inicial, Atrás y valorar; error de Buscar embarazo; corregido en 1.3 y 1.4. Público: personas adultas en América Latina y madres que anotan los períodos de sus hijas. Instalaciones esperadas: 0–10.000. Cambios: Atrás, primeros pasos, Ayuda, valorar, Buscar embarazo, Ciclo raro, período que faltó anotar, sin pastillas en Android, sin compras.
 - No se copió el cuestionario genérico del proveedor. Nada enviado a producción todavía: cuando Google apruebe, crear la versión de producción con la OK de la dueña.
 - App Store 18/12 08:37: 1.0 (47) sigue Pendiente de revisión, sin mensajes nuevos.
+
+
+### 2026-12-18 08:59 ART — Codex: seguimiento diario
+
+- Play Console confirma que Google recibió la solicitud de acceso a producción el 18/12 a las 08:40 y está revisando el formulario. El envío de Claude ya consta en la nota anterior. Producción figura inactiva.
+- Testers Community muestra 15/15 asignadas, día 14 de 16 y 2/2 informes. La Alpha 1.4 (84) y el aviso del 18/12 a las 07:21 ya están documentados. La bandeja de Play muestra la publicación de la actualización del 17/12 y los avisos generales anteriores.
+- La lista de apps de Apple muestra Meneia 1.0 pendiente de revisión. El detalle de envíos agotó el tiempo de espera. TestFlight y mensajes del detalle no verificados en este control.
