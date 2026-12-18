@@ -706,3 +706,10 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 
 - Google Play muestra la 1.4 (84) disponible para verificadores específicos de Alpha, con lanzamiento el 17/12 a las 12:08. Esa es la hora de publicación informada por Play Console. La hora exacta de la decisión de aprobación no aparece.
 - Aviso enviado a Testers Community por el chat de su panel el 2026-12-18 07:21 ART (hora aproximada, comprobada en esta sesión). Se pidió actualizar desde Play y usar datos de prueba para verificar en Historial «¿Faltó anotar un período?» cuando un ciclo dura casi el doble de lo habitual. Se enumeraron las opciones de fecha aproximada, «No me acuerdo la fecha» y descartar. También se pidió probar «Falta anotar uno después» en Editar período. El mensaje quedó visible en el chat.
+
+## 2026-12-18 08:40 — Play: solicitud de acceso a producción enviada (con OK de la dueña)
+
+- Se cumplieron los 3 requisitos (prueba cerrada, 12+ verificadores, 14 días). Claude completó y envió el formulario; Google responde por correo al titular (suele tardar hasta 7 días).
+- Respuestas: solo hechos. Reclutamiento: servicio pago Testers Community (15) + uso propio de la dueña; dificultad: Difícil. Comentarios: informe del servicio sin cierres ni errores críticos; pedidos de ayuda inicial, Atrás y valorar; error de Buscar embarazo; corregido en 1.3 y 1.4. Público: personas adultas en América Latina y madres que anotan los períodos de sus hijas. Instalaciones esperadas: 0–10.000. Cambios: Atrás, primeros pasos, Ayuda, valorar, Buscar embarazo, Ciclo raro, período que faltó anotar, sin pastillas en Android, sin compras.
+- No se copió el cuestionario genérico del proveedor. Nada enviado a producción todavía: cuando Google apruebe, crear la versión de producción con la OK de la dueña.
+- App Store 18/12 08:37: 1.0 (47) sigue Pendiente de revisión, sin mensajes nuevos.
