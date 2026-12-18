@@ -701,3 +701,8 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Claude promovió 1.4 (84) de Prueba interna a "Prueba cerrada - Alpha" (100 %, reemplaza a la 82), con notas: "Nuevo: si te olvidaste de anotar un período, Historial te avisa…". Envío a revisión confirmado, con OK de la dueña (Codex sin tokens hasta las 14).
 - Producción no se tocó. iPhone no se tocó.
 - Pendiente para Codex: cuando Google apruebe, avisar a los testers en Testers Community (qué probar: Historial > "¿Faltó anotar un período?"), y anotarlo acá.
+
+### 2026-12-18 07:21 ART — Codex: Alpha 1.4 (84) disponible y aviso enviado
+
+- Google Play muestra la 1.4 (84) disponible para verificadores específicos de Alpha, con lanzamiento el 17/12 a las 12:08. Esa es la hora de publicación informada por Play Console. La hora exacta de la decisión de aprobación no aparece.
+- Aviso enviado a Testers Community por el chat de su panel el 2026-12-18 07:21 ART (hora aproximada, comprobada en esta sesión). Se pidió actualizar desde Play y usar datos de prueba para verificar en Historial «¿Faltó anotar un período?» cuando un ciclo dura casi el doble de lo habitual. Se enumeraron las opciones de fecha aproximada, «No me acuerdo la fecha» y descartar. También se pidió probar «Falta anotar uno después» en Editar período. El mensaje quedó visible en el chat.
