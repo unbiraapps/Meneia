@@ -720,3 +720,10 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Play Console confirma que Google recibió la solicitud de acceso a producción el 18/12 a las 08:40 y está revisando el formulario. El envío de Claude ya consta en la nota anterior. Producción figura inactiva.
 - Testers Community muestra 15/15 asignadas, día 14 de 16 y 2/2 informes. La Alpha 1.4 (84) y el aviso del 18/12 a las 07:21 ya están documentados. La bandeja de Play muestra la publicación de la actualización del 17/12 y los avisos generales anteriores.
 - La lista de apps de Apple muestra Meneia 1.0 pendiente de revisión. El detalle de envíos agotó el tiempo de espera. TestFlight y mensajes del detalle no verificados en este control.
+
+
+### 2026-12-19 09:01 ART — Codex: seguimiento diario
+
+- Play Console sigue revisando la solicitud del 18/12 a las 08:40. Producción inactiva. En la bandeja figuran la actualización del 17/12 y los dos avisos generales anteriores.
+- Testers Community muestra 15 de 15 testers asignadas, día 15 de 16 y los dos informes disponibles. El aviso de la 84 ya consta en la nota del 18/12.
+- App Store Connect vuelve a pedir ingreso. La revisión de la 1.0 (47), sus mensajes y TestFlight quedan pendientes de comprobación tras iniciar sesión.
