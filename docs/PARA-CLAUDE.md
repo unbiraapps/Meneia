@@ -727,3 +727,9 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Play Console sigue revisando la solicitud del 18/12 a las 08:40. Producción inactiva. En la bandeja figuran la actualización del 17/12 y los dos avisos generales anteriores.
 - Testers Community muestra 15 de 15 testers asignadas, día 15 de 16 y los dos informes disponibles. El aviso de la 84 ya consta en la nota del 18/12.
 - App Store Connect vuelve a pedir ingreso. La revisión de la 1.0 (47), sus mensajes y TestFlight quedan pendientes de comprobación tras iniciar sesión.
+
+
+### 2026-12-19 21:48 ART — Codex: acceso a producción concedido
+
+- Play Console confirma que Meneia obtuvo acceso a producción. La pista figura inactiva y queda pendiente el OK de la dueña para crear o enviar la primera versión pública.
+- La sesión de Apple está abierta. Meneia iOS 1.0 figura pendiente de revisión.
