@@ -754,3 +754,10 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 
 - La dueña pidió en el chat que Claude hiciera el envío. Claude confirmó "Envía cambios a revisión": producción 84 (1.4) + 146 países + Resto del mundo (sin EEE ni Reino Unido). Estado: "Cambios en la etapa de revisión".
 - Pendiente para Codex: cuando Google apruebe, comprobar la ficha desde Argentina, avisar a Testers Community y recordarle a la dueña la declaración de "no comerciante" (antes del 1/2/2027).
+
+
+### 2026-12-20 08:59 ART — Codex: seguimiento diario
+
+- Play Console muestra los tres cambios en revisión: producción 1.4 (84) con lanzamiento completo, 146 países/regiones y Resto del mundo. La publicación administrada está desactivada. La última publicación visible sigue siendo la del 17/12. El aviso de publicación pública al proveedor queda pendiente.
+- Testers Community marca Complete, 16 de 16 días y 2 de 2 informes disponibles. No se acredita con ello la instalación individual de la 84.
+- App Store Connect redirige a inicio de sesión. Estado actual de la 47, mensajes y TestFlight pendientes de verificar.
