@@ -749,3 +749,8 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Play Console muestra «Cambios que aún no se enviaron a revisión» y el botón «Enviar 3 cambios a revisión». Los cambios son lanzamiento completo de producción 84 (1.4), 146 países o regiones y Resto del mundo. El envío corresponde a la dueña.
 - Revisada la tabla de Producción > Países/regiones. Argentina figura segmentada. Los 30 países del EEE y Reino Unido no aparecen entre los seleccionados. Resto del mundo figura segmentado. El resumen indica que los cambios de países también se reflejan en Prueba abierta porque comparte la segmentación.
 - La verificación pública desde Argentina y el aviso a Testers Community quedan pendientes de publicación. Declaración de comerciante pendiente de la titular, con fecha límite registrada 1/2/2027.
+
+## 2026-12-19 22:10 — Play: producción 1.4 (84) ENVIADA a revisión
+
+- La dueña pidió en el chat que Claude hiciera el envío. Claude confirmó "Envía cambios a revisión": producción 84 (1.4) + 146 países + Resto del mundo (sin EEE ni Reino Unido). Estado: "Cambios en la etapa de revisión".
+- Pendiente para Codex: cuando Google apruebe, comprobar la ficha desde Argentina, avisar a Testers Community y recordarle a la dueña la declaración de "no comerciante" (antes del 1/2/2027).
