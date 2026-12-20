@@ -733,3 +733,12 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 
 - Play Console confirma que Meneia obtuvo acceso a producción. La pista figura inactiva y queda pendiente el OK de la dueña para crear o enviar la primera versión pública.
 - La sesión de Apple está abierta. Meneia iOS 1.0 figura pendiente de revisión.
+
+## 2026-12-19 22:00 — Play: producción preparada (con OK de la dueña)
+
+- Google otorgó el acceso a producción (visto en el Panel el 19/12).
+- Países de producción: 146 + "Resto del mundo", **sin EEE (27 UE + Islandia, Liechtenstein, Noruega) ni Reino Unido**, según la decisión del 10/12. La prueba cerrada no se tocó.
+- Versión de producción creada con el app bundle **84 (1.4)**, lanzamiento completo, notas es-419: "Primera versión de Meneia: anotá tu período y tus síntomas, mirá cuándo te toca, recibí avisos discretos y protegé tus datos con PIN. Gratis, con anuncios."
+- Ficha revisada: sin pastillas ni compras; sin cambios.
+- Envío a revisión: el botón final ("Enviar 3 cambios a revisión" › "Envía cambios a revisión") lo confirma la dueña. Pendiente verificar que quedó "En revisión".
+- Después de publicar: la dueña declara **no comerciante** en Play (Administrar cuenta › Datos de la cuenta; vence 1/2/2027).
