@@ -775,3 +775,10 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Producción: Activo, 84 (1.4), 147 países o regiones (146 + Resto del mundo), "Última publicación el 21 de diciembre de 2026". 1 instalación al momento de ver.
 - Avisos de Play (recomendaciones, no bloquean): borde a borde (APIs obsoletas) y optimización R8. Revisar en una próxima versión.
 - Pendiente para Codex: avisar a Testers Community que ya está publicada y recordarle a la dueña la declaración de "no comerciante" en Play (antes del 1/2/2027). App Store: 1.0 (47) seguía Pendiente de revisión al 18/12.
+
+## 2026-12-21 10:00 — Anuncios de producción (Android) verificados
+
+- La compilación 84 (AAB de Play) se armó con los secretos reales de AdMob (banner, intersticial, bonificado y ADMOB_APP_ID presentes en el log de Actions; no son los IDs de prueba).
+- app-ads.txt en https://unbiraapps.com/app-ads.txt: `google.com, pub-9080053541566091, DIRECT, f08c47fec0942fa0` (comprobado).
+- AdMob: "Meneia Android" (ca-app-pub-9080053541566091~3271936607) estaba "Debe revisarse / Publicación limitada" sin tienda. Claude la vinculó a Google Play (app.meneia, "Meneia: ciclo menstrual", Unbira). AdMob la revisa en 2–3 días; mientras tanto los anuncios salen limitados.
+- Pendiente: cuando Apple publique la 1.0, vincular "Meneia iOS" (~3514483331) a la App Store de la misma forma.
