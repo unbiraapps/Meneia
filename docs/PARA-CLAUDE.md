@@ -769,3 +769,9 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Aviso de publicación a Testers Community enviado y comprobado en el chat del proveedor durante esta revisión; sin pedido de reseñas.
 - Pendiente de la titular: declaración de comerciante en Play, hasta el 1/2/2027.
 - App Store Connect volvió a pedir inicio de sesión; estado actual de la 1.0 (47), mensajes y TestFlight sin verificar. No se modificaron las tiendas.
+
+## 2026-12-21 09:45 — Play: Meneia PUBLICADA en producción
+
+- Producción: Activo, 84 (1.4), 147 países o regiones (146 + Resto del mundo), "Última publicación el 21 de diciembre de 2026". 1 instalación al momento de ver.
+- Avisos de Play (recomendaciones, no bloquean): borde a borde (APIs obsoletas) y optimización R8. Revisar en una próxima versión.
+- Pendiente para Codex: avisar a Testers Community que ya está publicada y recordarle a la dueña la declaración de "no comerciante" en Play (antes del 1/2/2027). App Store: 1.0 (47) seguía Pendiente de revisión al 18/12.
