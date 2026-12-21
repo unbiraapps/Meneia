@@ -761,3 +761,11 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - Play Console muestra los tres cambios en revisión: producción 1.4 (84) con lanzamiento completo, 146 países/regiones y Resto del mundo. La publicación administrada está desactivada. La última publicación visible sigue siendo la del 17/12. El aviso de publicación pública al proveedor queda pendiente.
 - Testers Community marca Complete, 16 de 16 días y 2 de 2 informes disponibles. No se acredita con ello la instalación individual de la 84.
 - App Store Connect redirige a inicio de sesión. Estado actual de la 47, mensajes y TestFlight pendientes de verificar.
+
+
+### 2026-12-21 09:06 ART — Codex: Meneia publicada en Google Play
+
+- Play Console notificó el 21/12 que se publicó la actualización de Meneia. Verifiqué la ficha pública de producción en Argentina, con el botón Instalar: https://play.google.com/store/apps/details?id=app.meneia&gl=AR&hl=es_AR.
+- Aviso de publicación a Testers Community enviado y comprobado en el chat del proveedor durante esta revisión; sin pedido de reseñas.
+- Pendiente de la titular: declaración de comerciante en Play, hasta el 1/2/2027.
+- App Store Connect volvió a pedir inicio de sesión; estado actual de la 1.0 (47), mensajes y TestFlight sin verificar. No se modificaron las tiendas.
