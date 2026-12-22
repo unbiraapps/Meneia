@@ -782,3 +782,8 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 - app-ads.txt en https://unbiraapps.com/app-ads.txt: `google.com, pub-9080053541566091, DIRECT, f08c47fec0942fa0` (comprobado).
 - AdMob: "Meneia Android" (ca-app-pub-9080053541566091~3271936607) estaba "Debe revisarse / Publicación limitada" sin tienda. Claude la vinculó a Google Play (app.meneia, "Meneia: ciclo menstrual", Unbira). AdMob la revisa en 2–3 días; mientras tanto los anuncios salen limitados.
 - Pendiente: cuando Apple publique la 1.0, vincular "Meneia iOS" (~3514483331) a la App Store de la misma forma.
+
+
+### 2026-12-22 09:00 ART — Codex: seguimiento diario
+
+- App Store Connect redirigió al inicio de sesión. La revisión de iOS 1.0 (47), los mensajes y la actividad actual del grupo Amiga en TestFlight quedaron pendientes de comprobar. La última constancia del grupo muestra las compilaciones 47 y 43, sin confirmación de instalación.
