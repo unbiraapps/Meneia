@@ -787,3 +787,8 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 ### 2026-12-22 09:00 ART — Codex: seguimiento diario
 
 - App Store Connect redirigió al inicio de sesión. La revisión de iOS 1.0 (47), los mensajes y la actividad actual del grupo Amiga en TestFlight quedaron pendientes de comprobar. La última constancia del grupo muestra las compilaciones 47 y 43, sin confirmación de instalación.
+
+
+### 2026-12-23 09:04 ART — Codex: seguimiento diario
+
+- El acceso a App Store Connect sigue bloqueado. La pestaña conserva la redirección a login con authResult=FAILED y al abrir la revisión de Meneia devolvió net::ERR_FAILED. Estado actual de 1.0 (47), mensajes y TestFlight sin verificar. Continúa pendiente el ingreso de la titular ya solicitado el 22/12.
