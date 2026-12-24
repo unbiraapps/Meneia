@@ -792,3 +792,8 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 ### 2026-12-23 09:04 ART — Codex: seguimiento diario
 
 - El acceso a App Store Connect sigue bloqueado. La pestaña conserva la redirección a login con authResult=FAILED y al abrir la revisión de Meneia devolvió net::ERR_FAILED. Estado actual de 1.0 (47), mensajes y TestFlight sin verificar. Continúa pendiente el ingreso de la titular ya solicitado el 22/12.
+
+
+### 2026-12-24 08:56 ART — Codex: seguimiento diario
+
+- App Store Connect sigue redirigiendo a login con authResult=FAILED. Estado actual de iOS 1.0 (47), mensajes y grupo Amiga de TestFlight pendientes de verificar hasta recuperar la sesión. Continúa el bloqueo ya informado.
