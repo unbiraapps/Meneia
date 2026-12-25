@@ -797,3 +797,11 @@ Integré en `main` los dos cambios reales de la copia `C:/Users/lenovo/Documents
 ### 2026-12-24 08:56 ART — Codex: seguimiento diario
 
 - App Store Connect sigue redirigiendo a login con authResult=FAILED. Estado actual de iOS 1.0 (47), mensajes y grupo Amiga de TestFlight pendientes de verificar hasta recuperar la sesión. Continúa el bloqueo ya informado.
+
+
+### 2026-12-25 09:01 ART — Codex: Meneia publicada en ambas tiendas
+
+- Verificada la ficha pública de Argentina en App Store: Meneia · Ciclo menstrual, gratis, para iPhone, en español, categoría Salud y fitness, iOS 15 o posterior, edad 18+. URL: https://apps.apple.com/ar/app/meneia-ciclo-menstrual/id6831992382. La titular había confirmado la aprobación en el chat.
+- Google Play ya estaba publicada y verificada el 21/12. Se alcanzó el objetivo del seguimiento hasta publicación en ambas tiendas y se detiene la automatización diaria.
+- Esta comprobación acredita la ficha pública. La instalación individual de TestFlight y sus mensajes actuales no se verificaron.
+- Pendiente registrado para próxima gestión: vincular Meneia iOS a su ficha de App Store en AdMob. Declaración de comerciante de Play pendiente de la titular antes del 1/2/2027.
