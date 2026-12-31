@@ -8,7 +8,7 @@ import {
 } from '../calc';
 import { db, ensureSelf, getReminders, getPrivacy, getShopping, getPills, getSetting, setSetting, migrateFromPrototype, markCurrentTrying, SELF_ID } from '../db';
 import { syncReminders } from '../notify';
-import { DEFAULT_ADS, NAV_EVERY, interstitialAllowed, planAfterCheck, type AdState } from '../adrules';
+import { DEFAULT_ADS, NAV_EVERY, adsAllowed, interstitialAllowed, planAfterCheck, type AdState } from '../adrules';
 import { ADS_TESTING, preloadInterstitial, showInterstitial, subscriptionStatus } from '../ads';
 
 export interface Consult { date: string; reason: string; note: string }
@@ -160,7 +160,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
   const afterSave = useCallback(() => maybeInterstitial(900), [maybeInterstitial]); // después de que se vea el "guardado"
   const afterNav = useCallback(() => { navs.current += 1; if (navs.current >= NAV_EVERY) maybeInterstitial(300); }, [maybeInterstitial]);
-  useEffect(() => { if (state.ready && state.ads.plan !== 'premium') preloadInterstitial(); }, [state.ready, state.ads.plan]);
+  // Se precarga solo si ya puede tocar un anuncio (pasada la semana de gracia, sin semana premiada, etc.).
+  // Antes se cargaba siempre al abrir: AdMob contaba pedidos atendidos que nunca se mostraban (229 contra 5 impresiones en diciembre de 2026).
+  const canAds = state.ready && adsAllowed(state.ads, { today: state.today, childActive: false, locked: false, testing: ADS_TESTING });
+  useEffect(() => { if (canAds) preloadInterstitial(); }, [canAds]);
   useEffect(() => {
     const onVis = () => { if (document.visibilityState === 'visible' && appToday() !== state.today) refresh(); };
     document.addEventListener('visibilitychange', onVis);
